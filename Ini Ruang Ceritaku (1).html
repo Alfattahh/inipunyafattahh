@@ -1,0 +1,2639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Ini Ruang Ceritaku</title>
+  <style>
+    /* =========================================================
+       1. DESIGN TOKENS & RESET (PURE CSS RINGAN - 0ms RENDER)
+       ========================================================= */
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-cream-soft: #FDFBF7;
+      --bg-cream-tint: #F3ECE1;
+      --border-cream: #E6DDD0;
+      --surface-white: #FFFFFF;
+
+      --cocoa-900: #26211D;
+      --cocoa-800: #3B332D;
+      --cocoa-700: #574C43;
+      --cocoa-500: #85776B;
+
+      --terracotta-500: #C86D51;
+      --terracotta-600: #B35A3F;
+      --terracotta-100: #F9EAE5;
+
+      --sage-100: #E8EFEA;
+      --sage-700: #3D5A47;
+
+      --danger-600: #DC2626;
+      --danger-700: #B91C1C;
+      --danger-100: #FEF2F2;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+
+      --radius-xl: 14px;
+      --radius-2xl: 18px;
+      --radius-3xl: 24px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 2px 10px rgba(38, 33, 29, 0.04);
+      --shadow-md: 0 8px 24px rgba(38, 33, 29, 0.08);
+      --shadow-xl: 0 18px 40px rgba(38, 33, 29, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--cocoa-900);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       2. LAYOUT UTAMA & HEADER HANGAT
+       ========================================================= */
+    .app-shell {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 18px 16px 96px;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 26px 24px 104px;
+      }
+    }
+
+    .header-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-3xl);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .header-card {
+        padding: 26px 24px;
+      }
+    }
+
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-cream-tint);
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-full);
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cocoa-700);
+      margin-bottom: 10px;
+    }
+
+    .header-title {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--cocoa-900);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    @media (min-width: 640px) {
+      .header-title {
+        font-size: 30px;
+      }
+    }
+
+    .header-subtitle {
+      margin-top: 8px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--cocoa-700);
+      font-weight: 500;
+    }
+
+    .btn-lock {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: var(--bg-cream-tint);
+      border: 1px solid var(--border-cream);
+      color: var(--cocoa-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, transform 0.12s ease, color 0.15s ease;
+    }
+
+    .btn-lock:hover {
+      background: var(--border-cream);
+      color: var(--cocoa-800);
+    }
+
+    .btn-lock:active {
+      transform: scale(0.94);
+    }
+
+    .btn-lock.is-unlocked {
+      color: var(--terracotta-600);
+      background: var(--terracotta-100);
+      border-color: rgba(200, 109, 81, 0.35);
+    }
+
+    /* =========================================================
+       3. PANEL MODE BEAR (ADMIN)
+       ========================================================= */
+    .admin-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 26px;
+      animation: fadeSlideIn 0.22s ease-out;
+    }
+
+    .admin-banner {
+      background: var(--cocoa-900);
+      color: var(--bg-cream-soft);
+      border-radius: var(--radius-3xl);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .admin-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .admin-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .admin-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .admin-desc {
+      font-size: 12px;
+      color: #D6CCC0;
+      margin-top: 2px;
+    }
+
+    .sync-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.12);
+      color: #F2ECE1;
+      white-space: nowrap;
+    }
+
+    .admin-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .admin-actions-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn-admin-primary,
+    .btn-admin-secondary {
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-admin-primary {
+      background: var(--terracotta-500);
+      color: #FFFFFF;
+    }
+
+    .btn-admin-primary:hover {
+      background: var(--terracotta-600);
+    }
+
+    .btn-admin-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .btn-admin-secondary:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-admin-primary:active,
+    .btn-admin-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .pin-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-link-subtle {
+      font-size: 12px;
+      color: #E5DCCB;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      padding: 4px 0;
+    }
+
+    .btn-link-subtle:hover {
+      color: #FFFFFF;
+    }
+
+    .pin-hint-text {
+      font-size: 11px;
+      color: rgba(229, 220, 203, 0.7);
+    }
+
+    .pin-settings-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .pin-settings-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #FAF7F2;
+      margin-bottom: 8px;
+    }
+
+    .pin-settings-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-pin-new {
+      width: 100%;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: #FFFFFF;
+      color: var(--cocoa-900);
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .btn-save-pin {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--terracotta-500);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Ringkasan Aktivitas Reaksi Bunda */
+    .card-box {
+      background: var(--surface-white);
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-3xl);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .card-box {
+        padding: 24px;
+      }
+    }
+
+    .activity-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .activity-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .activity-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--cocoa-900);
+    }
+
+    .badge-live {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--terracotta-100);
+      color: var(--terracotta-600);
+    }
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--bg-cream-soft);
+      border: 1px solid var(--border-cream);
+    }
+
+    .activity-item-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cocoa-900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .activity-item-time {
+      font-size: 11px;
+      color: var(--cocoa-500);
+      margin-top: 2px;
+    }
+
+    .activity-empty {
+      font-size: 13px;
+      color: var(--cocoa-500);
+      line-height: 1.5;
+    }
+
+    /* Form Buat / Edit Postingan */
+    .form-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .form-heading {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cocoa-900);
+    }
+
+    .btn-cancel-edit {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--terracotta-600);
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--terracotta-100);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cocoa-800);
+      margin-bottom: 6px;
+    }
+
+    .form-label-opt {
+      font-weight: 400;
+      color: var(--cocoa-500);
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: var(--bg-cream-soft);
+      border: 1px solid var(--border-cream);
+      color: var(--cocoa-900);
+      font-size: 15px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--terracotta-500);
+      background: #FFFFFF;
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .media-subbox {
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--bg-cream-tint);
+      border: 1px solid var(--border-cream);
+      margin-bottom: 16px;
+    }
+
+    .media-subbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .media-input-white {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-cream);
+      color: var(--cocoa-900);
+      font-size: 14px;
+    }
+
+    .media-input-white:focus {
+      outline: none;
+      border-color: var(--terracotta-500);
+    }
+
+    .media-hint {
+      font-size: 12px;
+      color: var(--cocoa-500);
+      margin-top: 6px;
+    }
+
+    .photo-picker-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .photo-picker-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn-file-upload {
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-cream);
+      color: var(--cocoa-800);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-file-upload:hover {
+      background: var(--bg-cream-soft);
+    }
+
+    .photo-preview-box {
+      margin-top: 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-cream);
+      background: #FFFFFF;
+    }
+
+    .photo-preview-box img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-preview-info {
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--cocoa-700);
+      background: var(--bg-cream-soft);
+      border-top: 1px solid var(--border-cream);
+    }
+
+    .btn-submit-main {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 18px;
+      background: var(--terracotta-500);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-submit-main:hover {
+      background: var(--terracotta-600);
+    }
+
+    .btn-submit-main:active {
+      transform: scale(0.99);
+    }
+
+    .btn-submit-main:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================
+       4. KARTU POSTINGAN (TAMPILAN UTAMA BUNDA)
+       ========================================================= */
+    .posts-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .post-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-3xl);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .post-card {
+        padding: 26px 24px;
+      }
+    }
+
+    .post-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .cat-default {
+      background: var(--bg-cream-tint);
+      color: var(--cocoa-700);
+      border-color: var(--border-cream);
+    }
+
+    .cat-puisi {
+      background: var(--sage-100);
+      color: var(--sage-700);
+      border-color: rgba(61, 90, 71, 0.2);
+    }
+
+    .cat-lagu {
+      background: var(--terracotta-100);
+      color: var(--terracotta-600);
+      border-color: rgba(200, 109, 81, 0.22);
+    }
+
+    .cat-kabar {
+      background: #FEF3C7;
+      color: #78350F;
+      border-color: #FDE68A;
+    }
+
+    .cat-bunda {
+      background: #FFE4E6;
+      color: #9F1239;
+      border-color: #FECDD3;
+    }
+
+    .post-time {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--cocoa-500);
+    }
+
+    .post-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--cocoa-900);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .post-title {
+        font-size: 24px;
+      }
+    }
+
+    /* Font 17.5px - 18px sangat nyaman dibaca Bunda di HP */
+    .post-body {
+      font-size: 17.5px;
+      line-height: 1.75;
+      color: var(--cocoa-900);
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .post-photo-wrap {
+      margin-top: 16px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-cream);
+      background: var(--bg-cream-tint);
+    }
+
+    .post-photo-wrap img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Pemutar Musik Pintar */
+    .music-embed-yt {
+      margin-top: 16px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-cream);
+      background: #000000;
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+    }
+
+    .music-embed-yt iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .music-embed-sp {
+      margin-top: 16px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-cream);
+      background: var(--bg-cream-tint);
+    }
+
+    .music-embed-sp iframe {
+      display: block;
+      width: 100%;
+      height: 152px;
+      border: 0;
+    }
+
+    .music-audio-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--bg-cream-tint);
+      border: 1px solid var(--border-cream);
+    }
+
+    .music-audio-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cocoa-700);
+      margin-bottom: 8px;
+    }
+
+    .music-audio-box audio {
+      width: 100%;
+      height: 44px;
+    }
+
+    .music-text-card {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--bg-cream-tint) 0%, var(--terracotta-100) 100%);
+      border: 1px solid var(--border-cream);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .music-eq-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--cocoa-900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 18px;
+    }
+
+    .eq-bar {
+      width: 4px;
+      border-radius: 99px;
+      background: var(--terracotta-500);
+    }
+
+    .eq-bar:nth-child(1) { animation: eqBounce 0.9s ease-in-out infinite; }
+    .eq-bar:nth-child(2) { background: #FAF7F2; animation: eqBounce 0.65s ease-in-out infinite 0.2s; }
+    .eq-bar:nth-child(3) { animation: eqBounce 0.8s ease-in-out infinite 0.4s; }
+
+    .music-text-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .music-text-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--terracotta-600);
+    }
+
+    .music-text-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--cocoa-900);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================================
+       5. SISTEM REAKSI EMOJI BUNDA (TOMBOL BESAR & KEYBOARD)
+       ========================================================= */
+    .reaction-zone {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-cream);
+    }
+
+    .reaction-prompt {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cocoa-700);
+      margin-bottom: 10px;
+    }
+
+    .reaction-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-react-pill {
+      min-height: 50px;
+      padding: 8px 15px;
+      border-radius: 16px;
+      background: var(--bg-cream-tint);
+      border: 1.5px solid var(--border-cream);
+      color: var(--cocoa-900);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      user-select: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-react-pill:hover {
+      background: var(--border-cream);
+    }
+
+    .btn-react-pill:active {
+      transform: scale(0.93);
+    }
+
+    .btn-react-pill.is-active {
+      background: var(--terracotta-100);
+      border-color: var(--terracotta-500);
+      box-shadow: 0 0 0 3px rgba(200, 109, 81, 0.14);
+    }
+
+    .btn-react-starter {
+      min-height: 50px;
+      min-width: 54px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: var(--bg-cream-soft);
+      border: 1.5px solid var(--border-cream);
+      font-size: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-react-starter:hover {
+      background: var(--bg-cream-tint);
+    }
+
+    .btn-react-starter:active {
+      transform: scale(0.93);
+    }
+
+    .react-emoji-char {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .react-count-pill {
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      background: #FFFFFF;
+      color: var(--cocoa-800);
+      border: 1px solid var(--border-cream);
+    }
+
+    .btn-react-pill.is-active .react-count-pill {
+      background: var(--terracotta-500);
+      color: #FFFFFF;
+      border-color: var(--terracotta-500);
+    }
+
+    .emoji-keyboard-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-emoji-keyboard {
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--bg-cream-soft);
+      border: 1.5px solid var(--border-cream);
+      color: var(--cocoa-900);
+      font-size: 20px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .input-emoji-keyboard::placeholder {
+      font-size: 14px;
+      color: var(--cocoa-500);
+    }
+
+    .input-emoji-keyboard:focus {
+      outline: none;
+      border-color: var(--terracotta-500);
+      background: #FFFFFF;
+    }
+
+    .btn-send-emoji {
+      min-height: 50px;
+      padding: 0 18px;
+      border-radius: 16px;
+      background: var(--terracotta-500);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-send-emoji:hover {
+      background: var(--terracotta-600);
+    }
+
+    .btn-send-emoji:active {
+      transform: scale(0.95);
+    }
+
+    /* Footer Meta Admin di Kartu Postingan */
+    .post-admin-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-cream);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--cocoa-700);
+    }
+
+    .post-last-react {
+      background: var(--bg-cream-tint);
+      padding: 7px 12px;
+      border-radius: 12px;
+    }
+
+    .post-admin-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-card-edit {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--bg-cream-tint);
+      color: var(--cocoa-900);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .btn-card-delete {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--danger-100);
+      color: var(--danger-600);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* =========================================================
+       6. MODAL DIALOG & TOAST NOTIFIKASI
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(38, 33, 29, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-cream);
+      border-radius: var(--radius-3xl);
+      padding: 24px;
+      box-shadow: var(--shadow-xl);
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    .modal-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--bg-cream-tint);
+      border: 1px solid var(--border-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 22px;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cocoa-900);
+      text-align: center;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      color: var(--cocoa-700);
+      text-align: center;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .pin-modal-input {
+      width: 100%;
+      min-height: 56px;
+      margin-top: 16px;
+      border-radius: 16px;
+      background: var(--bg-cream-tint);
+      border: 1.5px solid var(--border-cream);
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.45em;
+      color: var(--cocoa-900);
+    }
+
+    .pin-modal-input:focus {
+      outline: none;
+      border-color: var(--terracotta-500);
+      background: #FFFFFF;
+    }
+
+    .pin-error {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--danger-600);
+      margin-top: 8px;
+    }
+
+    .modal-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-modal-cancel {
+      min-height: 48px;
+      border-radius: 14px;
+      background: var(--bg-cream-tint);
+      color: var(--cocoa-800);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn-modal-confirm {
+      min-height: 48px;
+      border-radius: 14px;
+      background: var(--terracotta-500);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn-modal-danger {
+      min-height: 48px;
+      border-radius: 14px;
+      background: var(--danger-600);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 14px);
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast-wrap.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast-pill {
+      padding: 13px 20px;
+      border-radius: var(--radius-full);
+      background: var(--cocoa-900);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Animasi Ringan */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popReaction {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.15); }
+      80% { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+
+    .animate-pop {
+      animation: popReaction 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- =========================================================
+         HEADER UTAMA (LANGSUNG TAMPIL 0ms)
+         ========================================================= -->
+    <header class="header-card">
+      <div>
+        <div class="header-pill">
+          <span>🐻</span>
+          <span>Catatan Harian &amp; Lagu</span>
+        </div>
+        <h1 class="header-title">Ini Ruang Ceritaku</h1>
+        <p class="header-subtitle">ini ruang cerita ku. jadi bunda cuma perlu kasih reaksi aja</p>
+      </div>
+
+      <!-- Tombol Gembok Kecil untuk Mode Bear -->
+      <button
+        id="btn-lock-toggle"
+        type="button"
+        class="btn-lock"
+        aria-label="Masuk ke Mode Bear"
+        title="Mode Bear"
+      >
+        <svg id="icon-locked" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="11" width="14" height="10" rx="2" ry="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+        <svg id="icon-unlocked" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="11" width="14" height="10" rx="2" ry="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 7.87-1"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- =========================================================
+         PANEL MODE BEAR (TERSEMBUNYI SECARA DEFAULT)
+         ========================================================= -->
+    <section id="bear-admin-panel" class="admin-section hidden">
+      <!-- Kontrol Cepat Mode Bear -->
+      <div class="admin-banner">
+        <div class="admin-banner-top">
+          <div class="admin-title-wrap">
+            <span style="font-size: 22px;">🐻</span>
+            <div>
+              <div class="admin-title">Mode Bear Aktif</div>
+              <div class="admin-desc">Bebas tulis cerita, foto &amp; lagu untuk Bunda</div>
+            </div>
+          </div>
+          <span id="sync-badge" class="sync-badge">Siap</span>
+        </div>
+
+        <div class="admin-actions-grid">
+          <button id="btn-copy-link" type="button" class="btn-admin-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span>Bagikan ke Bunda</span>
+          </button>
+
+          <button id="btn-lock-now" type="button" class="btn-admin-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="11" width="14" height="10" rx="2" ry="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+            <span>Kunci &amp; Tampilan Bunda</span>
+          </button>
+        </div>
+
+        <div class="pin-bar">
+          <button id="btn-toggle-pin-settings" type="button" class="btn-link-subtle">
+            Ganti PIN Mode Bear
+          </button>
+          <span class="pin-hint-text">PIN default: 1234</span>
+        </div>
+
+        <div id="pin-settings-box" class="pin-settings-box hidden">
+          <label for="input-new-pin" class="pin-settings-label">Masukkan PIN Baru (4 angka):</label>
+          <div class="pin-settings-row">
+            <input
+              id="input-new-pin"
+              type="tel"
+              inputmode="numeric"
+              maxlength="4"
+              placeholder="2580"
+              class="input-pin-new"
+            />
+            <button id="btn-save-pin" type="button" class="btn-save-pin">Simpan PIN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan & Waktu Terakhir Reaksi Bunda -->
+      <div class="card-box">
+        <div class="activity-header">
+          <div class="activity-title-wrap">
+            <span style="font-size: 18px;">🤍</span>
+            <h2 class="activity-title">Aktivitas Reaksi Bunda</h2>
+          </div>
+          <span class="badge-live">Live</span>
+        </div>
+        <div id="bunda-activity-list" class="activity-list">
+          <p class="activity-empty">Belum ada reaksi baru dari Bunda.</p>
+        </div>
+      </div>
+
+      <!-- Form Buat / Edit Cerita -->
+      <form id="post-form" class="card-box">
+        <div class="form-header">
+          <h2 id="form-heading" class="form-heading">Buat Cerita Baru</h2>
+          <button id="btn-cancel-edit" type="button" class="btn-cancel-edit hidden">Batal Edit</button>
+        </div>
+
+        <div class="form-group">
+          <label for="post-category" class="form-label">Kategori / Suasana</label>
+          <select id="post-category" class="form-control">
+            <option value="Cerita Hari Ini">📝 Cerita Hari Ini</option>
+            <option value="Puisi">🌿 Puisi</option>
+            <option value="Lagu Pilihan">🎵 Lagu Pilihan</option>
+            <option value="Kabar Baik">☀️ Kabar Baik</option>
+            <option value="Untuk Bunda">🤍 Untuk Bunda</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="post-title" class="form-label">
+            Judul <span class="form-label-opt">(opsional)</span>
+          </label>
+          <input
+            id="post-title"
+            type="text"
+            placeholder="Boleh dikosongkan kalau cuma mau nulis singkat..."
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="post-content" class="form-label">Isi Cerita / Tulisan / Puisi</label>
+          <textarea
+            id="post-content"
+            rows="4"
+            placeholder="Tulis apa pun yang lagi ada di pikiranmu buat Bunda..."
+            class="form-control"
+          ></textarea>
+        </div>
+
+        <!-- Tambah Musik -->
+        <div class="media-subbox">
+          <label for="post-music" class="form-label">
+            🎵 Tambah Musik <span class="form-label-opt">(opsional)</span>
+          </label>
+          <input
+            id="post-music"
+            type="text"
+            placeholder="Link YouTube / Spotify / MP3, atau Judul Lagu - Penyanyi"
+            class="media-input-white"
+          />
+          <p id="music-detect-hint" class="media-hint">
+            Otomatis mendeteksi link YouTube, Spotify, MP3, atau teks judul lagu.
+          </p>
+        </div>
+
+        <!-- Tambah Foto -->
+        <div class="media-subbox">
+          <div class="media-subbox-head">
+            <label class="form-label" style="margin-bottom: 0;">
+              🖼️ Tambah Foto <span class="form-label-opt">(opsional)</span>
+            </label>
+            <button id="btn-clear-photo" type="button" class="btn-cancel-edit hidden">Hapus Foto</button>
+          </div>
+
+          <div class="photo-picker-grid">
+            <label class="btn-file-upload">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Pilih dari Galeri HP</span>
+              <input id="post-photo-file" type="file" accept="image/*" class="hidden" />
+            </label>
+
+            <input
+              id="post-photo-url"
+              type="url"
+              placeholder="Atau tempel URL gambar..."
+              class="media-input-white"
+            />
+          </div>
+
+          <div id="photo-preview-wrapper" class="photo-preview-box hidden">
+            <img id="photo-preview-img" src="" alt="Pratinjau foto" />
+            <div id="photo-compress-info" class="photo-preview-info">Foto siap diunggah</div>
+          </div>
+        </div>
+
+        <button id="btn-submit-post" type="submit" class="btn-submit-main">
+          <span id="btn-submit-text">Terbitkan untuk Bunda</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- =========================================================
+         DAFTAR CERITA (LANGSUNG TERISI INSTAN TANPA SPINNER)
+         ========================================================= -->
+    <main id="posts-container" class="posts-feed"></main>
+  </div>
+
+  <!-- =========================================================
+       MODAL INPUT PIN MODE BEAR
+       ========================================================= -->
+  <div id="pin-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-icon">🐻</div>
+      <h2 class="modal-title">Masuk ke Mode Bear</h2>
+      <p class="modal-desc">Masukkan 4 digit PIN untuk menulis atau mengedit cerita.</p>
+
+      <input
+        id="pin-modal-input"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="••••"
+        class="pin-modal-input"
+      />
+      <p id="pin-error-msg" class="pin-error hidden">PIN salah, coba cek lagi ya.</p>
+
+      <div class="modal-btn-grid">
+        <button id="btn-close-pin-modal" type="button" class="btn-modal-cancel">Batal</button>
+        <button id="btn-verify-pin" type="button" class="btn-modal-confirm">Buka</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL KONFIRMASI HAPUS CERITA
+       ========================================================= -->
+  <div id="delete-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2 class="modal-title">Hapus Cerita Ini?</h2>
+      <p class="modal-desc">Cerita yang sudah dihapus tidak bisa dikembalikan lagi. Yakin mau menghapusnya?</p>
+      <div class="modal-btn-grid">
+        <button id="btn-cancel-delete" type="button" class="btn-modal-cancel">Batal</button>
+        <button id="btn-confirm-delete" type="button" class="btn-modal-danger">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFIKASI HANGAT
+       ========================================================= -->
+  <div id="toast-banner" role="status" aria-live="polite" class="toast-wrap">
+    <div id="toast-message" class="toast-pill">Reaksi terkirim ke Bear 🤍</div>
+  </div>
+
+  <!-- =========================================================
+       SCRIPT UTAMA: HYBRID CACHE (0ms INSTANT) + ASYNC FIRESTORE
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------------------------------------------------------
+      // 1. KONFIGURASI CACHE LOKAL & STATE APLIKASI
+      // ---------------------------------------------------------
+      const CACHE_POSTS_KEY = 'ruang_cerita_posts_v2';
+      const CACHE_PIN_KEY = 'ruang_cerita_pin_v2';
+      const CACHE_TOGGLED_KEY = 'ruang_cerita_toggled_v2';
+      const appId = typeof __app_id !== 'undefined' ? __app_id : 'ruang-cerita-bear';
+
+      const DEFAULT_WELCOME_POST = {
+        id: 'welcome-post',
+        title: 'Halo Bunda, selamat datang 🤍',
+        category: 'Untuk Bunda',
+        content:
+          'ini ruang cerita ku. jadi bunda cuma perlu kasih reaksi aja.\n\n' +
+          'Kalau Bear lagi pengen berbagi cerita, tulisan, foto, atau lagu yang lagi didengerin, semuanya bakal Bear taruh di sini.\n\n' +
+          'Bunda cukup baca, dengerin lagunya kalau ada, terus ketuk emoji di bawah atau pilih emoji apa pun langsung dari keyboard HP Bunda ya 🫂',
+        musicInput: 'Tulus - Diri',
+        imageUrl: '',
+        createdAt: Date.now(),
+        reactions: { '❤️': 1 },
+        lastReactedAt: null,
+        lastReactionEmoji: null
+      };
+
+      const STARTER_EMOJIS = ['❤️', '🫂', '😊', '🙏'];
+
+      // State Memori
+      let isBearMode = false;
+      let currentPin = '1234';
+      let postsData = [];
+      let editingPostId = null;
+      let pendingDeletePostId = null;
+      let currentPhotoDataUrl = '';
+      let toastTimer = null;
+
+      // State Firebase (terhubung secara asynchronous di latar belakang)
+      let db = null;
+      let currentUser = null;
+      let firestoreApi = null;
+
+      // Peta emoji yang sedang aktif di-toggle Bunda (postId -> Set<emoji>)
+      const bundaToggledMap = new Map();
+
+      // ---------------------------------------------------------
+      // 2. BACA CACHE LOCALSTORAGE SECARA SINKRON (0ms)
+      // ---------------------------------------------------------
+      function loadFromLocalCache() {
+        try {
+          const savedPin = localStorage.getItem(CACHE_PIN_KEY);
+          if (savedPin && /^\d{4}$/.test(savedPin)) {
+            currentPin = savedPin;
+          }
+        } catch (e) {}
+
+        try {
+          const savedToggled = JSON.parse(localStorage.getItem(CACHE_TOGGLED_KEY) || '{}');
+          if (savedToggled && typeof savedToggled === 'object') {
+            Object.keys(savedToggled).forEach((pid) => {
+              if (Array.isArray(savedToggled[pid])) {
+                bundaToggledMap.set(pid, new Set(savedToggled[pid]));
+              }
+            });
+          }
+        } catch (e) {}
+
+        try {
+          const rawPosts = localStorage.getItem(CACHE_POSTS_KEY);
+          if (rawPosts) {
+            const parsed = JSON.parse(rawPosts);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              postsData = parsed;
+              return;
+            }
+          }
+        } catch (e) {}
+
+        // Jika belum ada cache sama sekali, langsung tampilkan cerita pembuka dalam 0ms
+        postsData = [Object.assign({}, DEFAULT_WELCOME_POST)];
+        savePostsToLocalCache();
+      }
+
+      function savePostsToLocalCache() {
+        try {
+          localStorage.setItem(CACHE_POSTS_KEY, JSON.stringify(postsData));
+        } catch (e) {}
+      }
+
+      function savePinToLocalCache(pin) {
+        try {
+          localStorage.setItem(CACHE_PIN_KEY, String(pin));
+        } catch (e) {}
+      }
+
+      function saveToggledToLocalCache() {
+        try {
+          const obj = {};
+          bundaToggledMap.forEach((setVal, pid) => {
+            obj[pid] = Array.from(setVal);
+          });
+          localStorage.setItem(CACHE_TOGGLED_KEY, JSON.stringify(obj));
+        } catch (e) {}
+      }
+
+      // ---------------------------------------------------------
+      // 3. REFERENSI ELEMEN DOM
+      // ---------------------------------------------------------
+      const postsContainer = document.getElementById('posts-container');
+      const bearAdminPanel = document.getElementById('bear-admin-panel');
+      const bundaActivityList = document.getElementById('bunda-activity-list');
+      const btnLockToggle = document.getElementById('btn-lock-toggle');
+      const iconLocked = document.getElementById('icon-locked');
+      const iconUnlocked = document.getElementById('icon-unlocked');
+
+      const pinModal = document.getElementById('pin-modal');
+      const pinModalInput = document.getElementById('pin-modal-input');
+      const pinErrorMsg = document.getElementById('pin-error-msg');
+      const btnVerifyPin = document.getElementById('btn-verify-pin');
+      const btnClosePinModal = document.getElementById('btn-close-pin-modal');
+
+      const btnCopyLink = document.getElementById('btn-copy-link');
+      const btnLockNow = document.getElementById('btn-lock-now');
+      const btnTogglePinSettings = document.getElementById('btn-toggle-pin-settings');
+      const pinSettingsBox = document.getElementById('pin-settings-box');
+      const inputNewPin = document.getElementById('input-new-pin');
+      const btnSavePin = document.getElementById('btn-save-pin');
+      const syncBadge = document.getElementById('sync-badge');
+
+      const postForm = document.getElementById('post-form');
+      const formHeading = document.getElementById('form-heading');
+      const btnCancelEdit = document.getElementById('btn-cancel-edit');
+      const postCategory = document.getElementById('post-category');
+      const postTitle = document.getElementById('post-title');
+      const postContent = document.getElementById('post-content');
+      const postMusic = document.getElementById('post-music');
+      const musicDetectHint = document.getElementById('music-detect-hint');
+      const postPhotoFile = document.getElementById('post-photo-file');
+      const postPhotoUrl = document.getElementById('post-photo-url');
+      const photoPreviewWrapper = document.getElementById('photo-preview-wrapper');
+      const photoPreviewImg = document.getElementById('photo-preview-img');
+      const photoCompressInfo = document.getElementById('photo-compress-info');
+      const btnClearPhoto = document.getElementById('btn-clear-photo');
+      const btnSubmitPost = document.getElementById('btn-submit-post');
+      const btnSubmitText = document.getElementById('btn-submit-text');
+
+      const deleteModal = document.getElementById('delete-modal');
+      const btnCancelDelete = document.getElementById('btn-cancel-delete');
+      const btnConfirmDelete = document.getElementById('btn-confirm-delete');
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+
+      // ---------------------------------------------------------
+      // 4. UTILITAS (TOAST, ESCAPE HTML, TANGGAL INDONESIA, EMOJI)
+      // ---------------------------------------------------------
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('is-visible');
+        }, 2600);
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function formatIndonesianDateTime(timestamp) {
+        if (!timestamp) return '';
+        try {
+          const date = new Date(timestamp);
+          const datePart = new Intl.DateTimeFormat('id-ID', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }).format(date);
+          const timePart = new Intl.DateTimeFormat('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(date).replace('.', ':');
+          return `${datePart} • ${timePart} WIB`;
+        } catch (e) {
+          return new Date(timestamp).toLocaleString('id-ID');
+        }
+      }
+
+      function extractEmojisFromText(rawText) {
+        if (!rawText) return [];
+        const cleaned = String(rawText).trim();
+        if (!cleaned) return [];
+
+        let graphemes = [];
+        if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+          const segmenter = new Intl.Segmenter('id', { granularity: 'grapheme' });
+          graphemes = Array.from(segmenter.segment(cleaned), (s) => s.segment);
+        } else {
+          graphemes = cleaned.match(
+            /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu
+          ) || [];
+        }
+
+        const emojiTestRegex = /\p{Extended_Pictographic}/u;
+        const validEmojis = [];
+        for (let i = 0; i < graphemes.length; i++) {
+          const g = graphemes[i].trim();
+          if (g && emojiTestRegex.test(g)) {
+            validEmojis.push(g);
+          }
+        }
+        return validEmojis;
+      }
+
+      function getActiveEmojiSet(postId) {
+        if (!bundaToggledMap.has(postId)) {
+          bundaToggledMap.set(postId, new Set());
+        }
+        return bundaToggledMap.get(postId);
+      }
+
+      // ---------------------------------------------------------
+      // 5. PARSER PEMUTAR MUSIK PINTAR
+      // ---------------------------------------------------------
+      function parseMusicInput(rawInput) {
+        const input = (rawInput || '').trim();
+        if (!input) return { type: 'none' };
+
+        const ytRegex = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+        const ytMatch = input.match(ytRegex);
+        if (ytMatch && ytMatch[1]) {
+          return {
+            type: 'youtube',
+            embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}`
+          };
+        }
+
+        const spRegex = /open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode)\/([a-zA-Z0-9]+)/;
+        const spMatch = input.match(spRegex);
+        if (spMatch && spMatch[1] && spMatch[2]) {
+          return {
+            type: 'spotify',
+            embedUrl: `https://open.spotify.com/embed/${spMatch[1]}/${spMatch[2]}?utm_source=generator&theme=0`
+          };
+        }
+
+        if (/^https?:\/\/.+\.(mp3|wav|ogg|m4a)(\?.*)?$/i.test(input)) {
+          return {
+            type: 'audio',
+            audioUrl: input
+          };
+        }
+
+        return {
+          type: 'text',
+          label: input
+        };
+      }
+
+      function renderMusicPlayerHTML(rawInput) {
+        const parsed = parseMusicInput(rawInput);
+        if (parsed.type === 'none') return '';
+
+        if (parsed.type === 'youtube') {
+          return `
+            <div class="music-embed-yt">
+              <iframe
+                src="${escapeHtml(parsed.embedUrl)}"
+                title="Pemutar YouTube"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+          `;
+        }
+
+        if (parsed.type === 'spotify') {
+          return `
+            <div class="music-embed-sp">
+              <iframe
+                src="${escapeHtml(parsed.embedUrl)}"
+                title="Pemutar Spotify"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+              ></iframe>
+            </div>
+          `;
+        }
+
+        if (parsed.type === 'audio') {
+          return `
+            <div class="music-audio-box">
+              <div class="music-audio-label">
+                <span>🎧</span>
+                <span>Putar Rekaman / Lagu</span>
+              </div>
+              <audio controls preload="metadata">
+                <source src="${escapeHtml(parsed.audioUrl)}" />
+                Browser Bunda belum mendukung pemutar audio ini.
+              </audio>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="music-text-card">
+            <div class="music-eq-icon">
+              <div class="eq-bars">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+              </div>
+            </div>
+            <div class="music-text-info">
+              <div class="music-text-kicker">Sedang Didengarkan Bear</div>
+              <div class="music-text-title">${escapeHtml(parsed.label)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // ---------------------------------------------------------
+      // 6. KOMPRESI FOTO OTOMATIS (MAKS LEBAR 800px, KUALITAS 0.7)
+      // ---------------------------------------------------------
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Gagal membaca file foto.'));
+          reader.onload = (event) => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('File bukan gambar yang valid.'));
+            img.onload = () => {
+              const MAX_WIDTH = 800;
+              let width = img.width;
+              let height = img.height;
+
+              if (width > MAX_WIDTH) {
+                height = Math.round((height * MAX_WIDTH) / width);
+                width = MAX_WIDTH;
+              }
+
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, width, height);
+              ctx.drawImage(img, 0, 0, width, height);
+
+              let dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+
+              // Guard batas aman dokumen Firestore (< 850KB)
+              if (dataUrl.length > 850000) {
+                const fallbackWidth = 600;
+                const fallbackHeight = Math.round((img.height * fallbackWidth) / img.width);
+                canvas.width = fallbackWidth;
+                canvas.height = fallbackHeight;
+                ctx.fillRect(0, 0, fallbackWidth, fallbackHeight);
+                ctx.drawImage(img, 0, 0, fallbackWidth, fallbackHeight);
+                dataUrl = canvas.toDataURL('image/jpeg', 0.55);
+              }
+
+              resolve(dataUrl);
+            };
+            img.src = event.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // ---------------------------------------------------------
+      // 7. RENDER DAFTAR CERITA & AKTIVITAS REAKSI BUNDA (0ms)
+      // ---------------------------------------------------------
+      function getCategoryClass(category) {
+        switch (category) {
+          case 'Puisi':
+            return 'cat-puisi';
+          case 'Lagu Pilihan':
+            return 'cat-lagu';
+          case 'Kabar Baik':
+            return 'cat-kabar';
+          case 'Untuk Bunda':
+            return 'cat-bunda';
+          default:
+            return 'cat-default';
+        }
+      }
+
+      function renderBundaActivitySummary(sortedPosts) {
+        if (!bundaActivityList) return;
+        const reactedPosts = sortedPosts
+          .filter((p) => p.lastReactedAt)
+          .sort((a, b) => (b.lastReactedAt || 0) - (a.lastReactedAt || 0));
+
+        if (reactedPosts.length === 0) {
+          bundaActivityList.innerHTML =
+            '<p class="activity-empty">Belum ada reaksi baru dari Bunda. Kalau Bunda mengetuk atau mengirim emoji, kabarnya langsung muncul di sini.</p>';
+          return;
+        }
+
+        bundaActivityList.innerHTML = reactedPosts.slice(0, 5).map((p) => {
+          const postLabel = p.title
+            ? `"${escapeHtml(p.title)}"`
+            : p.content
+              ? `"${escapeHtml(p.content.slice(0, 40))}${p.content.length > 40 ? '...' : ''}"`
+              : `Cerita ${escapeHtml(p.category || '')}`;
+          const emojiShown = escapeHtml(p.lastReactionEmoji || p.lastReactionLabel || '❤️');
+          return `
+            <div class="activity-item">
+              <div style="min-width: 0; flex: 1;">
+                <div class="activity-item-text">Bunda memberi ${emojiShown} pada ${postLabel}</div>
+                <div class="activity-item-time">${formatIndonesianDateTime(p.lastReactedAt)}</div>
+              </div>
+              <span style="font-size: 22px; flex-shrink: 0;">${emojiShown}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderPosts() {
+        const sortedPosts = [...postsData].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderBundaActivitySummary(sortedPosts);
+
+        if (sortedPosts.length === 0) {
+          postsContainer.innerHTML = `
+            <div class="post-card" style="text-align: center;">
+              <div style="font-size: 32px; margin-bottom: 10px;">🐻🤍</div>
+              <h2 class="post-title">Belum ada cerita hari ini</h2>
+              <p class="post-body" style="color: var(--cocoa-700);">
+                Nanti kalau Bear sudah menulis cerita atau menaruh lagu di sini, Bunda bisa langsung membacanya dan kasih reaksi emoji.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        postsContainer.innerHTML = sortedPosts.map((post) => {
+          const rawReactions = post.reactions || {};
+          const activeSet = getActiveEmojiSet(post.id);
+          const formattedContent = escapeHtml(post.content || '').replace(/\n/g, '<br>');
+          const catClass = getCategoryClass(post.category);
+
+          // Meta reaksi & tombol edit/hapus khusus Mode Bear
+          let bearMetaHTML = '';
+          if (isBearMode) {
+            const lastEmoji = post.lastReactionEmoji || post.lastReactionLabel || '❤️';
+            const lastReactInfo = post.lastReactedAt
+              ? `Terakhir di-react Bunda: <strong>${escapeHtml(lastEmoji)}</strong> (${formatIndonesianDateTime(post.lastReactedAt)})`
+              : 'Belum ada reaksi dari Bunda';
+
+            bearMetaHTML = `
+              <div class="post-admin-footer">
+                <div class="post-last-react">${lastReactInfo}</div>
+                <div class="post-admin-btns">
+                  <button type="button" data-action="edit-post" data-id="${escapeHtml(post.id)}" class="btn-card-edit">Edit</button>
+                  <button type="button" data-action="delete-post" data-id="${escapeHtml(post.id)}" class="btn-card-delete">Hapus</button>
+                </div>
+              </div>
+            `;
+          }
+
+          // Daftar badge emoji yang sudah pernah dipakai (> 0)
+          const existingEntries = Object.entries(rawReactions)
+            .filter(([, count]) => Number(count) > 0)
+            .sort((a, b) => Number(b[1]) - Number(a[1]));
+
+          const existingBadgesHTML = existingEntries.map(([emoji, count]) => {
+            const isHighlighted = activeSet.has(emoji);
+            return `
+              <button
+                type="button"
+                data-action="toggle-reaction"
+                data-id="${escapeHtml(post.id)}"
+                data-emoji="${escapeHtml(emoji)}"
+                aria-pressed="${isHighlighted ? 'true' : 'false'}"
+                class="btn-react-pill ${isHighlighted ? 'is-active' : ''}"
+              >
+                <span class="react-emoji-char">${escapeHtml(emoji)}</span>
+                <span class="react-count-pill">${Number(count)}</span>
+              </button>
+            `;
+          }).join('');
+
+          const existingEmojiSet = new Set(existingEntries.map(([emoji]) => emoji));
+          const quickStarterHTML = STARTER_EMOJIS
+            .filter((emoji) => !existingEmojiSet.has(emoji))
+            .map((emoji) => `
+              <button
+                type="button"
+                data-action="toggle-reaction"
+                data-id="${escapeHtml(post.id)}"
+                data-emoji="${escapeHtml(emoji)}"
+                class="btn-react-starter"
+                title="Kirim reaksi ${escapeHtml(emoji)}"
+              >
+                ${escapeHtml(emoji)}
+              </button>
+            `).join('');
+
+          return `
+            <article class="post-card">
+              <div class="post-meta-top">
+                <span class="cat-badge ${catClass}">${escapeHtml(post.category || 'Cerita Hari Ini')}</span>
+                <time class="post-time">${formatIndonesianDateTime(post.createdAt)}</time>
+              </div>
+
+              ${post.title ? `<h2 class="post-title">${escapeHtml(post.title)}</h2>` : ''}
+
+              ${post.content ? `<div class="post-body">${formattedContent}</div>` : ''}
+
+              ${post.imageUrl ? `
+                <div class="post-photo-wrap">
+                  <img
+                    src="${escapeHtml(post.imageUrl)}"
+                    alt="${escapeHtml(post.title || 'Foto dari Bear')}"
+                    loading="lazy"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+              ` : ''}
+
+              ${renderMusicPlayerHTML(post.musicInput)}
+
+              <div class="reaction-zone">
+                <p class="reaction-prompt">Reaksi Bunda (ketuk emoji atau pilih langsung dari keyboard HP):</p>
+
+                <div class="reaction-pills-wrap">
+                  ${existingBadgesHTML}
+                  ${quickStarterHTML}
+                </div>
+
+                <div class="emoji-keyboard-row">
+                  <input
+                    type="text"
+                    data-action="emoji-input"
+                    data-id="${escapeHtml(post.id)}"
+                    placeholder="Ketik emoji dari keyboard..."
+                    aria-label="Ketik emoji dari keyboard"
+                    autocomplete="off"
+                    class="input-emoji-keyboard"
+                  />
+                  <button
+                    type="button"
+                    data-action="send-custom-emoji"
+                    data-id="${escapeHtml(post.id)}"
+                    class="btn-send-emoji"
+                  >
+                    Kirim
+                  </button>
+                </div>
+              </div>
+
+              ${bearMetaHTML}
+            </article>
+          `;
+        }).join('');
+      }
+
+      // ---------------------------------------------------------
+      // 8. SINKRONISASI FIREBASE FIRESTORE NON-BLOCKING (LATAR BELAKANG)
+      // ---------------------------------------------------------
+      function withTimeout(promise, ms) {
+        return Promise.race([
+          promise,
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))
+        ]);
+      }
+
+      async function initFirebaseBackgroundSync() {
+        const hasConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
+        if (!hasConfig) {
+          syncBadge.textContent = 'Mode Lokal';
+          return;
+        }
+
+        try {
+          syncBadge.textContent = 'Menghubungkan...';
+
+          const [appMod, authMod, fsMod] = await withTimeout(
+            Promise.all([
+              import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+              import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+              import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+            ]),
+            6000
+          );
+
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = appMod.initializeApp(firebaseConfig);
+          const auth = authMod.getAuth(app);
+          const firestoreDb = fsMod.getFirestore(app);
+
+          // Autentikasi terlebih dahulu dengan batas waktu aman agar tidak pernah hang
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await withTimeout(authMod.signInWithCustomToken(auth, __initial_auth_token), 5000);
+          } else {
+            await withTimeout(authMod.signInAnonymously(auth), 5000);
+          }
+
+          if (!auth.currentUser) {
+            syncBadge.textContent = 'Mode Lokal';
+            return;
+          }
+
+          currentUser = auth.currentUser;
+          db = firestoreDb;
+          firestoreApi = fsMod;
+          syncBadge.textContent = 'Tersinkron';
+
+          // 1. Listener Pengaturan PIN
+          const settingsRef = fsMod.doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'config');
+          fsMod.onSnapshot(
+            settingsRef,
+            (snap) => {
+              if (snap.exists()) {
+                const data = snap.data();
+                if (data && data.pin && /^\d{4}$/.test(String(data.pin))) {
+                  currentPin = String(data.pin);
+                  savePinToLocalCache(currentPin);
+                }
+              }
+            },
+            () => {}
+          );
+
+          // 2. Listener Koleksi Cerita (Simple collection query, sort di memori JS)
+          const postsColRef = fsMod.collection(db, 'artifacts', appId, 'public', 'data', 'posts');
+          fsMod.onSnapshot(
+            postsColRef,
+            (querySnap) => {
+              const cloudItems = [];
+              querySnap.forEach((docSnap) => {
+                cloudItems.push(Object.assign({ id: docSnap.id }, docSnap.data()));
+              });
+
+              if (cloudItems.length === 0) {
+                // Jika cloud masih kosong, unggah cerita awal secara diam-diam
+                const seedDoc = fsMod.doc(db, 'artifacts', appId, 'public', 'data', 'posts', 'welcome-post');
+                const seedPayload = Object.assign({}, DEFAULT_WELCOME_POST);
+                delete seedPayload.id;
+                fsMod.setDoc(seedDoc, seedPayload, { merge: true }).catch(() => {});
+              } else {
+                postsData = cloudItems;
+                savePostsToLocalCache();
+                renderPosts();
+              }
+            },
+            () => {
+              syncBadge.textContent = 'Mode Lokal';
+            }
+          );
+        } catch (err) {
+          // Tangani error / timeout jaringan secara diam-diam tanpa mengganggu tampilan
+          syncBadge.textContent = 'Mode Lokal';
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 9. AKSI REAKSI BUNDA & CRUD CERITA MODE BEAR
+      // ---------------------------------------------------------
+      async function applyEmojiReaction(postId, emoji, mode, buttonEl) {
+        if (!emoji) return;
+
+        if (buttonEl) {
+          buttonEl.classList.remove('animate-pop');
+          void buttonEl.offsetWidth;
+          buttonEl.classList.add('animate-pop');
+        }
+
+        const activeSet = getActiveEmojiSet(postId);
+        const alreadyActive = activeSet.has(emoji);
+        let delta = 1;
+
+        if (mode === 'toggle') {
+          if (alreadyActive) {
+            activeSet.delete(emoji);
+            delta = -1;
+          } else {
+            activeSet.add(emoji);
+            delta = 1;
+          }
+        } else {
+          if (!alreadyActive) {
+            activeSet.add(emoji);
+            delta = 1;
+          } else {
+            delta = 0;
+          }
+        }
+
+        saveToggledToLocalCache();
+
+        const now = Date.now();
+        if (delta > 0 || delta === 0) {
+          showToast(`Reaksi terkirim ke Bear ${emoji}`);
+        } else {
+          showToast(`Reaksi ${emoji} dibatalkan`);
+        }
+
+        if (delta === 0) {
+          renderPosts();
+          return;
+        }
+
+        // Update instan ke memori + localStorage (0ms)
+        postsData = postsData.map((p) => {
+          if (p.id !== postId) return p;
+          const updatedReactions = Object.assign({}, p.reactions || {});
+          const nextCount = Math.max(0, Number(updatedReactions[emoji] || 0) + delta);
+          if (nextCount === 0) {
+            delete updatedReactions[emoji];
+          } else {
+            updatedReactions[emoji] = nextCount;
+          }
+          return Object.assign({}, p, {
+            reactions: updatedReactions,
+            lastReactedAt: delta > 0 ? now : p.lastReactedAt,
+            lastReactionEmoji: delta > 0 ? emoji : p.lastReactionEmoji
+          });
+        });
+
+        savePostsToLocalCache();
+        renderPosts();
+
+        // Sinkronkan ke Firestore di latar belakang jika terhubung
+        if (currentUser && db && firestoreApi) {
+          try {
+            const postRef = firestoreApi.doc(db, 'artifacts', appId, 'public', 'data', 'posts', postId);
+            await firestoreApi.runTransaction(db, async (transaction) => {
+              const snap = await transaction.get(postRef);
+              if (!snap.exists()) return;
+              const data = snap.data() || {};
+              const currentReactions = Object.assign({}, data.reactions || {});
+              const nextCount = Math.max(0, Number(currentReactions[emoji] || 0) + delta);
+              if (nextCount === 0) {
+                delete currentReactions[emoji];
+              } else {
+                currentReactions[emoji] = nextCount;
+              }
+              const payload = { reactions: currentReactions };
+              if (delta > 0) {
+                payload.lastReactedAt = now;
+                payload.lastReactionEmoji = emoji;
+              }
+              transaction.update(postRef, payload);
+            });
+          } catch (e) {}
+        }
+      }
+
+      async function handleCustomEmojiSubmit(postId, inputEl) {
+        if (!inputEl) return;
+        const emojis = extractEmojisFromText(inputEl.value);
+        if (emojis.length === 0) {
+          showToast('Pilih emoji dari keyboard Bunda dulu ya 😊');
+          inputEl.focus();
+          return;
+        }
+
+        inputEl.value = '';
+        const uniqueEmojis = Array.from(new Set(emojis));
+        for (let i = 0; i < uniqueEmojis.length; i++) {
+          await applyEmojiReaction(postId, uniqueEmojis[i], 'add', null);
+        }
+      }
+
+      async function handleSavePost(e) {
+        e.preventDefault();
+
+        const category = postCategory.value;
+        const title = postTitle.value.trim();
+        const content = postContent.value.trim();
+        const musicInput = postMusic.value.trim();
+        const imageUrl = currentPhotoDataUrl || postPhotoUrl.value.trim();
+
+        if (!title && !content && !musicInput && !imageUrl) {
+          showToast('Isi cerita, lagu, atau foto dulu ya Bear 🐻');
+          return;
+        }
+
+        btnSubmitPost.disabled = true;
+        btnSubmitText.textContent = editingPostId ? 'Menyimpan...' : 'Menerbitkan...';
+
+        try {
+          if (editingPostId) {
+            const targetId = editingPostId;
+            postsData = postsData.map((p) =>
+              p.id === targetId
+                ? Object.assign({}, p, { category, title, content, musicInput, imageUrl, updatedAt: Date.now() })
+                : p
+            );
+            savePostsToLocalCache();
+            renderPosts();
+            showToast('Cerita berhasil diperbarui 🤍');
+
+            if (currentUser && db && firestoreApi) {
+              const postRef = firestoreApi.doc(db, 'artifacts', appId, 'public', 'data', 'posts', targetId);
+              firestoreApi.updateDoc(postRef, {
+                category,
+                title,
+                content,
+                musicInput,
+                imageUrl,
+                updatedAt: Date.now()
+              }).catch(() => {});
+            }
+          } else {
+            const newId = 'post-' + Date.now();
+            const newPost = {
+              id: newId,
+              category,
+              title,
+              content,
+              musicInput,
+              imageUrl,
+              createdAt: Date.now(),
+              reactions: {},
+              lastReactedAt: null,
+              lastReactionEmoji: null
+            };
+
+            postsData.unshift(newPost);
+            savePostsToLocalCache();
+            renderPosts();
+            showToast('Cerita baru sudah terpasang untuk Bunda 🤍');
+
+            if (currentUser && db && firestoreApi) {
+              const cloudDocRef = firestoreApi.doc(db, 'artifacts', appId, 'public', 'data', 'posts', newId);
+              const cloudPayload = Object.assign({}, newPost);
+              delete cloudPayload.id;
+              firestoreApi.setDoc(cloudDocRef, cloudPayload).catch(() => {});
+            }
+          }
+
+          resetPostForm();
+        } finally {
+          btnSubmitPost.disabled = false;
+          btnSubmitText.textContent = editingPostId ? 'Simpan Perubahan' : 'Terbitkan untuk Bunda';
+        }
+      }
+
+      function handleDeletePost(postId) {
+        postsData = postsData.filter((p) => p.id !== postId);
+        savePostsToLocalCache();
+        renderPosts();
+
+        if (editingPostId === postId) {
+          resetPostForm();
+        }
+        showToast('Cerita telah dihapus.');
+
+        if (currentUser && db && firestoreApi) {
+          const postRef = firestoreApi.doc(db, 'artifacts', appId, 'public', 'data', 'posts', postId);
+          firestoreApi.deleteDoc(postRef).catch(() => {});
+        }
+      }
+
+      function startEditPost(postId) {
+        const target = postsData.find((p) => p.id === postId);
+        if (!target) return;
+
+        editingPostId = postId;
+        formHeading.textContent = 'Edit Cerita';
+        btnSubmitText.textContent = 'Simpan Perubahan';
+        btnCancelEdit.classList.remove('hidden');
+
+        postCategory.value = target.category || 'Cerita Hari Ini';
+        postTitle.value = target.title || '';
+        postContent.value = target.content || '';
+        postMusic.value = target.musicInput || '';
+        updateMusicHint(target.musicInput || '');
+
+        if (target.imageUrl) {
+          if (target.imageUrl.startsWith('data:image')) {
+            currentPhotoDataUrl = target.imageUrl;
+            postPhotoUrl.value = '';
+          } else {
+            currentPhotoDataUrl = '';
+            postPhotoUrl.value = target.imageUrl;
+          }
+          showPhotoPreview(target.imageUrl, 'Foto terpasang');
+        } else {
+          clearPhotoSelection();
+        }
+
+        bearAdminPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetPostForm() {
+        editingPostId = null;
+        formHeading.textContent = 'Buat Cerita Baru';
+        btnSubmitText.textContent = 'Terbitkan untuk Bunda';
+        btnCancelEdit.classList.add('hidden');
+        postForm.reset();
+        updateMusicHint('');
+        clearPhotoSelection();
+      }
+
+      // ---------------------------------------------------------
+      // 10. KONTROL UI (MODE BEAR, PIN, FOTO, SALIN LINK)
+      // ---------------------------------------------------------
+      function setBearMode(active) {
+        isBearMode = active;
+        if (active) {
+          bearAdminPanel.classList.remove('hidden');
+          iconLocked.classList.add('hidden');
+          iconUnlocked.classList.remove('hidden');
+          btnLockToggle.classList.add('is-unlocked');
+          btnLockToggle.title = 'Kunci ke Tampilan Bunda';
+        } else {
+          bearAdminPanel.classList.add('hidden');
+          iconLocked.classList.remove('hidden');
+          iconUnlocked.classList.add('hidden');
+          btnLockToggle.classList.remove('is-unlocked');
+          btnLockToggle.title = 'Masuk ke Mode Bear';
+          resetPostForm();
+        }
+        renderPosts();
+      }
+
+      function openPinModal() {
+        pinModalInput.value = '';
+        pinErrorMsg.classList.add('hidden');
+        pinModal.classList.remove('hidden');
+        setTimeout(() => pinModalInput.focus(), 60);
+      }
+
+      function closePinModal() {
+        pinModal.classList.add('hidden');
+      }
+
+      function verifyPin() {
+        const entered = pinModalInput.value.trim();
+        if (entered === currentPin) {
+          closePinModal();
+          setBearMode(true);
+          showToast('Selamat datang kembali, Bear 🐻');
+        } else {
+          pinErrorMsg.classList.remove('hidden');
+          pinModalInput.value = '';
+          pinModalInput.focus();
+        }
+      }
+
+      function showPhotoPreview(src, infoText) {
+        photoPreviewImg.src = src;
+        photoCompressInfo.textContent = infoText;
+        photoPreviewWrapper.classList.remove('hidden');
+        btnClearPhoto.classList.remove('hidden');
+      }
+
+      function clearPhotoSelection() {
+        currentPhotoDataUrl = '';
+        postPhotoFile.value = '';
+        postPhotoUrl.value = '';
+        photoPreviewImg.src = '';
+        photoPreviewWrapper.classList.add('hidden');
+        btnClearPhoto.classList.add('hidden');
+      }
+
+      function updateMusicHint(val) {
+        const parsed = parseMusicInput(val);
+        if (parsed.type === 'none') {
+          musicDetectHint.textContent = 'Otomatis mendeteksi link YouTube, Spotify, MP3, atau teks judul lagu.';
+        } else if (parsed.type === 'youtube') {
+          musicDetectHint.textContent = '✓ Link YouTube terdeteksi — akan tampil pemutar video.';
+        } else if (parsed.type === 'spotify') {
+          musicDetectHint.textContent = '✓ Link Spotify terdeteksi — akan tampil pemutar lagu Spotify.';
+        } else if (parsed.type === 'audio') {
+          musicDetectHint.textContent = '✓ File audio langsung terdeteksi — akan tampil pemutar suara.';
+        } else {
+          musicDetectHint.textContent = '✓ Judul lagu terdeteksi — akan tampil kartu lagu estetik.';
+        }
+      }
+
+      function copyShareLink() {
+        const urlToCopy = window.location.href;
+        const tempInput = document.createElement('input');
+        tempInput.value = urlToCopy;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          showToast('Link tersalin! Tinggal kirim ke WA Bunda 🤍');
+        } catch (e) {
+          showToast('Salin link dari address bar browser ya Bear.');
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      // ---------------------------------------------------------
+      // 11. EVENT LISTENERS
+      // ---------------------------------------------------------
+      btnLockToggle.addEventListener('click', () => {
+        if (isBearMode) {
+          setBearMode(false);
+          showToast('Dikunci ke Tampilan Bunda 🔒');
+        } else {
+          openPinModal();
+        }
+      });
+
+      btnLockNow.addEventListener('click', () => {
+        setBearMode(false);
+        showToast('Dikunci ke Tampilan Bunda 🔒');
+      });
+
+      btnClosePinModal.addEventListener('click', closePinModal);
+      btnVerifyPin.addEventListener('click', verifyPin);
+      pinModalInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') verifyPin();
+      });
+      pinModal.addEventListener('click', (e) => {
+        if (e.target === pinModal) closePinModal();
+      });
+
+      btnCopyLink.addEventListener('click', copyShareLink);
+
+      btnTogglePinSettings.addEventListener('click', () => {
+        pinSettingsBox.classList.toggle('hidden');
+      });
+
+      btnSavePin.addEventListener('click', () => {
+        const newPinVal = inputNewPin.value.trim();
+        if (!/^\d{4}$/.test(newPinVal)) {
+          showToast('PIN baru harus berupa 4 digit angka ya.');
+          return;
+        }
+        currentPin = newPinVal;
+        savePinToLocalCache(newPinVal);
+        inputNewPin.value = '';
+        pinSettingsBox.classList.add('hidden');
+        showToast('PIN Mode Bear berhasil diperbarui 🔐');
+
+        if (currentUser && db && firestoreApi) {
+          const settingsRef = firestoreApi.doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'config');
+          firestoreApi.setDoc(settingsRef, { pin: newPinVal }, { merge: true }).catch(() => {});
+        }
+      });
+
+      postMusic.addEventListener('input', (e) => updateMusicHint(e.target.value));
+
+      postPhotoFile.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          showToast('Meringankan ukuran foto...');
+          const compressedDataUrl = await compressImageFile(file);
+          currentPhotoDataUrl = compressedDataUrl;
+          postPhotoUrl.value = '';
+          const sizeKB = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
+          showPhotoPreview(compressedDataUrl, `Foto dari galeri siap (~${sizeKB} KB)`);
+        } catch (err) {
+          showToast('Gagal memproses foto, coba pilih gambar lain.');
+        }
+      });
+
+      postPhotoUrl.addEventListener('input', (e) => {
+        const url = e.target.value.trim();
+        if (url) {
+          currentPhotoDataUrl = '';
+          postPhotoFile.value = '';
+          showPhotoPreview(url, 'Menggunakan link gambar');
+        } else if (!currentPhotoDataUrl) {
+          clearPhotoSelection();
+        }
+      });
+
+      btnClearPhoto.addEventListener('click', clearPhotoSelection);
+      btnCancelEdit.addEventListener('click', resetPostForm);
+      postForm.addEventListener('submit', handleSavePost);
+
+      // Auto-deteksi saat Bunda memilih emoji dari keyboard HP
+      postsContainer.addEventListener('input', (e) => {
+        const inputEl = e.target.closest('input[data-action="emoji-input"]');
+        if (!inputEl || e.isComposing) return;
+
+        const emojis = extractEmojisFromText(inputEl.value);
+        if (emojis.length > 0) {
+          const postId = inputEl.dataset.id;
+          inputEl.value = '';
+          const uniqueEmojis = Array.from(new Set(emojis));
+          uniqueEmojis.forEach((emoji) => {
+            applyEmojiReaction(postId, emoji, 'add', null);
+          });
+        }
+      });
+
+      postsContainer.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        const inputEl = e.target.closest('input[data-action="emoji-input"]');
+        if (!inputEl) return;
+        e.preventDefault();
+        handleCustomEmojiSubmit(inputEl.dataset.id, inputEl);
+      });
+
+      postsContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+
+        const action = btn.dataset.action;
+        const postId = btn.dataset.id;
+
+        if (action === 'toggle-reaction') {
+          applyEmojiReaction(postId, btn.dataset.emoji, 'toggle', btn);
+        } else if (action === 'send-custom-emoji') {
+          const card = btn.closest('article');
+          const inputEl = card ? card.querySelector('input[data-action="emoji-input"]') : null;
+          handleCustomEmojiSubmit(postId, inputEl);
+        } else if (action === 'edit-post') {
+          startEditPost(postId);
+        } else if (action === 'delete-post') {
+          pendingDeletePostId = postId;
+          deleteModal.classList.remove('hidden');
+        }
+      });
+
+      btnCancelDelete.addEventListener('click', () => {
+        pendingDeletePostId = null;
+        deleteModal.classList.add('hidden');
+      });
+
+      btnConfirmDelete.addEventListener('click', () => {
+        if (pendingDeletePostId) {
+          handleDeletePost(pendingDeletePostId);
+          pendingDeletePostId = null;
+        }
+        deleteModal.classList.add('hidden');
+      });
+
+      // ---------------------------------------------------------
+      // 12. BOOT INSTAN (0ms RENDER + SYNC ASYNC DI LATAR BELAKANG)
+      // ---------------------------------------------------------
+      loadFromLocalCache();
+      renderPosts();
+      setTimeout(initFirebaseBackgroundSync, 50);
+    })();
+  </script>
+</body>
+</html>

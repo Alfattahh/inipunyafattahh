@@ -6,22 +6,23 @@
   <title>Ini Ruang Ceritaku</title>
   <style>
     /* =========================================================
-       1. DESIGN TOKENS & WARM PALETTE (0ms PURE INTERNAL CSS)
+       1. DESIGN TOKENS & PALET KREM HANGAT (0ms PURE INTERNAL CSS)
        ========================================================= */
     :root {
-      --bg-cream: #FDF8F3;
+      --bg-cream: #FAF7F2;
       --bg-card: #FFFFFF;
-      --bg-tint: #F6EFE7;
-      --bg-accent-soft: #F9E8E0;
-      --border-soft: #EAE0D5;
-      --border-strong: #D6C7B6;
+      --bg-tint: #F3EDE3;
+      --bg-comment: #F8F4ED;
+      --bg-accent-soft: #F8E8E1;
+      --border-soft: #EAE2D6;
+      --border-strong: #D5C8B6;
 
-      --text-espresso: #2C241E;
-      --text-cocoa: #594A3E;
-      --text-muted: #867567;
+      --text-espresso: #2C2621;
+      --text-cocoa: #594E44;
+      --text-muted: #877A6E;
 
-      --accent-primary: #C46D4E;
-      --accent-hover: #AE5A3D;
+      --accent-primary: #B85D3B;
+      --accent-hover: #9E4C2E;
       --accent-text: #FFFFFF;
 
       --status-online: #2E8B57;
@@ -33,13 +34,14 @@
       --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
 
-      --radius-lg: 16px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
       --radius-xl: 22px;
       --radius-full: 9999px;
 
-      --shadow-card: 0 2px 14px rgba(44, 36, 30, 0.045);
-      --shadow-float: 0 10px 28px rgba(44, 36, 30, 0.16);
-      --shadow-modal: 0 20px 48px rgba(44, 36, 30, 0.24);
+      --shadow-card: 0 2px 14px rgba(44, 38, 33, 0.045);
+      --shadow-float: 0 10px 28px rgba(44, 38, 33, 0.18);
+      --shadow-modal: 0 20px 48px rgba(44, 38, 33, 0.25);
     }
 
     *, *::before, *::after {
@@ -114,7 +116,7 @@
       }
     }
 
-    .header-top-meta {
+    .header-meta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -173,13 +175,13 @@
 
     .btn-lock {
       flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-md);
       background: var(--bg-tint);
       border: 1px solid var(--border-soft);
       color: var(--text-muted);
-      font-size: 18px;
+      font-size: 19px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -235,18 +237,18 @@
       margin-bottom: 14px;
     }
 
-    .latest-reaction-box {
+    .activity-banner {
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: var(--radius-lg);
       padding: 12px 14px;
       margin-bottom: 14px;
       font-size: 13.5px;
-      line-height: 1.5;
-      color: #FDF8F3;
+      line-height: 1.55;
+      color: #FAF7F2;
     }
 
-    .latest-reaction-label {
+    .activity-banner-label {
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -255,29 +257,29 @@
       margin-bottom: 3px;
     }
 
-    .admin-btn-grid {
+    .admin-action-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    @media (min-width: 480px) {
-      .admin-btn-grid {
-        grid-template-columns: 1fr 1fr;
+    @media (max-width: 420px) {
+      .admin-action-grid {
+        grid-template-columns: 1fr;
       }
     }
 
     .btn-bear-primary,
     .btn-bear-secondary {
       min-height: 48px;
-      padding: 10px 16px;
-      border-radius: 14px;
-      font-size: 14.5px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: transform 0.12s ease, background-color 0.15s ease;
     }
 
@@ -304,8 +306,8 @@
       transform: scale(0.98);
     }
 
-    .pin-footer-bar {
-      margin-top: 14px;
+    .admin-bottom-bar {
+      margin-top: 12px;
       padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
@@ -314,52 +316,15 @@
       gap: 8px;
     }
 
-    .btn-pin-toggle {
-      font-size: 12.5px;
+    .btn-exit-text {
+      font-size: 13px;
       color: #E7DDD3;
       text-decoration: underline;
       text-underline-offset: 4px;
       padding: 4px 0;
     }
 
-    .pin-editor-drawer {
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .pin-editor-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .input-pin-change {
-      width: 100%;
-      min-height: 46px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      background: #FFFFFF;
-      color: var(--text-espresso);
-      text-align: center;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 0.25em;
-    }
-
-    .btn-pin-save {
-      min-height: 46px;
-      padding: 0 18px;
-      border-radius: 12px;
-      background: var(--accent-primary);
-      color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* Form Buat & Edit Postingan */
+    /* Form Buat & Edit Cerita */
     .editor-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -419,7 +384,7 @@
     .field-textarea {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       background: var(--bg-cream);
       border: 1px solid var(--border-soft);
       color: var(--text-espresso);
@@ -505,7 +470,7 @@
 
     .photo-preview-card {
       margin-top: 12px;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       overflow: hidden;
       border: 1px solid var(--border-soft);
       background: #FFFFFF;
@@ -600,7 +565,7 @@
       }
     }
 
-    /* Ukuran huruf 18px agar sangat nyaman dibaca Bunda di HP */
+    /* Ukuran huruf nyaman dibaca Bunda (17.5px - 18px) */
     .story-content {
       font-size: 18px;
       line-height: 1.75;
@@ -750,7 +715,7 @@
     }
 
     /* =========================================================
-       5. SISTEM REAKSI EMOJI BUNDA
+       5. SISTEM REAKSI EMOJI & KOMENTAR BUNDA
        ========================================================= */
     .reaction-section {
       margin-top: 20px;
@@ -758,11 +723,14 @@
       border-top: 1px solid var(--border-soft);
     }
 
-    .reaction-hint {
-      font-size: 13.5px;
-      font-weight: 600;
+    .section-kicker {
+      font-size: 14px;
+      font-weight: 700;
       color: var(--text-cocoa);
       margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .reaction-row {
@@ -799,7 +767,7 @@
     .btn-pill-react.is-reacted {
       background: var(--bg-accent-soft);
       border-color: var(--accent-primary);
-      box-shadow: 0 0 0 3px rgba(196, 109, 78, 0.14);
+      box-shadow: 0 0 0 3px rgba(184, 93, 59, 0.14);
     }
 
     .pill-emoji {
@@ -846,7 +814,7 @@
       transform: scale(0.92);
     }
 
-    .custom-emoji-bar {
+    .inline-composer {
       margin-top: 10px;
       display: flex;
       align-items: center;
@@ -857,7 +825,7 @@
       width: 100%;
       min-height: 48px;
       padding: 10px 14px;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       background: var(--bg-cream);
       border: 1.5px solid var(--border-soft);
       font-size: 20px;
@@ -865,7 +833,7 @@
     }
 
     .input-custom-emoji::placeholder {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--text-muted);
     }
 
@@ -875,19 +843,136 @@
       background: #FFFFFF;
     }
 
-    .btn-send-emoji {
+    /* Bagian Komentar Bunda & Bear */
+    .comments-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .comment-bubble {
+      background: var(--bg-comment);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .comment-bubble.is-bear {
+      background: #F5EFE6;
+      border-color: #DFD3C3;
+    }
+
+    .comment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .comment-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sender-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .sender-badge.badge-bunda {
+      background: var(--bg-accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid rgba(184, 93, 59, 0.25);
+    }
+
+    .sender-badge.badge-bear {
+      background: var(--text-espresso);
+      color: #FFFFFF;
+    }
+
+    .comment-time {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-delete-comment {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-delete-comment:hover {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .comment-body {
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--text-espresso);
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .input-comment {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      font-size: 16px;
+      color: var(--text-espresso);
+    }
+
+    .input-comment::placeholder {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .input-comment:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      background: #FFFFFF;
+    }
+
+    .btn-inline-send {
       min-height: 48px;
       padding: 0 18px;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       background: var(--accent-primary);
       color: #FFFFFF;
       font-size: 14.5px;
       font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.12s ease;
     }
 
-    .btn-send-emoji:hover {
+    .btn-inline-send:hover {
       background: var(--accent-hover);
+    }
+
+    .btn-inline-send:active {
+      transform: scale(0.96);
     }
 
     /* Footer Aksi Mode Bear di Setiap Kartu */
@@ -902,7 +987,7 @@
     }
 
     .btn-story-edit {
-      min-height: 40px;
+      min-height: 42px;
       padding: 0 14px;
       border-radius: 12px;
       background: var(--bg-tint);
@@ -912,7 +997,7 @@
     }
 
     .btn-story-delete {
-      min-height: 40px;
+      min-height: 42px;
       padding: 0 14px;
       border-radius: 12px;
       background: var(--danger-bg);
@@ -928,7 +1013,7 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(44, 36, 30, 0.5);
+      background: rgba(44, 38, 33, 0.52);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -972,14 +1057,14 @@
       color: var(--text-cocoa);
       text-align: center;
       margin-top: 6px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .pin-entry-input {
       width: 100%;
       min-height: 54px;
       margin-top: 16px;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       background: var(--bg-tint);
       border: 1.5px solid var(--border-soft);
       text-align: center;
@@ -1012,7 +1097,7 @@
 
     .btn-modal-secondary {
       min-height: 48px;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       background: var(--bg-tint);
       color: var(--text-espresso);
       font-size: 14.5px;
@@ -1021,7 +1106,7 @@
 
     .btn-modal-primary {
       min-height: 48px;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       background: var(--accent-primary);
       color: #FFFFFF;
       font-size: 14.5px;
@@ -1030,7 +1115,7 @@
 
     .btn-modal-danger {
       min-height: 48px;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       background: var(--danger-btn);
       color: #FFFFFF;
       font-size: 14.5px;
@@ -1092,7 +1177,7 @@
          ========================================================= -->
     <header class="header-card">
       <div>
-        <div class="header-top-meta">
+        <div class="header-meta-row">
           <span class="sync-pill" title="Status koneksi database">
             <span id="sync-dot" class="sync-dot"></span>
             <span id="sync-label">Menyambungkan...</span>
@@ -1118,45 +1203,28 @@
     <section id="admin-panel" class="admin-wrapper hidden">
       <div class="admin-hero">
         <div class="admin-hero-title">🐻 Mode Bear</div>
-        <div class="admin-hero-sub">Tulis cerita, pasang lagu, dan unggah foto untuk Bunda</div>
+        <div class="admin-hero-sub">Tulis cerita, pasang lagu, foto, atau balas komentar Bunda</div>
 
-        <!-- Ringkasan Reaksi Terakhir Bunda -->
-        <div class="latest-reaction-box">
-          <div class="latest-reaction-label">Aktivitas Reaksi Bunda</div>
-          <div id="latest-reaction-summary">Belum ada reaksi baru dari Bunda.</div>
+        <!-- Ringkasan Aktivitas Terakhir Bunda -->
+        <div class="activity-banner">
+          <div class="activity-banner-label">Aktivitas Terakhir Bunda</div>
+          <div id="latest-activity-summary">Belum ada interaksi baru dari Bunda.</div>
         </div>
 
-        <div class="admin-btn-grid">
+        <div class="admin-action-grid">
           <button id="btn-copy-url" type="button" class="btn-bear-primary">
-            🔗 Salin Link untuk Bunda
+            🔗 Salin Link
           </button>
-          <button id="btn-exit-bear" type="button" class="btn-bear-secondary">
-            🔒 Keluar Mode Bear
+          <button id="btn-open-change-pin" type="button" class="btn-bear-secondary">
+            🔐 Ganti PIN
           </button>
         </div>
 
-        <div class="pin-footer-bar">
-          <button id="btn-toggle-pin-drawer" type="button" class="btn-pin-toggle">
-            Ubah PIN Mode Bear
+        <div class="admin-bottom-bar">
+          <button id="btn-exit-bear" type="button" class="btn-exit-text">
+            Keluar Mode Bear
           </button>
           <span style="font-size: 12px; color: #C5B8AC;">PIN default: 1234</span>
-        </div>
-
-        <div id="pin-drawer" class="pin-editor-drawer hidden">
-          <label for="input-new-pin" style="font-size: 13px; font-weight: 700;">
-            Masukkan PIN Baru (4 digit angka):
-          </label>
-          <div class="pin-editor-row">
-            <input
-              id="input-new-pin"
-              type="tel"
-              inputmode="numeric"
-              maxlength="4"
-              placeholder="2580"
-              class="input-pin-change"
-            />
-            <button id="btn-save-new-pin" type="button" class="btn-pin-save">Simpan</button>
-          </div>
         </div>
       </div>
 
@@ -1238,13 +1306,13 @@
   </div>
 
   <!-- =========================================================
-       MODAL INPUT PIN MODE BEAR
+       MODAL MASUK MODE BEAR (INPUT PIN)
        ========================================================= -->
   <div id="modal-pin" class="modal-overlay hidden">
     <div class="modal-box">
       <div class="modal-emoji-badge">🐻</div>
       <h2 class="modal-heading">Masuk Mode Bear</h2>
-      <p class="modal-text">Masukkan 4 digit PIN untuk menulis atau mengedit cerita.</p>
+      <p class="modal-text">Masukkan 4 digit PIN untuk menulis cerita atau membalas komentar sebagai Bear.</p>
       <input
         id="input-pin-verify"
         type="password"
@@ -1262,13 +1330,37 @@
   </div>
 
   <!-- =========================================================
-       MODAL KONFIRMASI HAPUS CERITA
+       MODAL GANTI PIN MODE BEAR
+       ========================================================= -->
+  <div id="modal-change-pin" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-emoji-badge">🔐</div>
+      <h2 class="modal-heading">Ganti PIN Mode Bear</h2>
+      <p class="modal-text">Masukkan 4 digit angka PIN baru yang mudah Bear ingat.</p>
+      <input
+        id="input-new-pin"
+        type="tel"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="1234"
+        class="pin-entry-input"
+      />
+      <p id="change-pin-error" class="pin-error-text hidden">PIN baru wajib 4 digit angka.</p>
+      <div class="modal-actions">
+        <button id="btn-change-pin-cancel" type="button" class="btn-modal-secondary">Batal</button>
+        <button id="btn-change-pin-save" type="button" class="btn-modal-primary">Simpan PIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL KONFIRMASI HAPUS (CERITA / KOMENTAR)
        ========================================================= -->
   <div id="modal-delete" class="modal-overlay hidden">
     <div class="modal-box">
       <div class="modal-emoji-badge">🗑️</div>
-      <h2 class="modal-heading">Hapus Cerita Ini?</h2>
-      <p class="modal-text">Cerita yang sudah dihapus tidak bisa dikembalikan lagi. Lanjutkan?</p>
+      <h2 id="delete-modal-heading" class="modal-heading">Hapus Item Ini?</h2>
+      <p id="delete-modal-text" class="modal-text">Data yang sudah dihapus tidak bisa dikembalikan lagi. Lanjutkan?</p>
       <div class="modal-actions">
         <button id="btn-delete-cancel" type="button" class="btn-modal-secondary">Batal</button>
         <button id="btn-delete-confirm" type="button" class="btn-modal-danger">Ya, Hapus</button>
@@ -1280,20 +1372,20 @@
        TOAST NOTIFIKASI
        ========================================================= -->
   <div id="toast-box" role="status" aria-live="polite" class="toast-container">
-    <div id="toast-text" class="toast-badge">Reaksi terkirim 🤍</div>
+    <div id="toast-text" class="toast-badge">Tersimpan 🤍</div>
   </div>
 
   <!-- =========================================================
-       SCRIPT 1 (SINKRON - 0ms INSTANT RENDER DARI LOCALSTORAGE)
+       SCRIPT SINKRON: 0ms INSTANT RENDER + HYBRID FIRESTORE SYNC
        ========================================================= -->
   <script>
     (function () {
       'use strict';
 
-      const STORAGE_POSTS = 'rc_bearbanz_posts_v2';
-      const STORAGE_SETTINGS = 'rc_bearbanz_settings_v2';
-      const STORAGE_ACTIVITY = 'rc_bearbanz_activity_v2';
-      const STORAGE_MY_REACTIONS = 'rc_bearbanz_my_reactions_v2';
+      const STORAGE_POSTS = 'rc_bearbanz_posts_v3';
+      const STORAGE_CONFIG = 'rc_bearbanz_config_v3';
+      const STORAGE_MY_REACTIONS = 'rc_bearbanz_my_reactions_v3';
+      const STORAGE_SEEDED = 'rc_bearbanz_seeded_v3';
 
       const QUICK_EMOJIS = ['❤️', '🫂', '😊', '🙏', '👍'];
 
@@ -1303,55 +1395,38 @@
         content:
           'ini ruang cerita ku. jadi bunda cuma perlu kasih reaksi aja.\n\n' +
           'Kalau Bear lagi pengen berbagi cerita, tulisan singkat, foto, atau lagu yang lagi didengerin, semuanya bakal Bear taruh di sini.\n\n' +
-          'Bunda cukup baca dengan santai, lalu ketuk emoji di bawah atau pilih emoji apa pun langsung dari keyboard HP Bunda ya 🫂',
+          'Bunda cukup baca dengan santai, lalu ketuk emoji di bawah atau tulis komentar singkat kalau Bunda mau 🫂',
         imageUrl: '',
         musicInput: 'Tulus - Diri',
         createdAt: Date.now(),
-        reactions: { '❤️': 1 }
+        reactions: { '❤️': 1 },
+        comments: []
       };
 
-      // State Global Terbagi antara Script Sinkron & Module Firebase
       const appState = {
         isBearMode: false,
         posts: [],
-        settings: {
-          pin: '1234'
-        },
-        activity: {
-          lastEmoji: '',
-          lastPostTitle: '',
-          lastPostId: '',
-          updatedAt: null
+        config: {
+          pin: '1234',
+          lastBundaActivity: null
         },
         myReactions: {}, // { [postId]: ['❤️', '🫂'] }
         editingId: null,
-        deletingId: null,
+        deleteTarget: null, // { type: 'post' | 'comment', postId, commentId? }
         compressedPhotoDataUrl: '',
-        cloud: null // Diisi oleh module Firebase saat terhubung
+        db: null
       };
 
-      window.__RC_APP__ = appState;
-
       // -------------------------------------------------------
-      // 1. LOAD CACHE LOKAL SECARA SINKRON (0ms)
+      // 1. MUAT CACHE LOKAL SECARA SINKRON (0ms)
       // -------------------------------------------------------
-      function loadLocalState() {
+      function loadLocalCache() {
         try {
-          const rawSettings = localStorage.getItem(STORAGE_SETTINGS);
-          if (rawSettings) {
-            const parsedSettings = JSON.parse(rawSettings);
-            if (parsedSettings && typeof parsedSettings === 'object') {
-              appState.settings = Object.assign(appState.settings, parsedSettings);
-            }
-          }
-        } catch (e) {}
-
-        try {
-          const rawActivity = localStorage.getItem(STORAGE_ACTIVITY);
-          if (rawActivity) {
-            const parsedActivity = JSON.parse(rawActivity);
-            if (parsedActivity && typeof parsedActivity === 'object') {
-              appState.activity = Object.assign(appState.activity, parsedActivity);
+          const rawConfig = localStorage.getItem(STORAGE_CONFIG);
+          if (rawConfig) {
+            const parsed = JSON.parse(rawConfig);
+            if (parsed && typeof parsed === 'object') {
+              appState.config = Object.assign(appState.config, parsed);
             }
           }
         } catch (e) {}
@@ -1359,9 +1434,9 @@
         try {
           const rawMyReact = localStorage.getItem(STORAGE_MY_REACTIONS);
           if (rawMyReact) {
-            const parsedMyReact = JSON.parse(rawMyReact);
-            if (parsedMyReact && typeof parsedMyReact === 'object') {
-              appState.myReactions = parsedMyReact;
+            const parsed = JSON.parse(rawMyReact);
+            if (parsed && typeof parsed === 'object') {
+              appState.myReactions = parsed;
             }
           }
         } catch (e) {}
@@ -1369,56 +1444,47 @@
         try {
           const rawPosts = localStorage.getItem(STORAGE_POSTS);
           if (rawPosts) {
-            const parsedPosts = JSON.parse(rawPosts);
-            if (Array.isArray(parsedPosts) && parsedPosts.length > 0) {
-              appState.posts = parsedPosts;
+            const parsed = JSON.parse(rawPosts);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              appState.posts = parsed;
               return;
             }
           }
         } catch (e) {}
 
         appState.posts = [Object.assign({}, WELCOME_POST)];
-        persistPostsLocal();
+        savePostsLocal();
       }
 
-      function persistPostsLocal() {
+      function savePostsLocal() {
         try {
           localStorage.setItem(STORAGE_POSTS, JSON.stringify(appState.posts));
         } catch (e) {}
       }
 
-      function persistSettingsLocal() {
+      function saveConfigLocal() {
         try {
-          localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(appState.settings));
+          localStorage.setItem(STORAGE_CONFIG, JSON.stringify(appState.config));
         } catch (e) {}
       }
 
-      function persistActivityLocal() {
-        try {
-          localStorage.setItem(STORAGE_ACTIVITY, JSON.stringify(appState.activity));
-        } catch (e) {}
-      }
-
-      function persistMyReactionsLocal() {
+      function saveMyReactionsLocal() {
         try {
           localStorage.setItem(STORAGE_MY_REACTIONS, JSON.stringify(appState.myReactions));
         } catch (e) {}
       }
 
       // -------------------------------------------------------
-      // 2. REFERENSI DOM
+      // 2. REFERENSI ELEMEN DOM
       // -------------------------------------------------------
       const syncDot = document.getElementById('sync-dot');
       const syncLabel = document.getElementById('sync-label');
       const btnLockToggle = document.getElementById('btn-lock-toggle');
       const adminPanel = document.getElementById('admin-panel');
-      const latestReactionSummary = document.getElementById('latest-reaction-summary');
+      const latestActivitySummary = document.getElementById('latest-activity-summary');
       const btnCopyUrl = document.getElementById('btn-copy-url');
+      const btnOpenChangePin = document.getElementById('btn-open-change-pin');
       const btnExitBear = document.getElementById('btn-exit-bear');
-      const btnTogglePinDrawer = document.getElementById('btn-toggle-pin-drawer');
-      const pinDrawer = document.getElementById('pin-drawer');
-      const inputNewPin = document.getElementById('input-new-pin');
-      const btnSaveNewPin = document.getElementById('btn-save-new-pin');
 
       const storyForm = document.getElementById('story-form');
       const editorHeading = document.getElementById('editor-heading');
@@ -1443,7 +1509,15 @@
       const btnPinCancel = document.getElementById('btn-pin-cancel');
       const btnPinConfirm = document.getElementById('btn-pin-confirm');
 
+      const modalChangePin = document.getElementById('modal-change-pin');
+      const inputNewPin = document.getElementById('input-new-pin');
+      const changePinError = document.getElementById('change-pin-error');
+      const btnChangePinCancel = document.getElementById('btn-change-pin-cancel');
+      const btnChangePinSave = document.getElementById('btn-change-pin-save');
+
       const modalDelete = document.getElementById('modal-delete');
+      const deleteModalHeading = document.getElementById('delete-modal-heading');
+      const deleteModalText = document.getElementById('delete-modal-text');
       const btnDeleteCancel = document.getElementById('btn-delete-cancel');
       const btnDeleteConfirm = document.getElementById('btn-delete-confirm');
 
@@ -1454,6 +1528,15 @@
       // -------------------------------------------------------
       // 3. UTILITAS FORMATTER, ESCAPE & EMOJI EXTRACTOR
       // -------------------------------------------------------
+      function setSyncStatus(isOnline, labelText) {
+        if (isOnline) {
+          syncDot.classList.add('is-online');
+        } else {
+          syncDot.classList.remove('is-online');
+        }
+        syncLabel.textContent = labelText;
+      }
+
       function showToast(message) {
         toastText.textContent = message;
         toastBox.classList.add('is-shown');
@@ -1491,6 +1574,26 @@
           return `${datePart} • ${timePart} WIB`;
         } catch (e) {
           return new Date(ts).toLocaleString('id-ID');
+        }
+      }
+
+      function formatShortTime(ts) {
+        if (!ts) return '';
+        try {
+          const d = new Date(ts);
+          const datePart = new Intl.DateTimeFormat('id-ID', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+          }).format(d);
+          const timePart = new Intl.DateTimeFormat('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(d).replace('.', ':');
+          return `${datePart} • ${timePart}`;
+        } catch (e) {
+          return '';
         }
       }
 
@@ -1533,7 +1636,7 @@
         } else {
           appState.myReactions[postId] = current.filter((item) => item !== emoji);
         }
-        persistMyReactionsLocal();
+        saveMyReactionsLocal();
       }
 
       // -------------------------------------------------------
@@ -1639,17 +1742,17 @@
       }
 
       // -------------------------------------------------------
-      // 5. KOMPRESI FOTO OTOMATIS (MAKS 900PX, JPEG 0.72, < 200KB)
+      // 5. KOMPRESI FOTO CLIENT-SIDE (CANVAS MAX 900PX, JPEG 0.72)
       // -------------------------------------------------------
-      function compressPhotoUnder200KB(file) {
+      function compressPhotoCanvas(file) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
-          reader.onerror = () => reject(new Error('Gagal membaca foto'));
+          reader.onerror = () => reject(new Error('Gagal membaca file foto'));
           reader.onload = (ev) => {
             const img = new Image();
-            img.onerror = () => reject(new Error('File bukan gambar valid'));
+            img.onerror = () => reject(new Error('Format foto tidak didukung'));
             img.onload = () => {
-              const MAX_DATA_URL_LEN = 260000; // ~190 KB binary, aman di bawah 200 KB
+              const MAX_DATA_URL_LEN = 260000; // ~190 KB aman untuk dokumen Firestore
               let maxWidth = 900;
               let quality = 0.72;
               let dataUrl = '';
@@ -1687,23 +1790,69 @@
       }
 
       // -------------------------------------------------------
-      // 6. RENDER UI (0ms INSTANT)
+      // 6. RENDER UI & PRESERVASI INPUT AKTIF SAAT SYNC
       // -------------------------------------------------------
-      function renderLatestReactionBanner() {
-        const act = appState.activity;
-        if (act && act.lastEmoji && act.updatedAt) {
-          const titleText = act.lastPostTitle ? `"${escapeHtml(act.lastPostTitle)}"` : 'ceritamu';
-          latestReactionSummary.innerHTML =
-            `Reaksi terakhir Bunda: <strong style="font-size: 16px;">${escapeHtml(act.lastEmoji)}</strong> pada <strong>${titleText}</strong><br>` +
-            `<span style="font-size: 12px; color: #D7CCC2;">${formatIndoDate(act.updatedAt)}</span>`;
+      function renderActivityBanner() {
+        const act = appState.config.lastBundaActivity;
+        if (act && act.timestamp) {
+          const titleLabel = act.postTitle ? `"${escapeHtml(act.postTitle)}"` : 'ceritamu';
+          if (act.type === 'comment') {
+            latestActivitySummary.innerHTML =
+              `Bunda berkomentar: <strong>"${escapeHtml(act.detail || '')}"</strong> pada <strong>${titleLabel}</strong><br>` +
+              `<span style="font-size: 12px; color: #D7CCC2;">${formatIndoDate(act.timestamp)}</span>`;
+          } else {
+            latestActivitySummary.innerHTML =
+              `Bunda memberi reaksi <strong style="font-size: 16px;">${escapeHtml(act.detail || '❤️')}</strong> pada <strong>${titleLabel}</strong><br>` +
+              `<span style="font-size: 12px; color: #D7CCC2;">${formatIndoDate(act.timestamp)}</span>`;
+          }
         } else {
-          latestReactionSummary.textContent = 'Belum ada reaksi baru dari Bunda.';
+          latestActivitySummary.textContent = 'Belum ada interaksi baru dari Bunda.';
+        }
+      }
+
+      function captureDraftInputs() {
+        const drafts = {};
+        const inputs = feedContainer.querySelectorAll('input[id]');
+        inputs.forEach((el) => {
+          if (el.value) {
+            drafts[el.id] = el.value;
+          }
+        });
+        const activeEl = document.activeElement;
+        const focusState =
+          activeEl && feedContainer.contains(activeEl) && activeEl.id
+            ? {
+                id: activeEl.id,
+                start: activeEl.selectionStart,
+                end: activeEl.selectionEnd
+              }
+            : null;
+        return { drafts, focusState };
+      }
+
+      function restoreDraftInputs(snapshot) {
+        if (!snapshot) return;
+        Object.entries(snapshot.drafts).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el) el.value = val;
+        });
+        if (snapshot.focusState) {
+          const target = document.getElementById(snapshot.focusState.id);
+          if (target) {
+            target.focus();
+            try {
+              if (typeof snapshot.focusState.start === 'number') {
+                target.setSelectionRange(snapshot.focusState.start, snapshot.focusState.end);
+              }
+            } catch (e) {}
+          }
         }
       }
 
       function renderFeed() {
-        renderLatestReactionBanner();
+        renderActivityBanner();
 
+        const snapshot = captureDraftInputs();
         const sorted = [...appState.posts].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
         if (sorted.length === 0) {
@@ -1712,18 +1861,23 @@
               <div style="font-size: 32px; margin-bottom: 8px;">🐻🤍</div>
               <h2 class="story-title">Belum ada cerita hari ini</h2>
               <p class="story-content" style="color: var(--text-cocoa);">
-                Nanti kalau Bear sudah menulis cerita atau menaruh lagu di sini, Bunda bisa langsung membacanya dan memberi reaksi emoji.
+                Nanti kalau Bear sudah menulis cerita atau menaruh lagu di sini, Bunda bisa langsung membacanya, memberi reaksi emoji, dan menulis komentar.
               </p>
             </article>
           `;
           return;
         }
 
+        const commentPlaceholder = appState.isBearMode
+          ? 'Balas komentar sebagai Bear...'
+          : 'Tulis komentar...';
+
         feedContainer.innerHTML = sorted.map((post) => {
           const reactions = post.reactions || {};
+          const comments = Array.isArray(post.comments) ? post.comments : [];
           const formattedBody = escapeHtml(post.content || '').replace(/\n/g, '<br>');
 
-          // Daftar pill reaksi yang sudah memiliki hitungan > 0 (termasuk emoji kustom)
+          // 1. Pill reaksi yang sudah aktif (> 0)
           const activeEntries = Object.entries(reactions)
             .filter(([, count]) => Number(count) > 0)
             .sort((a, b) => Number(b[1]) - Number(a[1]));
@@ -1746,7 +1900,7 @@
             `;
           }).join('');
 
-          // Tombol reaksi cepat untuk emoji yang belum tampil sebagai pill
+          // 2. Tombol reaksi cepat bawaan yang belum muncul di pill
           const activeEmojiSet = new Set(activeEntries.map(([emoji]) => emoji));
           const quickButtonsHtml = QUICK_EMOJIS
             .filter((emoji) => !activeEmojiSet.has(emoji))
@@ -1761,6 +1915,39 @@
               >${escapeHtml(emoji)}</button>
             `).join('');
 
+          // 3. Daftar komentar pada postingan ini
+          const commentsListHtml = comments.length > 0
+            ? `
+              <div class="comment-list">
+                ${comments.map((c) => {
+                  const isBearSender = c.sender === 'Bear';
+                  const badgeClass = isBearSender ? 'badge-bear' : 'badge-bunda';
+                  const senderLabel = isBearSender ? '🐻 Bear' : '🤍 Bunda';
+                  const formattedCommentText = escapeHtml(c.text || '').replace(/\n/g, '<br>');
+                  return `
+                    <div class="comment-bubble ${isBearSender ? 'is-bear' : ''}">
+                      <div class="comment-head">
+                        <div class="comment-meta-left">
+                          <span class="sender-badge ${badgeClass}">${senderLabel}</span>
+                          <span class="comment-time">${formatShortTime(c.createdAt)}</span>
+                        </div>
+                        <button
+                          type="button"
+                          data-action="delete-comment"
+                          data-post-id="${escapeHtml(post.id)}"
+                          data-comment-id="${escapeHtml(c.id)}"
+                          class="btn-delete-comment"
+                        >Hapus</button>
+                      </div>
+                      <div class="comment-body">${formattedCommentText}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `
+            : '';
+
+          // 4. Tombol Edit & Hapus cerita (khusus Mode Bear)
           const adminBarHtml = appState.isBearMode
             ? `
               <div class="story-admin-bar">
@@ -1795,21 +1982,24 @@
 
               ${renderMusicBlock(post.musicInput)}
 
+              <!-- Bagian Reaksi Emoji -->
               <div class="reaction-section">
-                <p class="reaction-hint">Kasih reaksi Bunda (ketuk ulang untuk batal):</p>
+                <div class="section-kicker">
+                  <span>Reaksi Bunda (ketuk ulang untuk batal)</span>
+                </div>
                 <div class="reaction-row">
                   ${activePillHtml}
                   ${quickButtonsHtml}
                 </div>
 
-                <div class="custom-emoji-bar">
+                <div class="inline-composer">
                   <input
-                    id="custom-emoji-input-${escapeHtml(post.id)}"
+                    id="emoji-input-${escapeHtml(post.id)}"
                     type="text"
-                    data-action="custom-emoji-input"
+                    data-action="emoji-input"
                     data-post-id="${escapeHtml(post.id)}"
-                    placeholder="Atau ketik emoji dari keyboard HP..."
-                    aria-label="Ketik emoji bebas dari keyboard HP"
+                    placeholder="Ketik emoji..."
+                    aria-label="Ketik emoji dari keyboard HP"
                     autocomplete="off"
                     class="input-custom-emoji"
                   />
@@ -1817,9 +2007,38 @@
                     type="button"
                     data-action="send-custom-emoji"
                     data-post-id="${escapeHtml(post.id)}"
-                    class="btn-send-emoji"
+                    class="btn-inline-send"
                   >
                     + Kirim
+                  </button>
+                </div>
+              </div>
+
+              <!-- Bagian Komentar Bunda & Bear -->
+              <div class="comments-section">
+                <div class="section-kicker">
+                  <span>Komentar ${comments.length > 0 ? `(${comments.length})` : ''}</span>
+                </div>
+
+                ${commentsListHtml}
+
+                <div class="inline-composer">
+                  <input
+                    id="comment-input-${escapeHtml(post.id)}"
+                    type="text"
+                    data-action="comment-input"
+                    data-post-id="${escapeHtml(post.id)}"
+                    placeholder="${escapeHtml(commentPlaceholder)}"
+                    aria-label="Tulis komentar"
+                    class="input-comment"
+                  />
+                  <button
+                    type="button"
+                    data-action="send-comment"
+                    data-post-id="${escapeHtml(post.id)}"
+                    class="btn-inline-send"
+                  >
+                    Kirim
                   </button>
                 </div>
               </div>
@@ -1828,12 +2047,42 @@
             </article>
           `;
         }).join('');
+
+        restoreDraftInputs(snapshot);
       }
 
       // -------------------------------------------------------
-      // 7. LOGIKA REAKSI BUNDA (LOCAL + FIRESTORE REAL-TIME)
+      // 7. OPERASI FIRESTORE REAL-TIME & OPTIMISTIC UI
       // -------------------------------------------------------
-      async function handleReactionAction(postId, emoji, mode, triggerBtn) {
+      function getPostShortTitle(postId) {
+        const post = appState.posts.find((p) => p.id === postId);
+        if (!post) return 'Cerita Bear';
+        if (post.title) return post.title;
+        if (post.content) return post.content.slice(0, 40);
+        return 'Cerita Bear';
+      }
+
+      function recordBundaActivity(type, detail, postId) {
+        const payload = {
+          type,
+          detail,
+          postTitle: getPostShortTitle(postId),
+          postId,
+          timestamp: Date.now()
+        };
+        appState.config.lastBundaActivity = payload;
+        saveConfigLocal();
+
+        if (appState.db) {
+          appState.db
+            .collection('settings')
+            .doc('config')
+            .set({ lastBundaActivity: payload }, { merge: true })
+            .catch(() => {});
+        }
+      }
+
+      function handleReaction(postId, emoji, mode, triggerBtn) {
         if (!emoji) return;
 
         if (triggerBtn) {
@@ -1845,39 +2094,21 @@
         const alreadyReacted = hasDeviceReacted(postId, emoji);
         let delta = 1;
 
-        if (mode === 'toggle') {
-          if (alreadyReacted) {
-            setDeviceReacted(postId, emoji, false);
-            delta = -1;
-          } else {
-            setDeviceReacted(postId, emoji, true);
-            delta = 1;
-          }
+        if (alreadyReacted) {
+          setDeviceReacted(postId, emoji, false);
+          delta = -1;
         } else {
-          // Mode 'add' dari input keyboard bebas
-          if (!alreadyReacted) {
-            setDeviceReacted(postId, emoji, true);
-            delta = 1;
-          } else {
-            // Jika emoji tersebut sudah dipilih sebelumnya, batalkan (toggle)
-            setDeviceReacted(postId, emoji, false);
-            delta = -1;
-          }
+          setDeviceReacted(postId, emoji, true);
+          delta = 1;
         }
 
         if (delta > 0) {
-          showToast(`Reaksi ${emoji} terkirim ke Bear 🤍`);
+          showToast(`Reaksi ${emoji} terkirim 🤍`);
         } else {
           showToast(`Reaksi ${emoji} dibatalkan`);
         }
 
-        const targetPost = appState.posts.find((p) => p.id === postId);
-        const postLabel = targetPost
-          ? (targetPost.title || (targetPost.content ? targetPost.content.slice(0, 40) : 'Cerita Bear'))
-          : 'Cerita Bear';
-        const now = Date.now();
-
-        // Update instan di localStorage
+        // Optimistic update localStorage & UI
         appState.posts = appState.posts.map((p) => {
           if (p.id !== postId) return p;
           const nextReactions = Object.assign({}, p.reactions || {});
@@ -1889,38 +2120,111 @@
           }
           return Object.assign({}, p, { reactions: nextReactions });
         });
-        persistPostsLocal();
+        savePostsLocal();
 
-        if (delta > 0) {
-          appState.activity.lastEmoji = emoji;
-          appState.activity.lastPostTitle = postLabel;
-          appState.activity.lastPostId = postId;
-          appState.activity.updatedAt = now;
-          persistActivityLocal();
+        if (delta > 0 && !appState.isBearMode) {
+          recordBundaActivity('reaction', emoji, postId);
         }
 
         renderFeed();
 
-        // Sinkronisasi ke Firebase Firestore jika terhubung
-        if (appState.cloud) {
-          appState.cloud.syncReaction(
-            postId,
-            emoji,
-            delta,
-            delta > 0
-              ? {
-                  lastEmoji: emoji,
-                  lastPostTitle: postLabel,
-                  lastPostId: postId,
-                  updatedAt: now
-                }
-              : null
-          );
+        // Transaksi atomik ke Firestore
+        if (appState.db) {
+          const postRef = appState.db.collection('posts').doc(postId);
+          appState.db
+            .runTransaction(async (tx) => {
+              const snap = await tx.get(postRef);
+              if (!snap.exists) return;
+              const data = snap.data() || {};
+              const reactions = Object.assign({}, data.reactions || {});
+              const nextVal = Math.max(0, Number(reactions[emoji] || 0) + delta);
+              if (nextVal === 0) {
+                delete reactions[emoji];
+              } else {
+                reactions[emoji] = nextVal;
+              }
+              tx.update(postRef, { reactions });
+            })
+            .catch(() => {});
+        }
+      }
+
+      function handleAddComment(postId, rawText) {
+        const text = (rawText || '').trim();
+        if (!text) {
+          showToast('Tulis komentar dulu ya sebelum dikirim.');
+          return;
+        }
+
+        const sender = appState.isBearMode ? 'Bear' : 'Bunda';
+        const newComment = {
+          id: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          sender,
+          text,
+          createdAt: Date.now()
+        };
+
+        // Optimistic update localStorage & UI
+        appState.posts = appState.posts.map((p) => {
+          if (p.id !== postId) return p;
+          const existing = Array.isArray(p.comments) ? p.comments : [];
+          return Object.assign({}, p, { comments: [...existing, newComment] });
+        });
+        savePostsLocal();
+
+        if (!appState.isBearMode) {
+          const snippet = text.length > 60 ? text.slice(0, 60) + '...' : text;
+          recordBundaActivity('comment', snippet, postId);
+        }
+
+        renderFeed();
+        showToast(sender === 'Bear' ? 'Balasan Bear terkirim 🐻' : 'Komentar Bunda terkirim 🤍');
+
+        // Transaksi atomik ke Firestore agar komentar tidak saling menimpa
+        if (appState.db) {
+          const postRef = appState.db.collection('posts').doc(postId);
+          appState.db
+            .runTransaction(async (tx) => {
+              const snap = await tx.get(postRef);
+              if (!snap.exists) return;
+              const data = snap.data() || {};
+              const existing = Array.isArray(data.comments) ? data.comments : [];
+              tx.update(postRef, { comments: [...existing, newComment] });
+            })
+            .catch(() => {});
+        }
+      }
+
+      function executeDeleteComment(postId, commentId) {
+        appState.posts = appState.posts.map((p) => {
+          if (p.id !== postId) return p;
+          const existing = Array.isArray(p.comments) ? p.comments : [];
+          return Object.assign({}, p, {
+            comments: existing.filter((c) => c.id !== commentId)
+          });
+        });
+        savePostsLocal();
+        renderFeed();
+        showToast('Komentar telah dihapus.');
+
+        if (appState.db) {
+          const postRef = appState.db.collection('posts').doc(postId);
+          appState.db
+            .runTransaction(async (tx) => {
+              const snap = await tx.get(postRef);
+              if (!snap.exists) return;
+              const data = snap.data() || {};
+              const existing = Array.isArray(data.comments) ? data.comments : [];
+              tx.update(postRef, {
+                comments: existing.filter((c) => c.id !== commentId)
+              });
+            })
+            .catch(() => {});
         }
       }
 
       // -------------------------------------------------------
-      // 8. CRUD CERITA & MODE BEAR
+      // 8. MODE BEAR, EDITOR CERITA & MODAL
       // -------------------------------------------------------
       function setBearMode(enabled) {
         appState.isBearMode = enabled;
@@ -2008,7 +2312,7 @@
         temp.setSelectionRange(0, 99999);
         try {
           document.execCommand('copy');
-          showToast('Link web tersalin! Siap dikirim ke WA Bunda 🤍');
+          showToast('Link tersalin! Siap dikirim ke WA Bunda 🤍');
         } catch (e) {
           showToast('Salin alamat web dari browser atas ya Bear.');
         }
@@ -2016,7 +2320,7 @@
       }
 
       // -------------------------------------------------------
-      // 9. EVENT LISTENERS UI
+      // 9. EVENT LISTENERS
       // -------------------------------------------------------
       btnLockToggle.addEventListener('click', () => {
         if (appState.isBearMode) {
@@ -2035,17 +2339,14 @@
         showToast('Keluar dari Mode Bear 🔒');
       });
 
-      btnPinCancel.addEventListener('click', () => {
-        modalPin.classList.add('hidden');
-      });
-
+      btnPinCancel.addEventListener('click', () => modalPin.classList.add('hidden'));
       modalPin.addEventListener('click', (e) => {
         if (e.target === modalPin) modalPin.classList.add('hidden');
       });
 
       function verifyBearPin() {
         const entered = inputPinVerify.value.trim();
-        if (entered === String(appState.settings.pin || '1234')) {
+        if (entered === String(appState.config.pin || '1234')) {
           modalPin.classList.add('hidden');
           setBearMode(true);
           showToast('Selamat datang kembali, Bear 🐻');
@@ -2061,29 +2362,46 @@
         if (e.key === 'Enter') verifyBearPin();
       });
 
-      btnCopyUrl.addEventListener('click', copyCurrentUrl);
-
-      btnTogglePinDrawer.addEventListener('click', () => {
-        pinDrawer.classList.toggle('hidden');
+      // Modal Ganti PIN
+      btnOpenChangePin.addEventListener('click', () => {
+        inputNewPin.value = '';
+        changePinError.classList.add('hidden');
+        modalChangePin.classList.remove('hidden');
+        setTimeout(() => inputNewPin.focus(), 60);
       });
 
-      btnSaveNewPin.addEventListener('click', () => {
+      btnChangePinCancel.addEventListener('click', () => modalChangePin.classList.add('hidden'));
+      modalChangePin.addEventListener('click', (e) => {
+        if (e.target === modalChangePin) modalChangePin.classList.add('hidden');
+      });
+
+      function saveNewBearPin() {
         const nextPin = inputNewPin.value.trim();
         if (!/^\d{4}$/.test(nextPin)) {
-          showToast('PIN baru harus berupa 4 digit angka ya.');
+          changePinError.classList.remove('hidden');
+          inputNewPin.focus();
           return;
         }
-        appState.settings.pin = nextPin;
-        persistSettingsLocal();
-        inputNewPin.value = '';
-        pinDrawer.classList.add('hidden');
+        appState.config.pin = nextPin;
+        saveConfigLocal();
+        modalChangePin.classList.add('hidden');
         showToast('PIN Mode Bear berhasil diperbarui 🔐');
 
-        if (appState.cloud) {
-          appState.cloud.saveSettings({ pin: nextPin });
+        if (appState.db) {
+          appState.db
+            .collection('settings')
+            .doc('config')
+            .set({ pin: nextPin }, { merge: true })
+            .catch(() => {});
         }
+      }
+
+      btnChangePinSave.addEventListener('click', saveNewBearPin);
+      inputNewPin.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') saveNewBearPin();
       });
 
+      btnCopyUrl.addEventListener('click', copyCurrentUrl);
       inputMusic.addEventListener('input', (e) => updateMusicHint(e.target.value));
 
       inputPhotoFile.addEventListener('change', async (e) => {
@@ -2091,7 +2409,7 @@
         if (!file) return;
         try {
           showToast('Mengompres foto agar ringan...');
-          const compressed = await compressPhotoUnder200KB(file);
+          const compressed = await compressPhotoCanvas(file);
           appState.compressedPhotoDataUrl = compressed;
           const kb = Math.round((compressed.length * 3) / 4 / 1024);
           photoPreviewImg.src = compressed;
@@ -2131,17 +2449,22 @@
         try {
           if (appState.editingId) {
             const targetId = appState.editingId;
+            const updatedAt = Date.now();
             appState.posts = appState.posts.map((p) =>
               p.id === targetId
-                ? Object.assign({}, p, { title, content, musicInput, imageUrl, updatedAt: Date.now() })
+                ? Object.assign({}, p, { title, content, musicInput, imageUrl, updatedAt })
                 : p
             );
-            persistPostsLocal();
+            savePostsLocal();
             renderFeed();
             showToast('Cerita berhasil diperbarui 🤍');
 
-            if (appState.cloud) {
-              appState.cloud.updatePost(targetId, { title, content, musicInput, imageUrl, updatedAt: Date.now() });
+            if (appState.db) {
+              appState.db
+                .collection('posts')
+                .doc(targetId)
+                .update({ title, content, musicInput, imageUrl, updatedAt })
+                .catch(() => {});
             }
           } else {
             const newId = 'post-' + Date.now();
@@ -2152,16 +2475,19 @@
               musicInput,
               imageUrl,
               createdAt: Date.now(),
-              reactions: {}
+              reactions: {},
+              comments: []
             };
 
             appState.posts.unshift(newPost);
-            persistPostsLocal();
+            savePostsLocal();
             renderFeed();
             showToast('Cerita baru sudah diterbitkan untuk Bunda 🤍');
 
-            if (appState.cloud) {
-              appState.cloud.createPost(newId, newPost);
+            if (appState.db) {
+              const payload = Object.assign({}, newPost);
+              delete payload.id;
+              appState.db.collection('posts').doc(newId).set(payload).catch(() => {});
             }
           }
 
@@ -2171,7 +2497,7 @@
         }
       });
 
-      // Delegasi Klik & Input di Daftar Cerita
+      // Delegasi Klik pada Daftar Cerita (Reaksi, Komentar, Edit, Hapus)
       feedContainer.addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-action]');
         if (!btn) return;
@@ -2180,239 +2506,210 @@
         const postId = btn.dataset.postId;
 
         if (action === 'toggle-react') {
-          handleReactionAction(postId, btn.dataset.emoji, 'toggle', btn);
+          handleReaction(postId, btn.dataset.emoji, 'toggle', btn);
         } else if (action === 'send-custom-emoji') {
-          const inp = document.getElementById(`custom-emoji-input-${postId}`);
+          const inp = document.getElementById(`emoji-input-${postId}`);
           if (!inp) return;
           const emoji = extractFirstEmoji(inp.value);
           if (!emoji) {
-            showToast('Pilih emoji dari keyboard HP Bunda dulu ya 😊');
+            showToast('Pilih emoji dari keyboard HP dulu ya 😊');
             inp.focus();
             return;
           }
           inp.value = '';
-          handleReactionAction(postId, emoji, 'add', null);
+          handleReaction(postId, emoji, 'add', null);
+        } else if (action === 'send-comment') {
+          const inp = document.getElementById(`comment-input-${postId}`);
+          if (!inp) return;
+          const val = inp.value;
+          inp.value = '';
+          handleAddComment(postId, val);
+        } else if (action === 'delete-comment') {
+          appState.deleteTarget = {
+            type: 'comment',
+            postId,
+            commentId: btn.dataset.commentId
+          };
+          deleteModalHeading.textContent = 'Hapus Komentar Ini?';
+          deleteModalText.textContent = 'Komentar yang dihapus tidak bisa dikembalikan lagi. Lanjutkan?';
+          modalDelete.classList.remove('hidden');
         } else if (action === 'edit-story') {
           beginEditStory(postId);
         } else if (action === 'delete-story') {
-          appState.deletingId = postId;
+          appState.deleteTarget = {
+            type: 'post',
+            postId
+          };
+          deleteModalHeading.textContent = 'Hapus Cerita Ini?';
+          deleteModalText.textContent = 'Cerita beserta komentar di dalamnya akan dihapus permanen. Lanjutkan?';
           modalDelete.classList.remove('hidden');
         }
       });
 
-      // Auto-kirim saat Bunda memilih emoji langsung dari keyboard HP
-      feedContainer.addEventListener('input', (e) => {
-        const inp = e.target.closest('input[data-action="custom-emoji-input"]');
-        if (!inp || e.isComposing) return;
-        const emoji = extractFirstEmoji(inp.value);
-        if (emoji) {
-          const postId = inp.dataset.postId;
+      // Kirim Komentar / Emoji via tombol Enter di keyboard HP
+      feedContainer.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        const inp = e.target.closest('input[data-action]');
+        if (!inp) return;
+
+        const action = inp.dataset.action;
+        const postId = inp.dataset.postId;
+
+        if (action === 'comment-input') {
+          e.preventDefault();
+          const val = inp.value;
           inp.value = '';
-          handleReactionAction(postId, emoji, 'add', null);
+          handleAddComment(postId, val);
+        } else if (action === 'emoji-input') {
+          e.preventDefault();
+          const emoji = extractFirstEmoji(inp.value);
+          if (emoji) {
+            inp.value = '';
+            handleReaction(postId, emoji, 'add', null);
+          }
         }
       });
 
       btnDeleteCancel.addEventListener('click', () => {
-        appState.deletingId = null;
+        appState.deleteTarget = null;
         modalDelete.classList.add('hidden');
       });
 
       modalDelete.addEventListener('click', (e) => {
         if (e.target === modalDelete) {
-          appState.deletingId = null;
+          appState.deleteTarget = null;
           modalDelete.classList.add('hidden');
         }
       });
 
       btnDeleteConfirm.addEventListener('click', () => {
-        const targetId = appState.deletingId;
-        appState.deletingId = null;
+        const target = appState.deleteTarget;
+        appState.deleteTarget = null;
         modalDelete.classList.add('hidden');
-        if (!targetId) return;
+        if (!target) return;
 
-        appState.posts = appState.posts.filter((p) => p.id !== targetId);
-        persistPostsLocal();
-        if (appState.editingId === targetId) resetEditorForm();
-        renderFeed();
-        showToast('Cerita telah dihapus.');
+        if (target.type === 'comment') {
+          executeDeleteComment(target.postId, target.commentId);
+        } else if (target.type === 'post') {
+          appState.posts = appState.posts.filter((p) => p.id !== target.postId);
+          savePostsLocal();
+          if (appState.editingId === target.postId) resetEditorForm();
+          renderFeed();
+          showToast('Cerita telah dihapus.');
 
-        if (appState.cloud) {
-          appState.cloud.deletePost(targetId);
+          if (appState.db) {
+            appState.db.collection('posts').doc(target.postId).delete().catch(() => {});
+          }
         }
       });
 
-      // Ekspos helper ke module Firebase
-      window.__RC_RENDER__ = {
-        renderFeed,
-        persistPostsLocal,
-        persistSettingsLocal,
-        persistActivityLocal,
-        setSyncStatus(isOnline, text) {
-          if (isOnline) {
-            syncDot.classList.add('is-online');
-          } else {
-            syncDot.classList.remove('is-online');
-          }
-          syncLabel.textContent = text;
-        }
-      };
-
-      // Jalankan 0ms Instant Render sekarang juga
-      loadLocalState();
+      // -------------------------------------------------------
+      // 10. JALANKAN 0ms INSTANT RENDER SEKARANG
+      // -------------------------------------------------------
+      loadLocalCache();
       renderFeed();
-    })();
-  </script>
 
-  <!-- =========================================================
-       SCRIPT 2 (MODULE ASYNC - SINKRONISASI FIREBASE FIRESTORE)
-       ========================================================= -->
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-    import {
-      getFirestore,
-      collection,
-      doc,
-      query,
-      orderBy,
-      onSnapshot,
-      setDoc,
-      updateDoc,
-      deleteDoc,
-      runTransaction
-    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+      // -------------------------------------------------------
+      // 11. MUAT FIREBASE COMPAT SDK v10.12.2 NON-BLOCKING DI LATAR BELAKANG
+      // -------------------------------------------------------
+      function loadScriptAsync(src) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.body.appendChild(s);
+        });
+      }
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBKrjlkyAnUf9bZLgW-jB0aALrE3sg_eqM",
-      authDomain: "bearbanz-space.firebaseapp.com",
-      projectId: "bearbanz-space",
-      storageBucket: "bearbanz-space.firebasestorage.app",
-      messagingSenderId: "759466355637",
-      appId: "1:759466355637:web:438fc3e8019314047347fc"
-    };
+      async function initFirebaseRealtime() {
+        try {
+          await loadScriptAsync('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+          await loadScriptAsync('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
 
-    const appState = window.__RC_APP__;
-    const ui = window.__RC_RENDER__;
-
-    try {
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-
-      // 1. Listener Real-Time Pengaturan PIN Mode Bear (meta/settings)
-      const settingsDocRef = doc(db, 'meta', 'settings');
-      onSnapshot(
-        settingsDocRef,
-        (snap) => {
-          ui.setSyncStatus(true, 'Tersinkron');
-          if (snap.exists()) {
-            const data = snap.data() || {};
-            if (data.pin && /^\d{4}$/.test(String(data.pin))) {
-              appState.settings.pin = String(data.pin);
-              ui.persistSettingsLocal();
-            }
-          } else {
-            setDoc(settingsDocRef, { pin: appState.settings.pin || '1234' }, { merge: true }).catch(() => {});
+          if (!window.firebase) {
+            setSyncStatus(false, 'Mode Lokal');
+            return;
           }
-        },
-        () => {
-          ui.setSyncStatus(false, 'Mode Lokal');
-        }
-      );
 
-      // 2. Listener Real-Time Aktivitas Reaksi Terakhir Bunda (meta/activity)
-      const activityDocRef = doc(db, 'meta', 'activity');
-      onSnapshot(
-        activityDocRef,
-        (snap) => {
-          if (snap.exists()) {
-            const data = snap.data() || {};
-            if (data.lastEmoji !== undefined) appState.activity.lastEmoji = data.lastEmoji;
-            if (data.lastPostTitle !== undefined) appState.activity.lastPostTitle = data.lastPostTitle;
-            if (data.lastPostId !== undefined) appState.activity.lastPostId = data.lastPostId;
-            if (data.updatedAt !== undefined) appState.activity.updatedAt = data.updatedAt;
-            ui.persistActivityLocal();
-            ui.renderFeed();
+          const firebaseConfig = {
+            apiKey: "AIzaSyBKrjlkyAnUf9bZLgW-jB0aALrE3sg_eqM",
+            authDomain: "bearbanz-space.firebaseapp.com",
+            projectId: "bearbanz-space",
+            storageBucket: "bearbanz-space.firebasestorage.app",
+            messagingSenderId: "759466355637",
+            appId: "1:759466355637:web:438fc3e8019314047347fc"
+          };
+
+          if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
           }
-        },
-        () => {}
-      );
 
-      // 3. Listener Real-Time Koleksi Cerita (posts ordered by createdAt desc)
-      const postsColRef = collection(db, 'posts');
-      const postsQuery = query(postsColRef, orderBy('createdAt', 'desc'));
+          const db = firebase.firestore();
+          appState.db = db;
 
-      onSnapshot(
-        postsQuery,
-        (querySnap) => {
-          ui.setSyncStatus(true, 'Tersinkron');
-          const items = [];
-          querySnap.forEach((docSnap) => {
-            items.push(Object.assign({ id: docSnap.id }, docSnap.data()));
-          });
-
-          if (items.length === 0 && !localStorage.getItem('rc_bearbanz_seeded_v2')) {
-            localStorage.setItem('rc_bearbanz_seeded_v2', '1');
-            const initialPost = appState.posts[0];
-            if (initialPost) {
-              const payload = Object.assign({}, initialPost);
-              delete payload.id;
-              setDoc(doc(db, 'posts', initialPost.id), payload, { merge: true }).catch(() => {});
-            }
-          } else {
-            localStorage.setItem('rc_bearbanz_seeded_v2', '1');
-            appState.posts = items;
-            ui.persistPostsLocal();
-            ui.renderFeed();
-          }
-        },
-        () => {
-          ui.setSyncStatus(false, 'Mode Lokal');
-        }
-      );
-
-      // 4. Ekspos Operasi Penulisan Firestore ke App State
-      appState.cloud = {
-        createPost(id, postObj) {
-          const payload = Object.assign({}, postObj);
-          delete payload.id;
-          setDoc(doc(db, 'posts', id), payload).catch(() => {});
-        },
-        updatePost(id, fields) {
-          updateDoc(doc(db, 'posts', id), fields).catch(() => {});
-        },
-        deletePost(id) {
-          deleteDoc(doc(db, 'posts', id)).catch(() => {});
-        },
-        saveSettings(fields) {
-          setDoc(settingsDocRef, fields, { merge: true }).catch(() => {});
-        },
-        async syncReaction(postId, emoji, delta, activityPayload) {
-          try {
-            const postRef = doc(db, 'posts', postId);
-            await runTransaction(db, async (tx) => {
-              const snap = await tx.get(postRef);
-              if (!snap.exists()) return;
-              const data = snap.data() || {};
-              const reactions = Object.assign({}, data.reactions || {});
-              const nextVal = Math.max(0, Number(reactions[emoji] || 0) + delta);
-              if (nextVal === 0) {
-                delete reactions[emoji];
+          // Listener Real-Time: settings/config (PIN & lastBundaActivity)
+          const configRef = db.collection('settings').doc('config');
+          configRef.onSnapshot(
+            (snap) => {
+              setSyncStatus(true, 'Tersinkron');
+              if (snap.exists) {
+                const data = snap.data() || {};
+                if (data.pin && /^\d{4}$/.test(String(data.pin))) {
+                  appState.config.pin = String(data.pin);
+                }
+                if (data.lastBundaActivity !== undefined) {
+                  appState.config.lastBundaActivity = data.lastBundaActivity;
+                }
+                saveConfigLocal();
+                renderActivityBanner();
               } else {
-                reactions[emoji] = nextVal;
+                configRef.set({ pin: appState.config.pin || '1234' }, { merge: true }).catch(() => {});
               }
-              tx.update(postRef, { reactions });
-            });
-
-            if (activityPayload) {
-              await setDoc(activityDocRef, activityPayload, { merge: true });
+            },
+            () => {
+              setSyncStatus(false, 'Mode Lokal');
             }
-          } catch (err) {
-            // Tetap aman tersimpan di localStorage bila koneksi sedang terputus
-          }
+          );
+
+          // Listener Real-Time: posts ordered by createdAt desc
+          db.collection('posts')
+            .orderBy('createdAt', 'desc')
+            .onSnapshot(
+              (querySnap) => {
+                setSyncStatus(true, 'Tersinkron');
+                const items = [];
+                querySnap.forEach((docSnap) => {
+                  items.push(Object.assign({ id: docSnap.id }, docSnap.data()));
+                });
+
+                if (items.length === 0 && !localStorage.getItem(STORAGE_SEEDED)) {
+                  localStorage.setItem(STORAGE_SEEDED, '1');
+                  const seedPost = appState.posts[0];
+                  if (seedPost) {
+                    const payload = Object.assign({}, seedPost);
+                    delete payload.id;
+                    db.collection('posts').doc(seedPost.id).set(payload, { merge: true }).catch(() => {});
+                  }
+                } else {
+                  localStorage.setItem(STORAGE_SEEDED, '1');
+                  appState.posts = items;
+                  savePostsLocal();
+                  renderFeed();
+                }
+              },
+              () => {
+                setSyncStatus(false, 'Mode Lokal');
+              }
+            );
+        } catch (err) {
+          setSyncStatus(false, 'Mode Lokal');
         }
-      };
-    } catch (err) {
-      ui.setSyncStatus(false, 'Mode Lokal');
-    }
+      }
+
+      initFirebaseRealtime();
+    })();
   </script>
 </body>
 </html>

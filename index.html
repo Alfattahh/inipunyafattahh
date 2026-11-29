@@ -2,46 +2,44 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ini Ruang Ceritaku</title>
   <style>
     /* =========================================================
-       1. DESIGN TOKENS & RESET (PURE CSS RINGAN - 0ms RENDER)
+       1. DESIGN TOKENS & WARM PALETTE (0ms PURE INTERNAL CSS)
        ========================================================= */
     :root {
-      --bg-cream: #FAF7F2;
-      --bg-cream-soft: #FDFBF7;
-      --bg-cream-tint: #F3ECE1;
-      --border-cream: #E6DDD0;
-      --surface-white: #FFFFFF;
+      --bg-cream: #FDF8F3;
+      --bg-card: #FFFFFF;
+      --bg-tint: #F6EFE7;
+      --bg-accent-soft: #F9E8E0;
+      --border-soft: #EAE0D5;
+      --border-strong: #D6C7B6;
 
-      --cocoa-900: #26211D;
-      --cocoa-800: #3B332D;
-      --cocoa-700: #574C43;
-      --cocoa-500: #85776B;
+      --text-espresso: #2C241E;
+      --text-cocoa: #594A3E;
+      --text-muted: #867567;
 
-      --terracotta-500: #C86D51;
-      --terracotta-600: #B35A3F;
-      --terracotta-100: #F9EAE5;
+      --accent-primary: #C46D4E;
+      --accent-hover: #AE5A3D;
+      --accent-text: #FFFFFF;
 
-      --sage-100: #E8EFEA;
-      --sage-700: #3D5A47;
-
-      --danger-600: #DC2626;
-      --danger-700: #B91C1C;
-      --danger-100: #FEF2F2;
+      --status-online: #2E8B57;
+      --status-local: #D97706;
+      --danger-bg: #FDECEC;
+      --danger-text: #B91C1C;
+      --danger-btn: #DC2626;
 
       --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
 
-      --radius-xl: 14px;
-      --radius-2xl: 18px;
-      --radius-3xl: 24px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
       --radius-full: 9999px;
 
-      --shadow-sm: 0 2px 10px rgba(38, 33, 29, 0.04);
-      --shadow-md: 0 8px 24px rgba(38, 33, 29, 0.08);
-      --shadow-xl: 0 18px 40px rgba(38, 33, 29, 0.22);
+      --shadow-card: 0 2px 14px rgba(44, 36, 30, 0.045);
+      --shadow-float: 0 10px 28px rgba(44, 36, 30, 0.16);
+      --shadow-modal: 0 20px 48px rgba(44, 36, 30, 0.24);
     }
 
     *, *::before, *::after {
@@ -57,15 +55,15 @@
 
     body {
       background-color: var(--bg-cream);
-      color: var(--cocoa-900);
+      color: var(--text-espresso);
       font-family: var(--font-sans);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
     }
 
-    button, input, select, textarea {
+    button, input, textarea {
       font-family: inherit;
       font-size: inherit;
       color: inherit;
@@ -82,27 +80,27 @@
     }
 
     /* =========================================================
-       2. LAYOUT UTAMA & HEADER HANGAT
+       2. LAYOUT UTAMA & HEADER (MOBILE-FIRST MAX 640PX)
        ========================================================= */
-    .app-shell {
+    .container {
       width: 100%;
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
       padding: 18px 16px 96px;
     }
 
     @media (min-width: 640px) {
-      .app-shell {
-        padding: 26px 24px 104px;
+      .container {
+        padding: 28px 20px 108px;
       }
     }
 
     .header-card {
-      background: var(--surface-white);
-      border: 1px solid var(--border-cream);
-      border-radius: var(--radius-3xl);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
       padding: 22px 20px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card);
       margin-bottom: 22px;
       display: flex;
       align-items: flex-start;
@@ -112,29 +110,49 @@
 
     @media (min-width: 640px) {
       .header-card {
-        padding: 26px 24px;
+        padding: 26px 26px;
       }
     }
 
-    .header-pill {
+    .header-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sync-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--bg-cream-tint);
-      border: 1px solid var(--border-cream);
+      background: var(--bg-tint);
+      border: 1px solid var(--border-soft);
       border-radius: var(--radius-full);
-      padding: 4px 12px;
+      padding: 4px 11px;
       font-size: 12px;
       font-weight: 600;
-      color: var(--cocoa-700);
-      margin-bottom: 10px;
+      color: var(--text-cocoa);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--status-local);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .sync-dot.is-online {
+      background-color: var(--status-online);
+      box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.18);
     }
 
     .header-title {
       font-family: var(--font-serif);
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 700;
-      color: var(--cocoa-900);
+      color: var(--text-espresso);
       line-height: 1.25;
       letter-spacing: -0.01em;
     }
@@ -147,146 +165,146 @@
 
     .header-subtitle {
       margin-top: 8px;
-      font-size: 17px;
+      font-size: 17.5px;
       line-height: 1.65;
-      color: var(--cocoa-700);
+      color: var(--text-cocoa);
       font-weight: 500;
     }
 
     .btn-lock {
       flex-shrink: 0;
-      width: 46px;
-      height: 46px;
-      border-radius: 16px;
-      background: var(--bg-cream-tint);
-      border: 1px solid var(--border-cream);
-      color: var(--cocoa-500);
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--bg-tint);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.15s ease, transform 0.12s ease, color 0.15s ease;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-lock:hover {
-      background: var(--border-cream);
-      color: var(--cocoa-800);
+      background: var(--border-soft);
+      color: var(--text-espresso);
     }
 
     .btn-lock:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
     }
 
-    .btn-lock.is-unlocked {
-      color: var(--terracotta-600);
-      background: var(--terracotta-100);
-      border-color: rgba(200, 109, 81, 0.35);
+    .btn-lock.is-active {
+      background: var(--bg-accent-soft);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
     }
 
     /* =========================================================
-       3. PANEL MODE BEAR (ADMIN)
+       3. MODE BEAR (PANEL ADMIN)
        ========================================================= */
-    .admin-section {
+    .admin-wrapper {
       display: flex;
       flex-direction: column;
       gap: 18px;
-      margin-bottom: 26px;
-      animation: fadeSlideIn 0.22s ease-out;
+      margin-bottom: 24px;
+      animation: fadeIn 0.2s ease-out;
     }
 
-    .admin-banner {
-      background: var(--cocoa-900);
-      color: var(--bg-cream-soft);
-      border-radius: var(--radius-3xl);
+    .admin-hero {
+      background: var(--text-espresso);
+      color: var(--bg-card);
+      border-radius: var(--radius-xl);
       padding: 20px;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-card);
     }
 
-    .admin-banner-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .admin-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .admin-title {
-      font-size: 16px;
+    .admin-hero-title {
+      font-size: 17px;
       font-weight: 700;
-      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .admin-desc {
-      font-size: 12px;
-      color: #D6CCC0;
+    .admin-hero-sub {
+      font-size: 13px;
+      color: #D7CCC2;
       margin-top: 2px;
+      margin-bottom: 14px;
     }
 
-    .sync-badge {
+    .latest-reaction-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #FDF8F3;
+    }
+
+    .latest-reaction-label {
       font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-      background: rgba(255, 255, 255, 0.12);
-      color: #F2ECE1;
-      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #D7CCC2;
+      font-weight: 700;
+      margin-bottom: 3px;
     }
 
-    .admin-actions-grid {
+    .admin-btn-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
     }
 
     @media (min-width: 480px) {
-      .admin-actions-grid {
+      .admin-btn-grid {
         grid-template-columns: 1fr 1fr;
       }
     }
 
-    .btn-admin-primary,
-    .btn-admin-secondary {
+    .btn-bear-primary,
+    .btn-bear-secondary {
       min-height: 48px;
       padding: 10px 16px;
-      border-radius: 16px;
-      font-size: 14px;
-      font-weight: 600;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: background-color 0.15s ease, transform 0.12s ease;
+      transition: transform 0.12s ease, background-color 0.15s ease;
     }
 
-    .btn-admin-primary {
-      background: var(--terracotta-500);
+    .btn-bear-primary {
+      background: var(--accent-primary);
+      color: var(--accent-text);
+    }
+
+    .btn-bear-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-bear-secondary {
+      background: rgba(255, 255, 255, 0.15);
       color: #FFFFFF;
     }
 
-    .btn-admin-primary:hover {
-      background: var(--terracotta-600);
+    .btn-bear-secondary:hover {
+      background: rgba(255, 255, 255, 0.24);
     }
 
-    .btn-admin-secondary {
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-    }
-
-    .btn-admin-secondary:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .btn-admin-primary:active,
-    .btn-admin-secondary:active {
+    .btn-bear-primary:active,
+    .btn-bear-secondary:active {
       transform: scale(0.98);
     }
 
-    .pin-bar {
+    .pin-footer-bar {
       margin-top: 14px;
       padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -296,275 +314,184 @@
       gap: 8px;
     }
 
-    .btn-link-subtle {
-      font-size: 12px;
-      color: #E5DCCB;
+    .btn-pin-toggle {
+      font-size: 12.5px;
+      color: #E7DDD3;
       text-decoration: underline;
       text-underline-offset: 4px;
       padding: 4px 0;
     }
 
-    .btn-link-subtle:hover {
-      color: #FFFFFF;
-    }
-
-    .pin-hint-text {
-      font-size: 11px;
-      color: rgba(229, 220, 203, 0.7);
-    }
-
-    .pin-settings-box {
+    .pin-editor-drawer {
       margin-top: 12px;
       padding: 14px;
-      border-radius: 16px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.1);
     }
 
-    .pin-settings-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: #FAF7F2;
-      margin-bottom: 8px;
-    }
-
-    .pin-settings-row {
+    .pin-editor-row {
       display: flex;
       gap: 8px;
+      margin-top: 8px;
     }
 
-    .input-pin-new {
+    .input-pin-change {
       width: 100%;
-      min-height: 48px;
-      padding: 8px 12px;
+      min-height: 46px;
       border-radius: 12px;
       border: 1px solid transparent;
       background: #FFFFFF;
-      color: var(--cocoa-900);
+      color: var(--text-espresso);
+      text-align: center;
+      font-size: 17px;
       font-weight: 700;
       letter-spacing: 0.25em;
-      text-align: center;
-      font-size: 16px;
     }
 
-    .btn-save-pin {
-      min-height: 48px;
-      padding: 0 16px;
+    .btn-pin-save {
+      min-height: 46px;
+      padding: 0 18px;
       border-radius: 12px;
-      background: var(--terracotta-500);
+      background: var(--accent-primary);
       color: #FFFFFF;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
     }
 
-    /* Ringkasan Aktivitas Reaksi Bunda */
-    .card-box {
-      background: var(--surface-white);
-      border: 1px solid var(--border-cream);
-      border-radius: var(--radius-3xl);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
+    /* Form Buat & Edit Postingan */
+    .editor-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-card);
     }
 
     @media (min-width: 640px) {
-      .card-box {
-        padding: 24px;
+      .editor-card {
+        padding: 24px 26px;
       }
     }
 
-    .activity-header {
+    .editor-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .activity-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .activity-title {
-      font-family: var(--font-serif);
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--cocoa-900);
-    }
-
-    .badge-live {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: var(--radius-full);
-      background: var(--terracotta-100);
-      color: var(--terracotta-600);
-    }
-
-    .activity-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .activity-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 16px;
-      background: var(--bg-cream-soft);
-      border: 1px solid var(--border-cream);
-    }
-
-    .activity-item-text {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--cocoa-900);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .activity-item-time {
-      font-size: 11px;
-      color: var(--cocoa-500);
-      margin-top: 2px;
-    }
-
-    .activity-empty {
-      font-size: 13px;
-      color: var(--cocoa-500);
-      line-height: 1.5;
-    }
-
-    /* Form Buat / Edit Postingan */
-    .form-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 16px;
     }
 
-    .form-heading {
+    .editor-title {
       font-family: var(--font-serif);
       font-size: 20px;
       font-weight: 700;
-      color: var(--cocoa-900);
+      color: var(--text-espresso);
     }
 
     .btn-cancel-edit {
       font-size: 13px;
       font-weight: 700;
-      color: var(--terracotta-600);
-      padding: 6px 10px;
+      color: var(--accent-primary);
+      background: var(--bg-accent-soft);
+      padding: 6px 12px;
       border-radius: 10px;
-      background: var(--terracotta-100);
     }
 
-    .form-group {
-      margin-bottom: 16px;
+    .field-group {
+      margin-bottom: 15px;
     }
 
-    .form-label {
+    .field-label {
       display: block;
       font-size: 14px;
-      font-weight: 600;
-      color: var(--cocoa-800);
+      font-weight: 700;
+      color: var(--text-espresso);
       margin-bottom: 6px;
     }
 
-    .form-label-opt {
+    .field-opt {
       font-weight: 400;
-      color: var(--cocoa-500);
+      color: var(--text-muted);
     }
 
-    .form-control {
+    .field-input,
+    .field-textarea {
       width: 100%;
-      min-height: 48px;
-      padding: 11px 14px;
-      border-radius: 16px;
-      background: var(--bg-cream-soft);
-      border: 1px solid var(--border-cream);
-      color: var(--cocoa-900);
-      font-size: 15px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      color: var(--text-espresso);
+      font-size: 15.5px;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .form-control:focus {
-      outline: none;
-      border-color: var(--terracotta-500);
-      background: #FFFFFF;
+    .field-input {
+      min-height: 48px;
     }
 
-    textarea.form-control {
+    .field-textarea {
       min-height: 120px;
       resize: vertical;
       line-height: 1.65;
     }
 
-    .media-subbox {
-      padding: 14px;
-      border-radius: 18px;
-      background: var(--bg-cream-tint);
-      border: 1px solid var(--border-cream);
-      margin-bottom: 16px;
+    .field-input:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      background: #FFFFFF;
     }
 
-    .media-subbox-head {
+    .media-panel {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 15px;
+    }
+
+    .media-panel-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 8px;
     }
 
-    .media-input-white {
+    .field-input-white {
       width: 100%;
-      min-height: 48px;
+      min-height: 46px;
       padding: 10px 14px;
-      border-radius: 14px;
+      border-radius: 12px;
       background: #FFFFFF;
-      border: 1px solid var(--border-cream);
-      color: var(--cocoa-900);
-      font-size: 14px;
+      border: 1px solid var(--border-soft);
+      color: var(--text-espresso);
+      font-size: 14.5px;
     }
 
-    .media-input-white:focus {
+    .field-input-white:focus {
       outline: none;
-      border-color: var(--terracotta-500);
+      border-color: var(--accent-primary);
     }
 
-    .media-hint {
-      font-size: 12px;
-      color: var(--cocoa-500);
+    .field-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
       margin-top: 6px;
     }
 
-    .photo-picker-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 480px) {
-      .photo-picker-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .btn-file-upload {
+    .btn-pick-gallery {
+      width: 100%;
       min-height: 48px;
       padding: 10px 14px;
-      border-radius: 14px;
+      border-radius: 12px;
       background: #FFFFFF;
-      border: 1px solid var(--border-cream);
-      color: var(--cocoa-800);
-      font-size: 14px;
-      font-weight: 600;
+      border: 1.5px dashed var(--border-strong);
+      color: var(--text-espresso);
+      font-size: 14.5px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -572,38 +499,38 @@
       cursor: pointer;
     }
 
-    .btn-file-upload:hover {
-      background: var(--bg-cream-soft);
+    .btn-pick-gallery:hover {
+      border-color: var(--accent-primary);
     }
 
-    .photo-preview-box {
+    .photo-preview-card {
       margin-top: 12px;
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid var(--border-cream);
+      border: 1px solid var(--border-soft);
       background: #FFFFFF;
     }
 
-    .photo-preview-box img {
+    .photo-preview-card img {
       width: 100%;
-      max-height: 240px;
+      max-height: 260px;
       object-fit: cover;
       display: block;
     }
 
-    .photo-preview-info {
+    .photo-preview-meta {
       padding: 8px 12px;
-      font-size: 12px;
-      color: var(--cocoa-700);
-      background: var(--bg-cream-soft);
-      border-top: 1px solid var(--border-cream);
+      font-size: 12.5px;
+      color: var(--text-cocoa);
+      background: var(--bg-cream);
+      border-top: 1px solid var(--border-soft);
     }
 
-    .btn-submit-main {
+    .btn-publish {
       width: 100%;
       min-height: 52px;
-      border-radius: 18px;
-      background: var(--terracotta-500);
+      border-radius: 16px;
+      background: var(--accent-primary);
       color: #FFFFFF;
       font-size: 16px;
       font-weight: 700;
@@ -611,153 +538,109 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: var(--shadow-sm);
       transition: background-color 0.15s ease, transform 0.12s ease;
     }
 
-    .btn-submit-main:hover {
-      background: var(--terracotta-600);
+    .btn-publish:hover {
+      background: var(--accent-hover);
     }
 
-    .btn-submit-main:active {
+    .btn-publish:active {
       transform: scale(0.99);
     }
 
-    .btn-submit-main:disabled {
+    .btn-publish:disabled {
       opacity: 0.65;
       cursor: not-allowed;
     }
 
     /* =========================================================
-       4. KARTU POSTINGAN (TAMPILAN UTAMA BUNDA)
+       4. KARTU CERITA (TAMPILAN UTAMA BUNDA)
        ========================================================= */
-    .posts-feed {
+    .feed-list {
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
 
-    .post-card {
-      background: var(--surface-white);
-      border: 1px solid var(--border-cream);
-      border-radius: var(--radius-3xl);
+    .story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
       padding: 22px 20px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card);
     }
 
     @media (min-width: 640px) {
-      .post-card {
-        padding: 26px 24px;
+      .story-card {
+        padding: 26px 26px;
       }
     }
 
-    .post-meta-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .cat-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 12px;
-      border-radius: var(--radius-full);
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid transparent;
-    }
-
-    .cat-default {
-      background: var(--bg-cream-tint);
-      color: var(--cocoa-700);
-      border-color: var(--border-cream);
-    }
-
-    .cat-puisi {
-      background: var(--sage-100);
-      color: var(--sage-700);
-      border-color: rgba(61, 90, 71, 0.2);
-    }
-
-    .cat-lagu {
-      background: var(--terracotta-100);
-      color: var(--terracotta-600);
-      border-color: rgba(200, 109, 81, 0.22);
-    }
-
-    .cat-kabar {
-      background: #FEF3C7;
-      color: #78350F;
-      border-color: #FDE68A;
-    }
-
-    .cat-bunda {
-      background: #FFE4E6;
-      color: #9F1239;
-      border-color: #FECDD3;
-    }
-
-    .post-time {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--cocoa-500);
-    }
-
-    .post-title {
-      font-family: var(--font-serif);
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--cocoa-900);
-      line-height: 1.35;
+    .story-date {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
       margin-bottom: 10px;
     }
 
+    .story-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-espresso);
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
     @media (min-width: 640px) {
-      .post-title {
+      .story-title {
         font-size: 24px;
       }
     }
 
-    /* Font 17.5px - 18px sangat nyaman dibaca Bunda di HP */
-    .post-body {
-      font-size: 17.5px;
+    /* Ukuran huruf 18px agar sangat nyaman dibaca Bunda di HP */
+    .story-content {
+      font-size: 18px;
       line-height: 1.75;
-      color: var(--cocoa-900);
+      color: var(--text-espresso);
       word-wrap: break-word;
       overflow-wrap: break-word;
     }
 
-    .post-photo-wrap {
+    .story-photo-box {
       margin-top: 16px;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--border-cream);
-      background: var(--bg-cream-tint);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-tint);
     }
 
-    .post-photo-wrap img {
+    .story-photo-box img {
       width: 100%;
-      max-height: 440px;
+      max-height: 460px;
       object-fit: cover;
       display: block;
     }
 
     /* Pemutar Musik Pintar */
-    .music-embed-yt {
+    .yt-wrap {
       margin-top: 16px;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--border-cream);
-      background: #000000;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-tint);
+    }
+
+    .yt-ratio {
       position: relative;
       width: 100%;
       padding-top: 56.25%;
+      background: #14110F;
     }
 
-    .music-embed-yt iframe {
+    .yt-ratio iframe {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -765,100 +648,101 @@
       border: 0;
     }
 
-    .music-embed-sp {
-      margin-top: 16px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border-cream);
-      background: var(--bg-cream-tint);
+    .yt-fallback-bar {
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-cocoa);
     }
 
-    .music-embed-sp iframe {
+    .yt-fallback-link {
+      color: var(--accent-primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .sp-wrap {
+      margin-top: 16px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-tint);
+    }
+
+    .sp-wrap iframe {
       display: block;
       width: 100%;
       height: 152px;
       border: 0;
     }
 
-    .music-audio-box {
+    .audio-card {
       margin-top: 16px;
       padding: 14px;
-      border-radius: 18px;
-      background: var(--bg-cream-tint);
-      border: 1px solid var(--border-cream);
+      border-radius: 16px;
+      background: var(--bg-tint);
+      border: 1px solid var(--border-soft);
     }
 
-    .music-audio-label {
+    .audio-card-head {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-cocoa);
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--cocoa-700);
-      margin-bottom: 8px;
     }
 
-    .music-audio-box audio {
+    .audio-card audio {
       width: 100%;
       height: 44px;
     }
 
-    .music-text-card {
+    .vinyl-card {
       margin-top: 16px;
       padding: 14px 16px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, var(--bg-cream-tint) 0%, var(--terracotta-100) 100%);
-      border: 1px solid var(--border-cream);
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--bg-tint) 0%, var(--bg-accent-soft) 100%);
+      border: 1px solid var(--border-soft);
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .music-eq-icon {
+    .vinyl-disc {
       width: 48px;
       height: 48px;
-      border-radius: 16px;
-      background: var(--cocoa-900);
+      border-radius: 50%;
+      background: var(--text-espresso);
+      border: 3px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      color: #FFFFFF;
+      font-size: 18px;
     }
 
-    .eq-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 4px;
-      height: 18px;
-    }
-
-    .eq-bar {
-      width: 4px;
-      border-radius: 99px;
-      background: var(--terracotta-500);
-    }
-
-    .eq-bar:nth-child(1) { animation: eqBounce 0.9s ease-in-out infinite; }
-    .eq-bar:nth-child(2) { background: #FAF7F2; animation: eqBounce 0.65s ease-in-out infinite 0.2s; }
-    .eq-bar:nth-child(3) { animation: eqBounce 0.8s ease-in-out infinite 0.4s; }
-
-    .music-text-info {
+    .vinyl-info {
       min-width: 0;
       flex: 1;
     }
 
-    .music-text-kicker {
+    .vinyl-kicker {
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--terracotta-600);
+      letter-spacing: 0.06em;
+      color: var(--accent-primary);
     }
 
-    .music-text-title {
-      font-size: 16px;
+    .vinyl-song {
+      font-size: 16.5px;
       font-weight: 700;
-      color: var(--cocoa-900);
+      color: var(--text-espresso);
       margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
@@ -866,67 +750,87 @@
     }
 
     /* =========================================================
-       5. SISTEM REAKSI EMOJI BUNDA (TOMBOL BESAR & KEYBOARD)
+       5. SISTEM REAKSI EMOJI BUNDA
        ========================================================= */
-    .reaction-zone {
+    .reaction-section {
       margin-top: 20px;
       padding-top: 16px;
-      border-top: 1px solid var(--border-cream);
+      border-top: 1px solid var(--border-soft);
     }
 
-    .reaction-prompt {
-      font-size: 13px;
+    .reaction-hint {
+      font-size: 13.5px;
       font-weight: 600;
-      color: var(--cocoa-700);
+      color: var(--text-cocoa);
       margin-bottom: 10px;
     }
 
-    .reaction-pills-wrap {
+    .reaction-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      align-items: center;
     }
 
-    .btn-react-pill {
-      min-height: 50px;
-      padding: 8px 15px;
-      border-radius: 16px;
-      background: var(--bg-cream-tint);
-      border: 1.5px solid var(--border-cream);
-      color: var(--cocoa-900);
+    .btn-pill-react {
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      background: var(--bg-tint);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-espresso);
       font-size: 15px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      gap: 7px;
       user-select: none;
       transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn-react-pill:hover {
-      background: var(--border-cream);
+    .btn-pill-react:hover {
+      background: var(--border-soft);
     }
 
-    .btn-react-pill:active {
+    .btn-pill-react:active {
       transform: scale(0.93);
     }
 
-    .btn-react-pill.is-active {
-      background: var(--terracotta-100);
-      border-color: var(--terracotta-500);
-      box-shadow: 0 0 0 3px rgba(200, 109, 81, 0.14);
+    .btn-pill-react.is-reacted {
+      background: var(--bg-accent-soft);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(196, 109, 78, 0.14);
     }
 
-    .btn-react-starter {
-      min-height: 50px;
-      min-width: 54px;
-      padding: 8px 12px;
-      border-radius: 16px;
-      background: var(--bg-cream-soft);
-      border: 1.5px solid var(--border-cream);
-      font-size: 24px;
+    .pill-emoji {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .pill-count {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: #FFFFFF;
+      color: var(--text-cocoa);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-pill-react.is-reacted .pill-count {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: var(--accent-primary);
+    }
+
+    .btn-quick-emoji {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 6px 10px;
+      border-radius: var(--radius-full);
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      font-size: 22px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -934,161 +838,120 @@
       transition: transform 0.12s ease, background-color 0.15s ease;
     }
 
-    .btn-react-starter:hover {
-      background: var(--bg-cream-tint);
+    .btn-quick-emoji:hover {
+      background: var(--bg-tint);
     }
 
-    .btn-react-starter:active {
-      transform: scale(0.93);
+    .btn-quick-emoji:active {
+      transform: scale(0.92);
     }
 
-    .react-emoji-char {
-      font-size: 24px;
-      line-height: 1;
-    }
-
-    .react-count-pill {
-      padding: 2px 8px;
-      border-radius: var(--radius-full);
-      font-size: 12px;
-      font-weight: 700;
-      background: #FFFFFF;
-      color: var(--cocoa-800);
-      border: 1px solid var(--border-cream);
-    }
-
-    .btn-react-pill.is-active .react-count-pill {
-      background: var(--terracotta-500);
-      color: #FFFFFF;
-      border-color: var(--terracotta-500);
-    }
-
-    .emoji-keyboard-row {
+    .custom-emoji-bar {
+      margin-top: 10px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .input-emoji-keyboard {
+    .input-custom-emoji {
       width: 100%;
-      min-height: 50px;
+      min-height: 48px;
       padding: 10px 14px;
-      border-radius: 16px;
-      background: var(--bg-cream-soft);
-      border: 1.5px solid var(--border-cream);
-      color: var(--cocoa-900);
+      border-radius: 14px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
       font-size: 20px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      color: var(--text-espresso);
     }
 
-    .input-emoji-keyboard::placeholder {
+    .input-custom-emoji::placeholder {
       font-size: 14px;
-      color: var(--cocoa-500);
+      color: var(--text-muted);
     }
 
-    .input-emoji-keyboard:focus {
+    .input-custom-emoji:focus {
       outline: none;
-      border-color: var(--terracotta-500);
+      border-color: var(--accent-primary);
       background: #FFFFFF;
     }
 
     .btn-send-emoji {
-      min-height: 50px;
+      min-height: 48px;
       padding: 0 18px;
-      border-radius: 16px;
-      background: var(--terracotta-500);
+      border-radius: 14px;
+      background: var(--accent-primary);
       color: #FFFFFF;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       white-space: nowrap;
-      transition: background-color 0.15s ease, transform 0.12s ease;
     }
 
     .btn-send-emoji:hover {
-      background: var(--terracotta-600);
+      background: var(--accent-hover);
     }
 
-    .btn-send-emoji:active {
-      transform: scale(0.95);
-    }
-
-    /* Footer Meta Admin di Kartu Postingan */
-    .post-admin-footer {
+    /* Footer Aksi Mode Bear di Setiap Kartu */
+    .story-admin-bar {
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px dashed var(--border-cream);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--cocoa-700);
-    }
-
-    .post-last-react {
-      background: var(--bg-cream-tint);
-      padding: 7px 12px;
-      border-radius: 12px;
-    }
-
-    .post-admin-btns {
+      border-top: 1px dashed var(--border-soft);
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       gap: 8px;
     }
 
-    .btn-card-edit {
+    .btn-story-edit {
       min-height: 40px;
       padding: 0 14px;
       border-radius: 12px;
-      background: var(--bg-cream-tint);
-      color: var(--cocoa-900);
+      background: var(--bg-tint);
+      color: var(--text-espresso);
+      font-size: 13.5px;
       font-weight: 700;
-      font-size: 13px;
     }
 
-    .btn-card-delete {
+    .btn-story-delete {
       min-height: 40px;
       padding: 0 14px;
       border-radius: 12px;
-      background: var(--danger-100);
-      color: var(--danger-600);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      font-size: 13.5px;
       font-weight: 700;
-      font-size: 13px;
     }
 
     /* =========================================================
-       6. MODAL DIALOG & TOAST NOTIFIKASI
+       6. CUSTOM MODAL & TOAST (TANPA ALERT / CONFIRM)
        ========================================================= */
-    .modal-backdrop {
+    .modal-overlay {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(38, 33, 29, 0.52);
+      background: rgba(44, 36, 30, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .modal-card {
+    .modal-box {
       width: 100%;
       max-width: 380px;
-      background: #FFFFFF;
-      border: 1px solid var(--border-cream);
-      border-radius: var(--radius-3xl);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
       padding: 24px;
-      box-shadow: var(--shadow-xl);
-      animation: fadeSlideIn 0.2s ease-out;
+      box-shadow: var(--shadow-modal);
+      animation: fadeIn 0.18s ease-out;
     }
 
-    .modal-icon {
+    .modal-emoji-badge {
       width: 48px;
       height: 48px;
       border-radius: 16px;
-      background: var(--bg-cream-tint);
-      border: 1px solid var(--border-cream);
+      background: var(--bg-tint);
+      border: 1px solid var(--border-soft);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1096,85 +959,85 @@
       font-size: 22px;
     }
 
-    .modal-title {
+    .modal-heading {
       font-family: var(--font-serif);
       font-size: 20px;
       font-weight: 700;
-      color: var(--cocoa-900);
       text-align: center;
+      color: var(--text-espresso);
     }
 
-    .modal-desc {
-      font-size: 14px;
-      color: var(--cocoa-700);
+    .modal-text {
+      font-size: 14.5px;
+      color: var(--text-cocoa);
       text-align: center;
       margin-top: 6px;
       line-height: 1.5;
     }
 
-    .pin-modal-input {
+    .pin-entry-input {
       width: 100%;
-      min-height: 56px;
+      min-height: 54px;
       margin-top: 16px;
-      border-radius: 16px;
-      background: var(--bg-cream-tint);
-      border: 1.5px solid var(--border-cream);
+      border-radius: 14px;
+      background: var(--bg-tint);
+      border: 1.5px solid var(--border-soft);
       text-align: center;
       font-size: 24px;
       font-weight: 700;
       letter-spacing: 0.45em;
-      color: var(--cocoa-900);
+      color: var(--text-espresso);
     }
 
-    .pin-modal-input:focus {
+    .pin-entry-input:focus {
       outline: none;
-      border-color: var(--terracotta-500);
+      border-color: var(--accent-primary);
       background: #FFFFFF;
     }
 
-    .pin-error {
+    .pin-error-text {
       text-align: center;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      color: var(--danger-600);
+      color: var(--danger-text);
       margin-top: 8px;
     }
 
-    .modal-btn-grid {
+    .modal-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-top: 18px;
     }
 
-    .btn-modal-cancel {
+    .btn-modal-secondary {
       min-height: 48px;
       border-radius: 14px;
-      background: var(--bg-cream-tint);
-      color: var(--cocoa-800);
+      background: var(--bg-tint);
+      color: var(--text-espresso);
+      font-size: 14.5px;
       font-weight: 700;
-      font-size: 14px;
     }
 
-    .btn-modal-confirm {
+    .btn-modal-primary {
       min-height: 48px;
       border-radius: 14px;
-      background: var(--terracotta-500);
+      background: var(--accent-primary);
       color: #FFFFFF;
+      font-size: 14.5px;
       font-weight: 700;
-      font-size: 14px;
     }
 
     .btn-modal-danger {
       min-height: 48px;
       border-radius: 14px;
-      background: var(--danger-600);
+      background: var(--danger-btn);
       color: #FFFFFF;
+      font-size: 14.5px;
       font-weight: 700;
-      font-size: 14px;
     }
 
-    .toast-wrap {
+    .toast-container {
       position: fixed;
       bottom: 24px;
       left: 50%;
@@ -1182,282 +1045,218 @@
       z-index: 60;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .toast-wrap.is-visible {
+    .toast-container.is-shown {
       opacity: 1;
       transform: translate(-50%, 0);
     }
 
-    .toast-pill {
-      padding: 13px 20px;
+    .toast-badge {
+      padding: 12px 20px;
       border-radius: var(--radius-full);
-      background: var(--cocoa-900);
+      background: var(--text-espresso);
       color: #FFFFFF;
       font-size: 14px;
       font-weight: 600;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-float);
       white-space: nowrap;
       max-width: 92vw;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Animasi Ringan */
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(6px); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes popReaction {
+    @keyframes popBeat {
       0% { transform: scale(1); }
-      45% { transform: scale(1.15); }
-      80% { transform: scale(0.96); }
+      45% { transform: scale(1.16); }
+      80% { transform: scale(0.95); }
       100% { transform: scale(1); }
     }
 
     .animate-pop {
-      animation: popReaction 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes eqBounce {
-      0%, 100% { height: 5px; }
-      50% { height: 17px; }
+      animation: popBeat 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
   </style>
 </head>
 <body>
 
-  <div class="app-shell">
+  <div class="container">
     <!-- =========================================================
-         HEADER UTAMA (LANGSUNG TAMPIL 0ms)
+         HEADER UTAMA (LANGSUNG DIRENDER 0ms)
          ========================================================= -->
     <header class="header-card">
       <div>
-        <div class="header-pill">
-          <span>🐻</span>
-          <span>Catatan Harian &amp; Lagu</span>
+        <div class="header-top-meta">
+          <span class="sync-pill" title="Status koneksi database">
+            <span id="sync-dot" class="sync-dot"></span>
+            <span id="sync-label">Menyambungkan...</span>
+          </span>
         </div>
         <h1 class="header-title">Ini Ruang Ceritaku</h1>
         <p class="header-subtitle">ini ruang cerita ku. jadi bunda cuma perlu kasih reaksi aja</p>
       </div>
 
-      <!-- Tombol Gembok Kecil untuk Mode Bear -->
+      <!-- Tombol Gembok Mode Bear -->
       <button
         id="btn-lock-toggle"
         type="button"
         class="btn-lock"
-        aria-label="Masuk ke Mode Bear"
+        aria-label="Mode Bear"
         title="Mode Bear"
-      >
-        <svg id="icon-locked" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="5" y="11" width="14" height="10" rx="2" ry="2"></rect>
-          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
-        </svg>
-        <svg id="icon-unlocked" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="5" y="11" width="14" height="10" rx="2" ry="2"></rect>
-          <path d="M8 11V7a4 4 0 0 1 7.87-1"></path>
-        </svg>
-      </button>
+      >🔒</button>
     </header>
 
     <!-- =========================================================
-         PANEL MODE BEAR (TERSEMBUNYI SECARA DEFAULT)
+         PANEL MODE BEAR (ADMIN)
          ========================================================= -->
-    <section id="bear-admin-panel" class="admin-section hidden">
-      <!-- Kontrol Cepat Mode Bear -->
-      <div class="admin-banner">
-        <div class="admin-banner-top">
-          <div class="admin-title-wrap">
-            <span style="font-size: 22px;">🐻</span>
-            <div>
-              <div class="admin-title">Mode Bear Aktif</div>
-              <div class="admin-desc">Bebas tulis cerita, foto &amp; lagu untuk Bunda</div>
-            </div>
-          </div>
-          <span id="sync-badge" class="sync-badge">Siap</span>
+    <section id="admin-panel" class="admin-wrapper hidden">
+      <div class="admin-hero">
+        <div class="admin-hero-title">🐻 Mode Bear</div>
+        <div class="admin-hero-sub">Tulis cerita, pasang lagu, dan unggah foto untuk Bunda</div>
+
+        <!-- Ringkasan Reaksi Terakhir Bunda -->
+        <div class="latest-reaction-box">
+          <div class="latest-reaction-label">Aktivitas Reaksi Bunda</div>
+          <div id="latest-reaction-summary">Belum ada reaksi baru dari Bunda.</div>
         </div>
 
-        <div class="admin-actions-grid">
-          <button id="btn-copy-link" type="button" class="btn-admin-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-            </svg>
-            <span>Bagikan ke Bunda</span>
+        <div class="admin-btn-grid">
+          <button id="btn-copy-url" type="button" class="btn-bear-primary">
+            🔗 Salin Link untuk Bunda
           </button>
-
-          <button id="btn-lock-now" type="button" class="btn-admin-secondary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="11" width="14" height="10" rx="2" ry="2"></rect>
-              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
-            </svg>
-            <span>Kunci &amp; Tampilan Bunda</span>
+          <button id="btn-exit-bear" type="button" class="btn-bear-secondary">
+            🔒 Keluar Mode Bear
           </button>
         </div>
 
-        <div class="pin-bar">
-          <button id="btn-toggle-pin-settings" type="button" class="btn-link-subtle">
-            Ganti PIN Mode Bear
+        <div class="pin-footer-bar">
+          <button id="btn-toggle-pin-drawer" type="button" class="btn-pin-toggle">
+            Ubah PIN Mode Bear
           </button>
-          <span class="pin-hint-text">PIN default: 1234</span>
+          <span style="font-size: 12px; color: #C5B8AC;">PIN default: 1234</span>
         </div>
 
-        <div id="pin-settings-box" class="pin-settings-box hidden">
-          <label for="input-new-pin" class="pin-settings-label">Masukkan PIN Baru (4 angka):</label>
-          <div class="pin-settings-row">
+        <div id="pin-drawer" class="pin-editor-drawer hidden">
+          <label for="input-new-pin" style="font-size: 13px; font-weight: 700;">
+            Masukkan PIN Baru (4 digit angka):
+          </label>
+          <div class="pin-editor-row">
             <input
               id="input-new-pin"
               type="tel"
               inputmode="numeric"
               maxlength="4"
               placeholder="2580"
-              class="input-pin-new"
+              class="input-pin-change"
             />
-            <button id="btn-save-pin" type="button" class="btn-save-pin">Simpan PIN</button>
+            <button id="btn-save-new-pin" type="button" class="btn-pin-save">Simpan</button>
           </div>
-        </div>
-      </div>
-
-      <!-- Ringkasan & Waktu Terakhir Reaksi Bunda -->
-      <div class="card-box">
-        <div class="activity-header">
-          <div class="activity-title-wrap">
-            <span style="font-size: 18px;">🤍</span>
-            <h2 class="activity-title">Aktivitas Reaksi Bunda</h2>
-          </div>
-          <span class="badge-live">Live</span>
-        </div>
-        <div id="bunda-activity-list" class="activity-list">
-          <p class="activity-empty">Belum ada reaksi baru dari Bunda.</p>
         </div>
       </div>
 
       <!-- Form Buat / Edit Cerita -->
-      <form id="post-form" class="card-box">
-        <div class="form-header">
-          <h2 id="form-heading" class="form-heading">Buat Cerita Baru</h2>
+      <form id="story-form" class="editor-card">
+        <div class="editor-header">
+          <h2 id="editor-heading" class="editor-title">Tulis Cerita Baru</h2>
           <button id="btn-cancel-edit" type="button" class="btn-cancel-edit hidden">Batal Edit</button>
         </div>
 
-        <div class="form-group">
-          <label for="post-category" class="form-label">Kategori / Suasana</label>
-          <select id="post-category" class="form-control">
-            <option value="Cerita Hari Ini">📝 Cerita Hari Ini</option>
-            <option value="Puisi">🌿 Puisi</option>
-            <option value="Lagu Pilihan">🎵 Lagu Pilihan</option>
-            <option value="Kabar Baik">☀️ Kabar Baik</option>
-            <option value="Untuk Bunda">🤍 Untuk Bunda</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="post-title" class="form-label">
-            Judul <span class="form-label-opt">(opsional)</span>
+        <div class="field-group">
+          <label for="input-title" class="field-label">
+            Judul Cerita <span class="field-opt">(opsional)</span>
           </label>
           <input
-            id="post-title"
+            id="input-title"
             type="text"
             placeholder="Boleh dikosongkan kalau cuma mau nulis singkat..."
-            class="form-control"
+            class="field-input"
           />
         </div>
 
-        <div class="form-group">
-          <label for="post-content" class="form-label">Isi Cerita / Tulisan / Puisi</label>
+        <div class="field-group">
+          <label for="input-content" class="field-label">Isi Cerita</label>
           <textarea
-            id="post-content"
+            id="input-content"
             rows="4"
-            placeholder="Tulis apa pun yang lagi ada di pikiranmu buat Bunda..."
-            class="form-control"
+            placeholder="Ceritakan apa saja ke Bunda..."
+            class="field-textarea"
           ></textarea>
         </div>
 
+        <!-- Upload Foto dari Galeri HP (Kompresi Canvas < 200KB) -->
+        <div class="media-panel">
+          <div class="media-panel-top">
+            <label class="field-label" style="margin-bottom: 0;">
+              🖼️ Foto dari Galeri <span class="field-opt">(opsional)</span>
+            </label>
+            <button id="btn-remove-photo" type="button" class="btn-cancel-edit hidden">Hapus Foto</button>
+          </div>
+
+          <label class="btn-pick-gallery">
+            <span>📷 Pilih Foto dari Galeri HP</span>
+            <input id="input-photo-file" type="file" accept="image/*" class="hidden" />
+          </label>
+
+          <div id="photo-preview-box" class="photo-preview-card hidden">
+            <img id="photo-preview-img" src="" alt="Pratinjau foto" />
+            <div id="photo-preview-info" class="photo-preview-meta">Foto siap terpasang</div>
+          </div>
+        </div>
+
         <!-- Tambah Musik -->
-        <div class="media-subbox">
-          <label for="post-music" class="form-label">
-            🎵 Tambah Musik <span class="form-label-opt">(opsional)</span>
+        <div class="media-panel">
+          <label for="input-music" class="field-label">
+            🎵 Tambah Musik <span class="field-opt">(opsional)</span>
           </label>
           <input
-            id="post-music"
+            id="input-music"
             type="text"
-            placeholder="Link YouTube / Spotify / MP3, atau Judul Lagu - Penyanyi"
-            class="media-input-white"
+            placeholder="Link YouTube, link Spotify, link MP3, atau Judul Lagu - Penyanyi"
+            class="field-input-white"
           />
-          <p id="music-detect-hint" class="media-hint">
-            Otomatis mendeteksi link YouTube, Spotify, MP3, atau teks judul lagu.
+          <p id="music-hint" class="field-hint">
+            Bisa tempel link YouTube, Spotify, MP3, atau cukup ketik judul lagu &amp; penyanyinya.
           </p>
         </div>
 
-        <!-- Tambah Foto -->
-        <div class="media-subbox">
-          <div class="media-subbox-head">
-            <label class="form-label" style="margin-bottom: 0;">
-              🖼️ Tambah Foto <span class="form-label-opt">(opsional)</span>
-            </label>
-            <button id="btn-clear-photo" type="button" class="btn-cancel-edit hidden">Hapus Foto</button>
-          </div>
-
-          <div class="photo-picker-grid">
-            <label class="btn-file-upload">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span>Pilih dari Galeri HP</span>
-              <input id="post-photo-file" type="file" accept="image/*" class="hidden" />
-            </label>
-
-            <input
-              id="post-photo-url"
-              type="url"
-              placeholder="Atau tempel URL gambar..."
-              class="media-input-white"
-            />
-          </div>
-
-          <div id="photo-preview-wrapper" class="photo-preview-box hidden">
-            <img id="photo-preview-img" src="" alt="Pratinjau foto" />
-            <div id="photo-compress-info" class="photo-preview-info">Foto siap diunggah</div>
-          </div>
-        </div>
-
-        <button id="btn-submit-post" type="submit" class="btn-submit-main">
-          <span id="btn-submit-text">Terbitkan untuk Bunda</span>
+        <button id="btn-submit-story" type="submit" class="btn-publish">
+          <span id="btn-submit-label">Terbitkan untuk Bunda</span>
         </button>
       </form>
     </section>
 
     <!-- =========================================================
-         DAFTAR CERITA (LANGSUNG TERISI INSTAN TANPA SPINNER)
+         DAFTAR CERITA (LANGSUNG TERISI DARI CACHE DALAM 0ms)
          ========================================================= -->
-    <main id="posts-container" class="posts-feed"></main>
+    <main id="feed-container" class="feed-list"></main>
   </div>
 
   <!-- =========================================================
        MODAL INPUT PIN MODE BEAR
        ========================================================= -->
-  <div id="pin-modal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="modal-icon">🐻</div>
-      <h2 class="modal-title">Masuk ke Mode Bear</h2>
-      <p class="modal-desc">Masukkan 4 digit PIN untuk menulis atau mengedit cerita.</p>
-
+  <div id="modal-pin" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-emoji-badge">🐻</div>
+      <h2 class="modal-heading">Masuk Mode Bear</h2>
+      <p class="modal-text">Masukkan 4 digit PIN untuk menulis atau mengedit cerita.</p>
       <input
-        id="pin-modal-input"
+        id="input-pin-verify"
         type="password"
         inputmode="numeric"
         maxlength="4"
         placeholder="••••"
-        class="pin-modal-input"
+        class="pin-entry-input"
       />
-      <p id="pin-error-msg" class="pin-error hidden">PIN salah, coba cek lagi ya.</p>
-
-      <div class="modal-btn-grid">
-        <button id="btn-close-pin-modal" type="button" class="btn-modal-cancel">Batal</button>
-        <button id="btn-verify-pin" type="button" class="btn-modal-confirm">Buka</button>
+      <p id="pin-error-label" class="pin-error-text hidden">PIN belum tepat, coba cek lagi ya.</p>
+      <div class="modal-actions">
+        <button id="btn-pin-cancel" type="button" class="btn-modal-secondary">Batal</button>
+        <button id="btn-pin-confirm" type="button" class="btn-modal-primary">Buka</button>
       </div>
     </div>
   </div>
@@ -1465,190 +1264,202 @@
   <!-- =========================================================
        MODAL KONFIRMASI HAPUS CERITA
        ========================================================= -->
-  <div id="delete-modal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <h2 class="modal-title">Hapus Cerita Ini?</h2>
-      <p class="modal-desc">Cerita yang sudah dihapus tidak bisa dikembalikan lagi. Yakin mau menghapusnya?</p>
-      <div class="modal-btn-grid">
-        <button id="btn-cancel-delete" type="button" class="btn-modal-cancel">Batal</button>
-        <button id="btn-confirm-delete" type="button" class="btn-modal-danger">Ya, Hapus</button>
+  <div id="modal-delete" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-emoji-badge">🗑️</div>
+      <h2 class="modal-heading">Hapus Cerita Ini?</h2>
+      <p class="modal-text">Cerita yang sudah dihapus tidak bisa dikembalikan lagi. Lanjutkan?</p>
+      <div class="modal-actions">
+        <button id="btn-delete-cancel" type="button" class="btn-modal-secondary">Batal</button>
+        <button id="btn-delete-confirm" type="button" class="btn-modal-danger">Ya, Hapus</button>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       TOAST NOTIFIKASI HANGAT
+       TOAST NOTIFIKASI
        ========================================================= -->
-  <div id="toast-banner" role="status" aria-live="polite" class="toast-wrap">
-    <div id="toast-message" class="toast-pill">Reaksi terkirim ke Bear 🤍</div>
+  <div id="toast-box" role="status" aria-live="polite" class="toast-container">
+    <div id="toast-text" class="toast-badge">Reaksi terkirim 🤍</div>
   </div>
 
   <!-- =========================================================
-       SCRIPT UTAMA: HYBRID CACHE (0ms INSTANT) + ASYNC FIRESTORE
+       SCRIPT 1 (SINKRON - 0ms INSTANT RENDER DARI LOCALSTORAGE)
        ========================================================= -->
   <script>
     (function () {
       'use strict';
 
-      // ---------------------------------------------------------
-      // 1. KONFIGURASI CACHE LOKAL & STATE APLIKASI
-      // ---------------------------------------------------------
-      const CACHE_POSTS_KEY = 'ruang_cerita_posts_v2';
-      const CACHE_PIN_KEY = 'ruang_cerita_pin_v2';
-      const CACHE_TOGGLED_KEY = 'ruang_cerita_toggled_v2';
-      const appId = typeof __app_id !== 'undefined' ? __app_id : 'ruang-cerita-bear';
+      const STORAGE_POSTS = 'rc_bearbanz_posts_v2';
+      const STORAGE_SETTINGS = 'rc_bearbanz_settings_v2';
+      const STORAGE_ACTIVITY = 'rc_bearbanz_activity_v2';
+      const STORAGE_MY_REACTIONS = 'rc_bearbanz_my_reactions_v2';
 
-      const DEFAULT_WELCOME_POST = {
+      const QUICK_EMOJIS = ['❤️', '🫂', '😊', '🙏', '👍'];
+
+      const WELCOME_POST = {
         id: 'welcome-post',
         title: 'Halo Bunda, selamat datang 🤍',
-        category: 'Untuk Bunda',
         content:
           'ini ruang cerita ku. jadi bunda cuma perlu kasih reaksi aja.\n\n' +
-          'Kalau Bear lagi pengen berbagi cerita, tulisan, foto, atau lagu yang lagi didengerin, semuanya bakal Bear taruh di sini.\n\n' +
-          'Bunda cukup baca, dengerin lagunya kalau ada, terus ketuk emoji di bawah atau pilih emoji apa pun langsung dari keyboard HP Bunda ya 🫂',
-        musicInput: 'Tulus - Diri',
+          'Kalau Bear lagi pengen berbagi cerita, tulisan singkat, foto, atau lagu yang lagi didengerin, semuanya bakal Bear taruh di sini.\n\n' +
+          'Bunda cukup baca dengan santai, lalu ketuk emoji di bawah atau pilih emoji apa pun langsung dari keyboard HP Bunda ya 🫂',
         imageUrl: '',
+        musicInput: 'Tulus - Diri',
         createdAt: Date.now(),
-        reactions: { '❤️': 1 },
-        lastReactedAt: null,
-        lastReactionEmoji: null
+        reactions: { '❤️': 1 }
       };
 
-      const STARTER_EMOJIS = ['❤️', '🫂', '😊', '🙏'];
+      // State Global Terbagi antara Script Sinkron & Module Firebase
+      const appState = {
+        isBearMode: false,
+        posts: [],
+        settings: {
+          pin: '1234'
+        },
+        activity: {
+          lastEmoji: '',
+          lastPostTitle: '',
+          lastPostId: '',
+          updatedAt: null
+        },
+        myReactions: {}, // { [postId]: ['❤️', '🫂'] }
+        editingId: null,
+        deletingId: null,
+        compressedPhotoDataUrl: '',
+        cloud: null // Diisi oleh module Firebase saat terhubung
+      };
 
-      // State Memori
-      let isBearMode = false;
-      let currentPin = '1234';
-      let postsData = [];
-      let editingPostId = null;
-      let pendingDeletePostId = null;
-      let currentPhotoDataUrl = '';
-      let toastTimer = null;
+      window.__RC_APP__ = appState;
 
-      // State Firebase (terhubung secara asynchronous di latar belakang)
-      let db = null;
-      let currentUser = null;
-      let firestoreApi = null;
-
-      // Peta emoji yang sedang aktif di-toggle Bunda (postId -> Set<emoji>)
-      const bundaToggledMap = new Map();
-
-      // ---------------------------------------------------------
-      // 2. BACA CACHE LOCALSTORAGE SECARA SINKRON (0ms)
-      // ---------------------------------------------------------
-      function loadFromLocalCache() {
+      // -------------------------------------------------------
+      // 1. LOAD CACHE LOKAL SECARA SINKRON (0ms)
+      // -------------------------------------------------------
+      function loadLocalState() {
         try {
-          const savedPin = localStorage.getItem(CACHE_PIN_KEY);
-          if (savedPin && /^\d{4}$/.test(savedPin)) {
-            currentPin = savedPin;
+          const rawSettings = localStorage.getItem(STORAGE_SETTINGS);
+          if (rawSettings) {
+            const parsedSettings = JSON.parse(rawSettings);
+            if (parsedSettings && typeof parsedSettings === 'object') {
+              appState.settings = Object.assign(appState.settings, parsedSettings);
+            }
           }
         } catch (e) {}
 
         try {
-          const savedToggled = JSON.parse(localStorage.getItem(CACHE_TOGGLED_KEY) || '{}');
-          if (savedToggled && typeof savedToggled === 'object') {
-            Object.keys(savedToggled).forEach((pid) => {
-              if (Array.isArray(savedToggled[pid])) {
-                bundaToggledMap.set(pid, new Set(savedToggled[pid]));
-              }
-            });
+          const rawActivity = localStorage.getItem(STORAGE_ACTIVITY);
+          if (rawActivity) {
+            const parsedActivity = JSON.parse(rawActivity);
+            if (parsedActivity && typeof parsedActivity === 'object') {
+              appState.activity = Object.assign(appState.activity, parsedActivity);
+            }
           }
         } catch (e) {}
 
         try {
-          const rawPosts = localStorage.getItem(CACHE_POSTS_KEY);
+          const rawMyReact = localStorage.getItem(STORAGE_MY_REACTIONS);
+          if (rawMyReact) {
+            const parsedMyReact = JSON.parse(rawMyReact);
+            if (parsedMyReact && typeof parsedMyReact === 'object') {
+              appState.myReactions = parsedMyReact;
+            }
+          }
+        } catch (e) {}
+
+        try {
+          const rawPosts = localStorage.getItem(STORAGE_POSTS);
           if (rawPosts) {
-            const parsed = JSON.parse(rawPosts);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              postsData = parsed;
+            const parsedPosts = JSON.parse(rawPosts);
+            if (Array.isArray(parsedPosts) && parsedPosts.length > 0) {
+              appState.posts = parsedPosts;
               return;
             }
           }
         } catch (e) {}
 
-        // Jika belum ada cache sama sekali, langsung tampilkan cerita pembuka dalam 0ms
-        postsData = [Object.assign({}, DEFAULT_WELCOME_POST)];
-        savePostsToLocalCache();
+        appState.posts = [Object.assign({}, WELCOME_POST)];
+        persistPostsLocal();
       }
 
-      function savePostsToLocalCache() {
+      function persistPostsLocal() {
         try {
-          localStorage.setItem(CACHE_POSTS_KEY, JSON.stringify(postsData));
+          localStorage.setItem(STORAGE_POSTS, JSON.stringify(appState.posts));
         } catch (e) {}
       }
 
-      function savePinToLocalCache(pin) {
+      function persistSettingsLocal() {
         try {
-          localStorage.setItem(CACHE_PIN_KEY, String(pin));
+          localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(appState.settings));
         } catch (e) {}
       }
 
-      function saveToggledToLocalCache() {
+      function persistActivityLocal() {
         try {
-          const obj = {};
-          bundaToggledMap.forEach((setVal, pid) => {
-            obj[pid] = Array.from(setVal);
-          });
-          localStorage.setItem(CACHE_TOGGLED_KEY, JSON.stringify(obj));
+          localStorage.setItem(STORAGE_ACTIVITY, JSON.stringify(appState.activity));
         } catch (e) {}
       }
 
-      // ---------------------------------------------------------
-      // 3. REFERENSI ELEMEN DOM
-      // ---------------------------------------------------------
-      const postsContainer = document.getElementById('posts-container');
-      const bearAdminPanel = document.getElementById('bear-admin-panel');
-      const bundaActivityList = document.getElementById('bunda-activity-list');
+      function persistMyReactionsLocal() {
+        try {
+          localStorage.setItem(STORAGE_MY_REACTIONS, JSON.stringify(appState.myReactions));
+        } catch (e) {}
+      }
+
+      // -------------------------------------------------------
+      // 2. REFERENSI DOM
+      // -------------------------------------------------------
+      const syncDot = document.getElementById('sync-dot');
+      const syncLabel = document.getElementById('sync-label');
       const btnLockToggle = document.getElementById('btn-lock-toggle');
-      const iconLocked = document.getElementById('icon-locked');
-      const iconUnlocked = document.getElementById('icon-unlocked');
-
-      const pinModal = document.getElementById('pin-modal');
-      const pinModalInput = document.getElementById('pin-modal-input');
-      const pinErrorMsg = document.getElementById('pin-error-msg');
-      const btnVerifyPin = document.getElementById('btn-verify-pin');
-      const btnClosePinModal = document.getElementById('btn-close-pin-modal');
-
-      const btnCopyLink = document.getElementById('btn-copy-link');
-      const btnLockNow = document.getElementById('btn-lock-now');
-      const btnTogglePinSettings = document.getElementById('btn-toggle-pin-settings');
-      const pinSettingsBox = document.getElementById('pin-settings-box');
+      const adminPanel = document.getElementById('admin-panel');
+      const latestReactionSummary = document.getElementById('latest-reaction-summary');
+      const btnCopyUrl = document.getElementById('btn-copy-url');
+      const btnExitBear = document.getElementById('btn-exit-bear');
+      const btnTogglePinDrawer = document.getElementById('btn-toggle-pin-drawer');
+      const pinDrawer = document.getElementById('pin-drawer');
       const inputNewPin = document.getElementById('input-new-pin');
-      const btnSavePin = document.getElementById('btn-save-pin');
-      const syncBadge = document.getElementById('sync-badge');
+      const btnSaveNewPin = document.getElementById('btn-save-new-pin');
 
-      const postForm = document.getElementById('post-form');
-      const formHeading = document.getElementById('form-heading');
+      const storyForm = document.getElementById('story-form');
+      const editorHeading = document.getElementById('editor-heading');
       const btnCancelEdit = document.getElementById('btn-cancel-edit');
-      const postCategory = document.getElementById('post-category');
-      const postTitle = document.getElementById('post-title');
-      const postContent = document.getElementById('post-content');
-      const postMusic = document.getElementById('post-music');
-      const musicDetectHint = document.getElementById('music-detect-hint');
-      const postPhotoFile = document.getElementById('post-photo-file');
-      const postPhotoUrl = document.getElementById('post-photo-url');
-      const photoPreviewWrapper = document.getElementById('photo-preview-wrapper');
+      const inputTitle = document.getElementById('input-title');
+      const inputContent = document.getElementById('input-content');
+      const inputPhotoFile = document.getElementById('input-photo-file');
+      const btnRemovePhoto = document.getElementById('btn-remove-photo');
+      const photoPreviewBox = document.getElementById('photo-preview-box');
       const photoPreviewImg = document.getElementById('photo-preview-img');
-      const photoCompressInfo = document.getElementById('photo-compress-info');
-      const btnClearPhoto = document.getElementById('btn-clear-photo');
-      const btnSubmitPost = document.getElementById('btn-submit-post');
-      const btnSubmitText = document.getElementById('btn-submit-text');
+      const photoPreviewInfo = document.getElementById('photo-preview-info');
+      const inputMusic = document.getElementById('input-music');
+      const musicHint = document.getElementById('music-hint');
+      const btnSubmitStory = document.getElementById('btn-submit-story');
+      const btnSubmitLabel = document.getElementById('btn-submit-label');
 
-      const deleteModal = document.getElementById('delete-modal');
-      const btnCancelDelete = document.getElementById('btn-cancel-delete');
-      const btnConfirmDelete = document.getElementById('btn-confirm-delete');
-      const toastBanner = document.getElementById('toast-banner');
-      const toastMessage = document.getElementById('toast-message');
+      const feedContainer = document.getElementById('feed-container');
 
-      // ---------------------------------------------------------
-      // 4. UTILITAS (TOAST, ESCAPE HTML, TANGGAL INDONESIA, EMOJI)
-      // ---------------------------------------------------------
-      function showToast(msg) {
-        toastMessage.textContent = msg;
-        toastBanner.classList.add('is-visible');
+      const modalPin = document.getElementById('modal-pin');
+      const inputPinVerify = document.getElementById('input-pin-verify');
+      const pinErrorLabel = document.getElementById('pin-error-label');
+      const btnPinCancel = document.getElementById('btn-pin-cancel');
+      const btnPinConfirm = document.getElementById('btn-pin-confirm');
+
+      const modalDelete = document.getElementById('modal-delete');
+      const btnDeleteCancel = document.getElementById('btn-delete-cancel');
+      const btnDeleteConfirm = document.getElementById('btn-delete-confirm');
+
+      const toastBox = document.getElementById('toast-box');
+      const toastText = document.getElementById('toast-text');
+      let toastTimer = null;
+
+      // -------------------------------------------------------
+      // 3. UTILITAS FORMATTER, ESCAPE & EMOJI EXTRACTOR
+      // -------------------------------------------------------
+      function showToast(message) {
+        toastText.textContent = message;
+        toastBox.classList.add('is-shown');
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
-          toastBanner.classList.remove('is-visible');
+          toastBox.classList.remove('is-shown');
         }, 2600);
       }
 
@@ -1662,78 +1473,86 @@
           .replace(/'/g, '&#039;');
       }
 
-      function formatIndonesianDateTime(timestamp) {
-        if (!timestamp) return '';
+      function formatIndoDate(ts) {
+        if (!ts) return '';
         try {
-          const date = new Date(timestamp);
+          const d = new Date(ts);
           const datePart = new Intl.DateTimeFormat('id-ID', {
             weekday: 'long',
             day: 'numeric',
             month: 'long',
             year: 'numeric'
-          }).format(date);
+          }).format(d);
           const timePart = new Intl.DateTimeFormat('id-ID', {
             hour: '2-digit',
             minute: '2-digit',
             hour12: false
-          }).format(date).replace('.', ':');
+          }).format(d).replace('.', ':');
           return `${datePart} • ${timePart} WIB`;
         } catch (e) {
-          return new Date(timestamp).toLocaleString('id-ID');
+          return new Date(ts).toLocaleString('id-ID');
         }
       }
 
-      function extractEmojisFromText(rawText) {
-        if (!rawText) return [];
-        const cleaned = String(rawText).trim();
-        if (!cleaned) return [];
+      function extractFirstEmoji(rawText) {
+        if (!rawText) return '';
+        const trimmed = String(rawText).trim();
+        if (!trimmed) return '';
 
         let graphemes = [];
         if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
           const segmenter = new Intl.Segmenter('id', { granularity: 'grapheme' });
-          graphemes = Array.from(segmenter.segment(cleaned), (s) => s.segment);
+          graphemes = Array.from(segmenter.segment(trimmed), (s) => s.segment);
         } else {
-          graphemes = cleaned.match(
+          graphemes = trimmed.match(
             /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu
           ) || [];
         }
 
-        const emojiTestRegex = /\p{Extended_Pictographic}/u;
-        const validEmojis = [];
+        const emojiCheck = /\p{Extended_Pictographic}/u;
         for (let i = 0; i < graphemes.length; i++) {
-          const g = graphemes[i].trim();
-          if (g && emojiTestRegex.test(g)) {
-            validEmojis.push(g);
+          const item = graphemes[i].trim();
+          if (item && emojiCheck.test(item)) {
+            return item;
           }
         }
-        return validEmojis;
+        return '';
       }
 
-      function getActiveEmojiSet(postId) {
-        if (!bundaToggledMap.has(postId)) {
-          bundaToggledMap.set(postId, new Set());
+      function hasDeviceReacted(postId, emoji) {
+        const list = appState.myReactions[postId];
+        return Array.isArray(list) && list.includes(emoji);
+      }
+
+      function setDeviceReacted(postId, emoji, active) {
+        const current = Array.isArray(appState.myReactions[postId]) ? appState.myReactions[postId] : [];
+        if (active) {
+          if (!current.includes(emoji)) {
+            appState.myReactions[postId] = [...current, emoji];
+          }
+        } else {
+          appState.myReactions[postId] = current.filter((item) => item !== emoji);
         }
-        return bundaToggledMap.get(postId);
+        persistMyReactionsLocal();
       }
 
-      // ---------------------------------------------------------
-      // 5. PARSER PEMUTAR MUSIK PINTAR
-      // ---------------------------------------------------------
-      function parseMusicInput(rawInput) {
-        const input = (rawInput || '').trim();
-        if (!input) return { type: 'none' };
+      // -------------------------------------------------------
+      // 4. PARSER PEMUTAR MUSIK PINTAR
+      // -------------------------------------------------------
+      function parseMusic(raw) {
+        const val = (raw || '').trim();
+        if (!val) return { type: 'none' };
 
-        const ytRegex = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-        const ytMatch = input.match(ytRegex);
+        const ytMatch = val.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
         if (ytMatch && ytMatch[1]) {
           return {
             type: 'youtube',
-            embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}`
+            embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}`,
+            watchUrl: `https://www.youtube.com/watch?v=${ytMatch[1]}`
           };
         }
 
-        const spRegex = /open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode)\/([a-zA-Z0-9]+)/;
-        const spMatch = input.match(spRegex);
+        const spMatch = val.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode)\/([a-zA-Z0-9]+)/);
         if (spMatch && spMatch[1] && spMatch[2]) {
           return {
             type: 'spotify',
@@ -1741,40 +1560,48 @@
           };
         }
 
-        if (/^https?:\/\/.+\.(mp3|wav|ogg|m4a)(\?.*)?$/i.test(input)) {
+        if (/^https?:\/\/.+\.(mp3|m4a|ogg|wav)(\?.*)?$/i.test(val)) {
           return {
             type: 'audio',
-            audioUrl: input
+            url: val
           };
         }
 
         return {
-          type: 'text',
-          label: input
+          type: 'vinyl',
+          label: val
         };
       }
 
-      function renderMusicPlayerHTML(rawInput) {
-        const parsed = parseMusicInput(rawInput);
+      function renderMusicBlock(rawMusic) {
+        const parsed = parseMusic(rawMusic);
         if (parsed.type === 'none') return '';
 
         if (parsed.type === 'youtube') {
           return `
-            <div class="music-embed-yt">
-              <iframe
-                src="${escapeHtml(parsed.embedUrl)}"
-                title="Pemutar YouTube"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
+            <div class="yt-wrap">
+              <div class="yt-ratio">
+                <iframe
+                  src="${escapeHtml(parsed.embedUrl)}"
+                  title="Pemutar YouTube"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
+              </div>
+              <div class="yt-fallback-bar">
+                <span>🎬 Video / Lagu YouTube</span>
+                <a href="${escapeHtml(parsed.watchUrl)}" target="_blank" rel="noopener noreferrer" class="yt-fallback-link">
+                  Buka di YouTube ↗
+                </a>
+              </div>
             </div>
           `;
         }
 
         if (parsed.type === 'spotify') {
           return `
-            <div class="music-embed-sp">
+            <div class="sp-wrap">
               <iframe
                 src="${escapeHtml(parsed.embedUrl)}"
                 title="Pemutar Spotify"
@@ -1787,13 +1614,13 @@
 
         if (parsed.type === 'audio') {
           return `
-            <div class="music-audio-box">
-              <div class="music-audio-label">
+            <div class="audio-card">
+              <div class="audio-card-head">
                 <span>🎧</span>
-                <span>Putar Rekaman / Lagu</span>
+                <span>Putar Audio</span>
               </div>
               <audio controls preload="metadata">
-                <source src="${escapeHtml(parsed.audioUrl)}" />
+                <source src="${escapeHtml(parsed.url)}" />
                 Browser Bunda belum mendukung pemutar audio ini.
               </audio>
             </div>
@@ -1801,213 +1628,162 @@
         }
 
         return `
-          <div class="music-text-card">
-            <div class="music-eq-icon">
-              <div class="eq-bars">
-                <span class="eq-bar"></span>
-                <span class="eq-bar"></span>
-                <span class="eq-bar"></span>
-              </div>
-            </div>
-            <div class="music-text-info">
-              <div class="music-text-kicker">Sedang Didengarkan Bear</div>
-              <div class="music-text-title">${escapeHtml(parsed.label)}</div>
+          <div class="vinyl-card">
+            <div class="vinyl-disc">🎵</div>
+            <div class="vinyl-info">
+              <div class="vinyl-kicker">Lagu Pilihan Bear</div>
+              <div class="vinyl-song">${escapeHtml(parsed.label)}</div>
             </div>
           </div>
         `;
       }
 
-      // ---------------------------------------------------------
-      // 6. KOMPRESI FOTO OTOMATIS (MAKS LEBAR 800px, KUALITAS 0.7)
-      // ---------------------------------------------------------
-      function compressImageFile(file) {
+      // -------------------------------------------------------
+      // 5. KOMPRESI FOTO OTOMATIS (MAKS 900PX, JPEG 0.72, < 200KB)
+      // -------------------------------------------------------
+      function compressPhotoUnder200KB(file) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
-          reader.onerror = () => reject(new Error('Gagal membaca file foto.'));
-          reader.onload = (event) => {
+          reader.onerror = () => reject(new Error('Gagal membaca foto'));
+          reader.onload = (ev) => {
             const img = new Image();
-            img.onerror = () => reject(new Error('File bukan gambar yang valid.'));
+            img.onerror = () => reject(new Error('File bukan gambar valid'));
             img.onload = () => {
-              const MAX_WIDTH = 800;
-              let width = img.width;
-              let height = img.height;
-
-              if (width > MAX_WIDTH) {
-                height = Math.round((height * MAX_WIDTH) / width);
-                width = MAX_WIDTH;
-              }
+              const MAX_DATA_URL_LEN = 260000; // ~190 KB binary, aman di bawah 200 KB
+              let maxWidth = 900;
+              let quality = 0.72;
+              let dataUrl = '';
 
               const canvas = document.createElement('canvas');
-              canvas.width = width;
-              canvas.height = height;
               const ctx = canvas.getContext('2d');
-              ctx.fillStyle = '#FFFFFF';
-              ctx.fillRect(0, 0, width, height);
-              ctx.drawImage(img, 0, 0, width, height);
 
-              let dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+              for (let attempt = 0; attempt < 5; attempt++) {
+                let w = img.width;
+                let h = img.height;
+                if (w > maxWidth) {
+                  h = Math.round((h * maxWidth) / w);
+                  w = maxWidth;
+                }
+                canvas.width = w;
+                canvas.height = h;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
 
-              // Guard batas aman dokumen Firestore (< 850KB)
-              if (dataUrl.length > 850000) {
-                const fallbackWidth = 600;
-                const fallbackHeight = Math.round((img.height * fallbackWidth) / img.width);
-                canvas.width = fallbackWidth;
-                canvas.height = fallbackHeight;
-                ctx.fillRect(0, 0, fallbackWidth, fallbackHeight);
-                ctx.drawImage(img, 0, 0, fallbackWidth, fallbackHeight);
-                dataUrl = canvas.toDataURL('image/jpeg', 0.55);
+                dataUrl = canvas.toDataURL('image/jpeg', quality);
+                if (dataUrl.length <= MAX_DATA_URL_LEN) {
+                  break;
+                }
+                quality = Math.max(0.45, quality - 0.1);
+                maxWidth = Math.max(540, maxWidth - 100);
               }
 
               resolve(dataUrl);
             };
-            img.src = event.target.result;
+            img.src = ev.target.result;
           };
           reader.readAsDataURL(file);
         });
       }
 
-      // ---------------------------------------------------------
-      // 7. RENDER DAFTAR CERITA & AKTIVITAS REAKSI BUNDA (0ms)
-      // ---------------------------------------------------------
-      function getCategoryClass(category) {
-        switch (category) {
-          case 'Puisi':
-            return 'cat-puisi';
-          case 'Lagu Pilihan':
-            return 'cat-lagu';
-          case 'Kabar Baik':
-            return 'cat-kabar';
-          case 'Untuk Bunda':
-            return 'cat-bunda';
-          default:
-            return 'cat-default';
+      // -------------------------------------------------------
+      // 6. RENDER UI (0ms INSTANT)
+      // -------------------------------------------------------
+      function renderLatestReactionBanner() {
+        const act = appState.activity;
+        if (act && act.lastEmoji && act.updatedAt) {
+          const titleText = act.lastPostTitle ? `"${escapeHtml(act.lastPostTitle)}"` : 'ceritamu';
+          latestReactionSummary.innerHTML =
+            `Reaksi terakhir Bunda: <strong style="font-size: 16px;">${escapeHtml(act.lastEmoji)}</strong> pada <strong>${titleText}</strong><br>` +
+            `<span style="font-size: 12px; color: #D7CCC2;">${formatIndoDate(act.updatedAt)}</span>`;
+        } else {
+          latestReactionSummary.textContent = 'Belum ada reaksi baru dari Bunda.';
         }
       }
 
-      function renderBundaActivitySummary(sortedPosts) {
-        if (!bundaActivityList) return;
-        const reactedPosts = sortedPosts
-          .filter((p) => p.lastReactedAt)
-          .sort((a, b) => (b.lastReactedAt || 0) - (a.lastReactedAt || 0));
+      function renderFeed() {
+        renderLatestReactionBanner();
 
-        if (reactedPosts.length === 0) {
-          bundaActivityList.innerHTML =
-            '<p class="activity-empty">Belum ada reaksi baru dari Bunda. Kalau Bunda mengetuk atau mengirim emoji, kabarnya langsung muncul di sini.</p>';
-          return;
-        }
+        const sorted = [...appState.posts].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-        bundaActivityList.innerHTML = reactedPosts.slice(0, 5).map((p) => {
-          const postLabel = p.title
-            ? `"${escapeHtml(p.title)}"`
-            : p.content
-              ? `"${escapeHtml(p.content.slice(0, 40))}${p.content.length > 40 ? '...' : ''}"`
-              : `Cerita ${escapeHtml(p.category || '')}`;
-          const emojiShown = escapeHtml(p.lastReactionEmoji || p.lastReactionLabel || '❤️');
-          return `
-            <div class="activity-item">
-              <div style="min-width: 0; flex: 1;">
-                <div class="activity-item-text">Bunda memberi ${emojiShown} pada ${postLabel}</div>
-                <div class="activity-item-time">${formatIndonesianDateTime(p.lastReactedAt)}</div>
-              </div>
-              <span style="font-size: 22px; flex-shrink: 0;">${emojiShown}</span>
-            </div>
-          `;
-        }).join('');
-      }
-
-      function renderPosts() {
-        const sortedPosts = [...postsData].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        renderBundaActivitySummary(sortedPosts);
-
-        if (sortedPosts.length === 0) {
-          postsContainer.innerHTML = `
-            <div class="post-card" style="text-align: center;">
-              <div style="font-size: 32px; margin-bottom: 10px;">🐻🤍</div>
-              <h2 class="post-title">Belum ada cerita hari ini</h2>
-              <p class="post-body" style="color: var(--cocoa-700);">
-                Nanti kalau Bear sudah menulis cerita atau menaruh lagu di sini, Bunda bisa langsung membacanya dan kasih reaksi emoji.
+        if (sorted.length === 0) {
+          feedContainer.innerHTML = `
+            <article class="story-card" style="text-align: center;">
+              <div style="font-size: 32px; margin-bottom: 8px;">🐻🤍</div>
+              <h2 class="story-title">Belum ada cerita hari ini</h2>
+              <p class="story-content" style="color: var(--text-cocoa);">
+                Nanti kalau Bear sudah menulis cerita atau menaruh lagu di sini, Bunda bisa langsung membacanya dan memberi reaksi emoji.
               </p>
-            </div>
+            </article>
           `;
           return;
         }
 
-        postsContainer.innerHTML = sortedPosts.map((post) => {
-          const rawReactions = post.reactions || {};
-          const activeSet = getActiveEmojiSet(post.id);
-          const formattedContent = escapeHtml(post.content || '').replace(/\n/g, '<br>');
-          const catClass = getCategoryClass(post.category);
+        feedContainer.innerHTML = sorted.map((post) => {
+          const reactions = post.reactions || {};
+          const formattedBody = escapeHtml(post.content || '').replace(/\n/g, '<br>');
 
-          // Meta reaksi & tombol edit/hapus khusus Mode Bear
-          let bearMetaHTML = '';
-          if (isBearMode) {
-            const lastEmoji = post.lastReactionEmoji || post.lastReactionLabel || '❤️';
-            const lastReactInfo = post.lastReactedAt
-              ? `Terakhir di-react Bunda: <strong>${escapeHtml(lastEmoji)}</strong> (${formatIndonesianDateTime(post.lastReactedAt)})`
-              : 'Belum ada reaksi dari Bunda';
-
-            bearMetaHTML = `
-              <div class="post-admin-footer">
-                <div class="post-last-react">${lastReactInfo}</div>
-                <div class="post-admin-btns">
-                  <button type="button" data-action="edit-post" data-id="${escapeHtml(post.id)}" class="btn-card-edit">Edit</button>
-                  <button type="button" data-action="delete-post" data-id="${escapeHtml(post.id)}" class="btn-card-delete">Hapus</button>
-                </div>
-              </div>
-            `;
-          }
-
-          // Daftar badge emoji yang sudah pernah dipakai (> 0)
-          const existingEntries = Object.entries(rawReactions)
+          // Daftar pill reaksi yang sudah memiliki hitungan > 0 (termasuk emoji kustom)
+          const activeEntries = Object.entries(reactions)
             .filter(([, count]) => Number(count) > 0)
             .sort((a, b) => Number(b[1]) - Number(a[1]));
 
-          const existingBadgesHTML = existingEntries.map(([emoji, count]) => {
-            const isHighlighted = activeSet.has(emoji);
+          const activePillHtml = activeEntries.map(([emoji, count]) => {
+            const reacted = hasDeviceReacted(post.id, emoji);
             return `
               <button
                 type="button"
-                data-action="toggle-reaction"
-                data-id="${escapeHtml(post.id)}"
+                data-action="toggle-react"
+                data-post-id="${escapeHtml(post.id)}"
                 data-emoji="${escapeHtml(emoji)}"
-                aria-pressed="${isHighlighted ? 'true' : 'false'}"
-                class="btn-react-pill ${isHighlighted ? 'is-active' : ''}"
+                aria-pressed="${reacted ? 'true' : 'false'}"
+                title="${reacted ? 'Ketuk untuk membatalkan reaksi' : 'Ketuk untuk memberi reaksi'}"
+                class="btn-pill-react ${reacted ? 'is-reacted' : ''}"
               >
-                <span class="react-emoji-char">${escapeHtml(emoji)}</span>
-                <span class="react-count-pill">${Number(count)}</span>
+                <span class="pill-emoji">${escapeHtml(emoji)}</span>
+                <span class="pill-count">${Number(count)}</span>
               </button>
             `;
           }).join('');
 
-          const existingEmojiSet = new Set(existingEntries.map(([emoji]) => emoji));
-          const quickStarterHTML = STARTER_EMOJIS
-            .filter((emoji) => !existingEmojiSet.has(emoji))
+          // Tombol reaksi cepat untuk emoji yang belum tampil sebagai pill
+          const activeEmojiSet = new Set(activeEntries.map(([emoji]) => emoji));
+          const quickButtonsHtml = QUICK_EMOJIS
+            .filter((emoji) => !activeEmojiSet.has(emoji))
             .map((emoji) => `
               <button
                 type="button"
-                data-action="toggle-reaction"
-                data-id="${escapeHtml(post.id)}"
+                data-action="toggle-react"
+                data-post-id="${escapeHtml(post.id)}"
                 data-emoji="${escapeHtml(emoji)}"
-                class="btn-react-starter"
                 title="Kirim reaksi ${escapeHtml(emoji)}"
-              >
-                ${escapeHtml(emoji)}
-              </button>
+                class="btn-quick-emoji"
+              >${escapeHtml(emoji)}</button>
             `).join('');
 
-          return `
-            <article class="post-card">
-              <div class="post-meta-top">
-                <span class="cat-badge ${catClass}">${escapeHtml(post.category || 'Cerita Hari Ini')}</span>
-                <time class="post-time">${formatIndonesianDateTime(post.createdAt)}</time>
+          const adminBarHtml = appState.isBearMode
+            ? `
+              <div class="story-admin-bar">
+                <button type="button" data-action="edit-story" data-post-id="${escapeHtml(post.id)}" class="btn-story-edit">
+                  ✏️ Edit
+                </button>
+                <button type="button" data-action="delete-story" data-post-id="${escapeHtml(post.id)}" class="btn-story-delete">
+                  🗑️ Hapus
+                </button>
               </div>
+            `
+            : '';
 
-              ${post.title ? `<h2 class="post-title">${escapeHtml(post.title)}</h2>` : ''}
+          return `
+            <article class="story-card">
+              <time class="story-date">${formatIndoDate(post.createdAt)}</time>
 
-              ${post.content ? `<div class="post-body">${formattedContent}</div>` : ''}
+              ${post.title ? `<h2 class="story-title">${escapeHtml(post.title)}</h2>` : ''}
+
+              ${post.content ? `<div class="story-content">${formattedBody}</div>` : ''}
 
               ${post.imageUrl ? `
-                <div class="post-photo-wrap">
+                <div class="story-photo-box">
                   <img
                     src="${escapeHtml(post.imageUrl)}"
                     alt="${escapeHtml(post.title || 'Foto dari Bear')}"
@@ -2017,623 +1793,626 @@
                 </div>
               ` : ''}
 
-              ${renderMusicPlayerHTML(post.musicInput)}
+              ${renderMusicBlock(post.musicInput)}
 
-              <div class="reaction-zone">
-                <p class="reaction-prompt">Reaksi Bunda (ketuk emoji atau pilih langsung dari keyboard HP):</p>
-
-                <div class="reaction-pills-wrap">
-                  ${existingBadgesHTML}
-                  ${quickStarterHTML}
+              <div class="reaction-section">
+                <p class="reaction-hint">Kasih reaksi Bunda (ketuk ulang untuk batal):</p>
+                <div class="reaction-row">
+                  ${activePillHtml}
+                  ${quickButtonsHtml}
                 </div>
 
-                <div class="emoji-keyboard-row">
+                <div class="custom-emoji-bar">
                   <input
+                    id="custom-emoji-input-${escapeHtml(post.id)}"
                     type="text"
-                    data-action="emoji-input"
-                    data-id="${escapeHtml(post.id)}"
-                    placeholder="Ketik emoji dari keyboard..."
-                    aria-label="Ketik emoji dari keyboard"
+                    data-action="custom-emoji-input"
+                    data-post-id="${escapeHtml(post.id)}"
+                    placeholder="Atau ketik emoji dari keyboard HP..."
+                    aria-label="Ketik emoji bebas dari keyboard HP"
                     autocomplete="off"
-                    class="input-emoji-keyboard"
+                    class="input-custom-emoji"
                   />
                   <button
                     type="button"
                     data-action="send-custom-emoji"
-                    data-id="${escapeHtml(post.id)}"
+                    data-post-id="${escapeHtml(post.id)}"
                     class="btn-send-emoji"
                   >
-                    Kirim
+                    + Kirim
                   </button>
                 </div>
               </div>
 
-              ${bearMetaHTML}
+              ${adminBarHtml}
             </article>
           `;
         }).join('');
       }
 
-      // ---------------------------------------------------------
-      // 8. SINKRONISASI FIREBASE FIRESTORE NON-BLOCKING (LATAR BELAKANG)
-      // ---------------------------------------------------------
-      function withTimeout(promise, ms) {
-        return Promise.race([
-          promise,
-          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))
-        ]);
-      }
-
-      async function initFirebaseBackgroundSync() {
-        const hasConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
-        if (!hasConfig) {
-          syncBadge.textContent = 'Mode Lokal';
-          return;
-        }
-
-        try {
-          syncBadge.textContent = 'Menghubungkan...';
-
-          const [appMod, authMod, fsMod] = await withTimeout(
-            Promise.all([
-              import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
-              import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
-              import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
-            ]),
-            6000
-          );
-
-          const firebaseConfig = JSON.parse(__firebase_config);
-          const app = appMod.initializeApp(firebaseConfig);
-          const auth = authMod.getAuth(app);
-          const firestoreDb = fsMod.getFirestore(app);
-
-          // Autentikasi terlebih dahulu dengan batas waktu aman agar tidak pernah hang
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            await withTimeout(authMod.signInWithCustomToken(auth, __initial_auth_token), 5000);
-          } else {
-            await withTimeout(authMod.signInAnonymously(auth), 5000);
-          }
-
-          if (!auth.currentUser) {
-            syncBadge.textContent = 'Mode Lokal';
-            return;
-          }
-
-          currentUser = auth.currentUser;
-          db = firestoreDb;
-          firestoreApi = fsMod;
-          syncBadge.textContent = 'Tersinkron';
-
-          // 1. Listener Pengaturan PIN
-          const settingsRef = fsMod.doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'config');
-          fsMod.onSnapshot(
-            settingsRef,
-            (snap) => {
-              if (snap.exists()) {
-                const data = snap.data();
-                if (data && data.pin && /^\d{4}$/.test(String(data.pin))) {
-                  currentPin = String(data.pin);
-                  savePinToLocalCache(currentPin);
-                }
-              }
-            },
-            () => {}
-          );
-
-          // 2. Listener Koleksi Cerita (Simple collection query, sort di memori JS)
-          const postsColRef = fsMod.collection(db, 'artifacts', appId, 'public', 'data', 'posts');
-          fsMod.onSnapshot(
-            postsColRef,
-            (querySnap) => {
-              const cloudItems = [];
-              querySnap.forEach((docSnap) => {
-                cloudItems.push(Object.assign({ id: docSnap.id }, docSnap.data()));
-              });
-
-              if (cloudItems.length === 0) {
-                // Jika cloud masih kosong, unggah cerita awal secara diam-diam
-                const seedDoc = fsMod.doc(db, 'artifacts', appId, 'public', 'data', 'posts', 'welcome-post');
-                const seedPayload = Object.assign({}, DEFAULT_WELCOME_POST);
-                delete seedPayload.id;
-                fsMod.setDoc(seedDoc, seedPayload, { merge: true }).catch(() => {});
-              } else {
-                postsData = cloudItems;
-                savePostsToLocalCache();
-                renderPosts();
-              }
-            },
-            () => {
-              syncBadge.textContent = 'Mode Lokal';
-            }
-          );
-        } catch (err) {
-          // Tangani error / timeout jaringan secara diam-diam tanpa mengganggu tampilan
-          syncBadge.textContent = 'Mode Lokal';
-        }
-      }
-
-      // ---------------------------------------------------------
-      // 9. AKSI REAKSI BUNDA & CRUD CERITA MODE BEAR
-      // ---------------------------------------------------------
-      async function applyEmojiReaction(postId, emoji, mode, buttonEl) {
+      // -------------------------------------------------------
+      // 7. LOGIKA REAKSI BUNDA (LOCAL + FIRESTORE REAL-TIME)
+      // -------------------------------------------------------
+      async function handleReactionAction(postId, emoji, mode, triggerBtn) {
         if (!emoji) return;
 
-        if (buttonEl) {
-          buttonEl.classList.remove('animate-pop');
-          void buttonEl.offsetWidth;
-          buttonEl.classList.add('animate-pop');
+        if (triggerBtn) {
+          triggerBtn.classList.remove('animate-pop');
+          void triggerBtn.offsetWidth;
+          triggerBtn.classList.add('animate-pop');
         }
 
-        const activeSet = getActiveEmojiSet(postId);
-        const alreadyActive = activeSet.has(emoji);
+        const alreadyReacted = hasDeviceReacted(postId, emoji);
         let delta = 1;
 
         if (mode === 'toggle') {
-          if (alreadyActive) {
-            activeSet.delete(emoji);
+          if (alreadyReacted) {
+            setDeviceReacted(postId, emoji, false);
             delta = -1;
           } else {
-            activeSet.add(emoji);
+            setDeviceReacted(postId, emoji, true);
             delta = 1;
           }
         } else {
-          if (!alreadyActive) {
-            activeSet.add(emoji);
+          // Mode 'add' dari input keyboard bebas
+          if (!alreadyReacted) {
+            setDeviceReacted(postId, emoji, true);
             delta = 1;
           } else {
-            delta = 0;
+            // Jika emoji tersebut sudah dipilih sebelumnya, batalkan (toggle)
+            setDeviceReacted(postId, emoji, false);
+            delta = -1;
           }
         }
 
-        saveToggledToLocalCache();
-
-        const now = Date.now();
-        if (delta > 0 || delta === 0) {
-          showToast(`Reaksi terkirim ke Bear ${emoji}`);
+        if (delta > 0) {
+          showToast(`Reaksi ${emoji} terkirim ke Bear 🤍`);
         } else {
           showToast(`Reaksi ${emoji} dibatalkan`);
         }
 
-        if (delta === 0) {
-          renderPosts();
-          return;
-        }
+        const targetPost = appState.posts.find((p) => p.id === postId);
+        const postLabel = targetPost
+          ? (targetPost.title || (targetPost.content ? targetPost.content.slice(0, 40) : 'Cerita Bear'))
+          : 'Cerita Bear';
+        const now = Date.now();
 
-        // Update instan ke memori + localStorage (0ms)
-        postsData = postsData.map((p) => {
+        // Update instan di localStorage
+        appState.posts = appState.posts.map((p) => {
           if (p.id !== postId) return p;
-          const updatedReactions = Object.assign({}, p.reactions || {});
-          const nextCount = Math.max(0, Number(updatedReactions[emoji] || 0) + delta);
+          const nextReactions = Object.assign({}, p.reactions || {});
+          const nextCount = Math.max(0, Number(nextReactions[emoji] || 0) + delta);
           if (nextCount === 0) {
-            delete updatedReactions[emoji];
+            delete nextReactions[emoji];
           } else {
-            updatedReactions[emoji] = nextCount;
+            nextReactions[emoji] = nextCount;
           }
-          return Object.assign({}, p, {
-            reactions: updatedReactions,
-            lastReactedAt: delta > 0 ? now : p.lastReactedAt,
-            lastReactionEmoji: delta > 0 ? emoji : p.lastReactionEmoji
-          });
+          return Object.assign({}, p, { reactions: nextReactions });
         });
+        persistPostsLocal();
 
-        savePostsToLocalCache();
-        renderPosts();
+        if (delta > 0) {
+          appState.activity.lastEmoji = emoji;
+          appState.activity.lastPostTitle = postLabel;
+          appState.activity.lastPostId = postId;
+          appState.activity.updatedAt = now;
+          persistActivityLocal();
+        }
 
-        // Sinkronkan ke Firestore di latar belakang jika terhubung
-        if (currentUser && db && firestoreApi) {
-          try {
-            const postRef = firestoreApi.doc(db, 'artifacts', appId, 'public', 'data', 'posts', postId);
-            await firestoreApi.runTransaction(db, async (transaction) => {
-              const snap = await transaction.get(postRef);
-              if (!snap.exists()) return;
-              const data = snap.data() || {};
-              const currentReactions = Object.assign({}, data.reactions || {});
-              const nextCount = Math.max(0, Number(currentReactions[emoji] || 0) + delta);
-              if (nextCount === 0) {
-                delete currentReactions[emoji];
-              } else {
-                currentReactions[emoji] = nextCount;
-              }
-              const payload = { reactions: currentReactions };
-              if (delta > 0) {
-                payload.lastReactedAt = now;
-                payload.lastReactionEmoji = emoji;
-              }
-              transaction.update(postRef, payload);
-            });
-          } catch (e) {}
+        renderFeed();
+
+        // Sinkronisasi ke Firebase Firestore jika terhubung
+        if (appState.cloud) {
+          appState.cloud.syncReaction(
+            postId,
+            emoji,
+            delta,
+            delta > 0
+              ? {
+                  lastEmoji: emoji,
+                  lastPostTitle: postLabel,
+                  lastPostId: postId,
+                  updatedAt: now
+                }
+              : null
+          );
         }
       }
 
-      async function handleCustomEmojiSubmit(postId, inputEl) {
-        if (!inputEl) return;
-        const emojis = extractEmojisFromText(inputEl.value);
-        if (emojis.length === 0) {
-          showToast('Pilih emoji dari keyboard Bunda dulu ya 😊');
-          inputEl.focus();
-          return;
+      // -------------------------------------------------------
+      // 8. CRUD CERITA & MODE BEAR
+      // -------------------------------------------------------
+      function setBearMode(enabled) {
+        appState.isBearMode = enabled;
+        if (enabled) {
+          adminPanel.classList.remove('hidden');
+          btnLockToggle.textContent = '🔓';
+          btnLockToggle.classList.add('is-active');
+          btnLockToggle.title = 'Keluar Mode Bear';
+        } else {
+          adminPanel.classList.add('hidden');
+          btnLockToggle.textContent = '🔒';
+          btnLockToggle.classList.remove('is-active');
+          btnLockToggle.title = 'Mode Bear';
+          resetEditorForm();
         }
-
-        inputEl.value = '';
-        const uniqueEmojis = Array.from(new Set(emojis));
-        for (let i = 0; i < uniqueEmojis.length; i++) {
-          await applyEmojiReaction(postId, uniqueEmojis[i], 'add', null);
-        }
+        renderFeed();
       }
 
-      async function handleSavePost(e) {
-        e.preventDefault();
-
-        const category = postCategory.value;
-        const title = postTitle.value.trim();
-        const content = postContent.value.trim();
-        const musicInput = postMusic.value.trim();
-        const imageUrl = currentPhotoDataUrl || postPhotoUrl.value.trim();
-
-        if (!title && !content && !musicInput && !imageUrl) {
-          showToast('Isi cerita, lagu, atau foto dulu ya Bear 🐻');
-          return;
-        }
-
-        btnSubmitPost.disabled = true;
-        btnSubmitText.textContent = editingPostId ? 'Menyimpan...' : 'Menerbitkan...';
-
-        try {
-          if (editingPostId) {
-            const targetId = editingPostId;
-            postsData = postsData.map((p) =>
-              p.id === targetId
-                ? Object.assign({}, p, { category, title, content, musicInput, imageUrl, updatedAt: Date.now() })
-                : p
-            );
-            savePostsToLocalCache();
-            renderPosts();
-            showToast('Cerita berhasil diperbarui 🤍');
-
-            if (currentUser && db && firestoreApi) {
-              const postRef = firestoreApi.doc(db, 'artifacts', appId, 'public', 'data', 'posts', targetId);
-              firestoreApi.updateDoc(postRef, {
-                category,
-                title,
-                content,
-                musicInput,
-                imageUrl,
-                updatedAt: Date.now()
-              }).catch(() => {});
-            }
-          } else {
-            const newId = 'post-' + Date.now();
-            const newPost = {
-              id: newId,
-              category,
-              title,
-              content,
-              musicInput,
-              imageUrl,
-              createdAt: Date.now(),
-              reactions: {},
-              lastReactedAt: null,
-              lastReactionEmoji: null
-            };
-
-            postsData.unshift(newPost);
-            savePostsToLocalCache();
-            renderPosts();
-            showToast('Cerita baru sudah terpasang untuk Bunda 🤍');
-
-            if (currentUser && db && firestoreApi) {
-              const cloudDocRef = firestoreApi.doc(db, 'artifacts', appId, 'public', 'data', 'posts', newId);
-              const cloudPayload = Object.assign({}, newPost);
-              delete cloudPayload.id;
-              firestoreApi.setDoc(cloudDocRef, cloudPayload).catch(() => {});
-            }
-          }
-
-          resetPostForm();
-        } finally {
-          btnSubmitPost.disabled = false;
-          btnSubmitText.textContent = editingPostId ? 'Simpan Perubahan' : 'Terbitkan untuk Bunda';
-        }
+      function resetEditorForm() {
+        appState.editingId = null;
+        appState.compressedPhotoDataUrl = '';
+        editorHeading.textContent = 'Tulis Cerita Baru';
+        btnSubmitLabel.textContent = 'Terbitkan untuk Bunda';
+        btnCancelEdit.classList.add('hidden');
+        storyForm.reset();
+        photoPreviewImg.src = '';
+        photoPreviewBox.classList.add('hidden');
+        btnRemovePhoto.classList.add('hidden');
+        musicHint.textContent = 'Bisa tempel link YouTube, Spotify, MP3, atau cukup ketik judul lagu & penyanyinya.';
       }
 
-      function handleDeletePost(postId) {
-        postsData = postsData.filter((p) => p.id !== postId);
-        savePostsToLocalCache();
-        renderPosts();
+      function beginEditStory(postId) {
+        const post = appState.posts.find((p) => p.id === postId);
+        if (!post) return;
 
-        if (editingPostId === postId) {
-          resetPostForm();
-        }
-        showToast('Cerita telah dihapus.');
-
-        if (currentUser && db && firestoreApi) {
-          const postRef = firestoreApi.doc(db, 'artifacts', appId, 'public', 'data', 'posts', postId);
-          firestoreApi.deleteDoc(postRef).catch(() => {});
-        }
-      }
-
-      function startEditPost(postId) {
-        const target = postsData.find((p) => p.id === postId);
-        if (!target) return;
-
-        editingPostId = postId;
-        formHeading.textContent = 'Edit Cerita';
-        btnSubmitText.textContent = 'Simpan Perubahan';
+        appState.editingId = postId;
+        editorHeading.textContent = 'Edit Cerita';
+        btnSubmitLabel.textContent = 'Simpan Perubahan';
         btnCancelEdit.classList.remove('hidden');
 
-        postCategory.value = target.category || 'Cerita Hari Ini';
-        postTitle.value = target.title || '';
-        postContent.value = target.content || '';
-        postMusic.value = target.musicInput || '';
-        updateMusicHint(target.musicInput || '');
+        inputTitle.value = post.title || '';
+        inputContent.value = post.content || '';
+        inputMusic.value = post.musicInput || '';
+        updateMusicHint(post.musicInput || '');
 
-        if (target.imageUrl) {
-          if (target.imageUrl.startsWith('data:image')) {
-            currentPhotoDataUrl = target.imageUrl;
-            postPhotoUrl.value = '';
-          } else {
-            currentPhotoDataUrl = '';
-            postPhotoUrl.value = target.imageUrl;
-          }
-          showPhotoPreview(target.imageUrl, 'Foto terpasang');
+        if (post.imageUrl) {
+          appState.compressedPhotoDataUrl = post.imageUrl;
+          photoPreviewImg.src = post.imageUrl;
+          photoPreviewInfo.textContent = 'Foto terpasang pada cerita ini';
+          photoPreviewBox.classList.remove('hidden');
+          btnRemovePhoto.classList.remove('hidden');
         } else {
-          clearPhotoSelection();
+          appState.compressedPhotoDataUrl = '';
+          photoPreviewBox.classList.add('hidden');
+          btnRemovePhoto.classList.add('hidden');
         }
 
-        bearAdminPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-
-      function resetPostForm() {
-        editingPostId = null;
-        formHeading.textContent = 'Buat Cerita Baru';
-        btnSubmitText.textContent = 'Terbitkan untuk Bunda';
-        btnCancelEdit.classList.add('hidden');
-        postForm.reset();
-        updateMusicHint('');
-        clearPhotoSelection();
-      }
-
-      // ---------------------------------------------------------
-      // 10. KONTROL UI (MODE BEAR, PIN, FOTO, SALIN LINK)
-      // ---------------------------------------------------------
-      function setBearMode(active) {
-        isBearMode = active;
-        if (active) {
-          bearAdminPanel.classList.remove('hidden');
-          iconLocked.classList.add('hidden');
-          iconUnlocked.classList.remove('hidden');
-          btnLockToggle.classList.add('is-unlocked');
-          btnLockToggle.title = 'Kunci ke Tampilan Bunda';
-        } else {
-          bearAdminPanel.classList.add('hidden');
-          iconLocked.classList.remove('hidden');
-          iconUnlocked.classList.add('hidden');
-          btnLockToggle.classList.remove('is-unlocked');
-          btnLockToggle.title = 'Masuk ke Mode Bear';
-          resetPostForm();
-        }
-        renderPosts();
-      }
-
-      function openPinModal() {
-        pinModalInput.value = '';
-        pinErrorMsg.classList.add('hidden');
-        pinModal.classList.remove('hidden');
-        setTimeout(() => pinModalInput.focus(), 60);
-      }
-
-      function closePinModal() {
-        pinModal.classList.add('hidden');
-      }
-
-      function verifyPin() {
-        const entered = pinModalInput.value.trim();
-        if (entered === currentPin) {
-          closePinModal();
-          setBearMode(true);
-          showToast('Selamat datang kembali, Bear 🐻');
-        } else {
-          pinErrorMsg.classList.remove('hidden');
-          pinModalInput.value = '';
-          pinModalInput.focus();
-        }
-      }
-
-      function showPhotoPreview(src, infoText) {
-        photoPreviewImg.src = src;
-        photoCompressInfo.textContent = infoText;
-        photoPreviewWrapper.classList.remove('hidden');
-        btnClearPhoto.classList.remove('hidden');
-      }
-
-      function clearPhotoSelection() {
-        currentPhotoDataUrl = '';
-        postPhotoFile.value = '';
-        postPhotoUrl.value = '';
-        photoPreviewImg.src = '';
-        photoPreviewWrapper.classList.add('hidden');
-        btnClearPhoto.classList.add('hidden');
+        adminPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
       function updateMusicHint(val) {
-        const parsed = parseMusicInput(val);
+        const parsed = parseMusic(val);
         if (parsed.type === 'none') {
-          musicDetectHint.textContent = 'Otomatis mendeteksi link YouTube, Spotify, MP3, atau teks judul lagu.';
+          musicHint.textContent = 'Bisa tempel link YouTube, Spotify, MP3, atau cukup ketik judul lagu & penyanyinya.';
         } else if (parsed.type === 'youtube') {
-          musicDetectHint.textContent = '✓ Link YouTube terdeteksi — akan tampil pemutar video.';
+          musicHint.textContent = '✓ Link YouTube terdeteksi — akan tampil pemutar video.';
         } else if (parsed.type === 'spotify') {
-          musicDetectHint.textContent = '✓ Link Spotify terdeteksi — akan tampil pemutar lagu Spotify.';
+          musicHint.textContent = '✓ Link Spotify terdeteksi — akan tampil pemutar Spotify.';
         } else if (parsed.type === 'audio') {
-          musicDetectHint.textContent = '✓ File audio langsung terdeteksi — akan tampil pemutar suara.';
+          musicHint.textContent = '✓ Link file audio terdeteksi — akan tampil pemutar suara.';
         } else {
-          musicDetectHint.textContent = '✓ Judul lagu terdeteksi — akan tampil kartu lagu estetik.';
+          musicHint.textContent = '✓ Judul lagu terdeteksi — akan tampil kartu lagu hangat.';
         }
       }
 
-      function copyShareLink() {
-        const urlToCopy = window.location.href;
-        const tempInput = document.createElement('input');
-        tempInput.value = urlToCopy;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        tempInput.setSelectionRange(0, 99999);
+      function copyCurrentUrl() {
+        const url = window.location.href;
+        const temp = document.createElement('textarea');
+        temp.value = url;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        temp.setSelectionRange(0, 99999);
         try {
           document.execCommand('copy');
-          showToast('Link tersalin! Tinggal kirim ke WA Bunda 🤍');
+          showToast('Link web tersalin! Siap dikirim ke WA Bunda 🤍');
         } catch (e) {
-          showToast('Salin link dari address bar browser ya Bear.');
+          showToast('Salin alamat web dari browser atas ya Bear.');
         }
-        document.body.removeChild(tempInput);
+        document.body.removeChild(temp);
       }
 
-      // ---------------------------------------------------------
-      // 11. EVENT LISTENERS
-      // ---------------------------------------------------------
+      // -------------------------------------------------------
+      // 9. EVENT LISTENERS UI
+      // -------------------------------------------------------
       btnLockToggle.addEventListener('click', () => {
-        if (isBearMode) {
+        if (appState.isBearMode) {
           setBearMode(false);
-          showToast('Dikunci ke Tampilan Bunda 🔒');
+          showToast('Keluar dari Mode Bear 🔒');
         } else {
-          openPinModal();
+          inputPinVerify.value = '';
+          pinErrorLabel.classList.add('hidden');
+          modalPin.classList.remove('hidden');
+          setTimeout(() => inputPinVerify.focus(), 60);
         }
       });
 
-      btnLockNow.addEventListener('click', () => {
+      btnExitBear.addEventListener('click', () => {
         setBearMode(false);
-        showToast('Dikunci ke Tampilan Bunda 🔒');
+        showToast('Keluar dari Mode Bear 🔒');
       });
 
-      btnClosePinModal.addEventListener('click', closePinModal);
-      btnVerifyPin.addEventListener('click', verifyPin);
-      pinModalInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') verifyPin();
-      });
-      pinModal.addEventListener('click', (e) => {
-        if (e.target === pinModal) closePinModal();
+      btnPinCancel.addEventListener('click', () => {
+        modalPin.classList.add('hidden');
       });
 
-      btnCopyLink.addEventListener('click', copyShareLink);
-
-      btnTogglePinSettings.addEventListener('click', () => {
-        pinSettingsBox.classList.toggle('hidden');
+      modalPin.addEventListener('click', (e) => {
+        if (e.target === modalPin) modalPin.classList.add('hidden');
       });
 
-      btnSavePin.addEventListener('click', () => {
-        const newPinVal = inputNewPin.value.trim();
-        if (!/^\d{4}$/.test(newPinVal)) {
+      function verifyBearPin() {
+        const entered = inputPinVerify.value.trim();
+        if (entered === String(appState.settings.pin || '1234')) {
+          modalPin.classList.add('hidden');
+          setBearMode(true);
+          showToast('Selamat datang kembali, Bear 🐻');
+        } else {
+          pinErrorLabel.classList.remove('hidden');
+          inputPinVerify.value = '';
+          inputPinVerify.focus();
+        }
+      }
+
+      btnPinConfirm.addEventListener('click', verifyBearPin);
+      inputPinVerify.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') verifyBearPin();
+      });
+
+      btnCopyUrl.addEventListener('click', copyCurrentUrl);
+
+      btnTogglePinDrawer.addEventListener('click', () => {
+        pinDrawer.classList.toggle('hidden');
+      });
+
+      btnSaveNewPin.addEventListener('click', () => {
+        const nextPin = inputNewPin.value.trim();
+        if (!/^\d{4}$/.test(nextPin)) {
           showToast('PIN baru harus berupa 4 digit angka ya.');
           return;
         }
-        currentPin = newPinVal;
-        savePinToLocalCache(newPinVal);
+        appState.settings.pin = nextPin;
+        persistSettingsLocal();
         inputNewPin.value = '';
-        pinSettingsBox.classList.add('hidden');
+        pinDrawer.classList.add('hidden');
         showToast('PIN Mode Bear berhasil diperbarui 🔐');
 
-        if (currentUser && db && firestoreApi) {
-          const settingsRef = firestoreApi.doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'config');
-          firestoreApi.setDoc(settingsRef, { pin: newPinVal }, { merge: true }).catch(() => {});
+        if (appState.cloud) {
+          appState.cloud.saveSettings({ pin: nextPin });
         }
       });
 
-      postMusic.addEventListener('input', (e) => updateMusicHint(e.target.value));
+      inputMusic.addEventListener('input', (e) => updateMusicHint(e.target.value));
 
-      postPhotoFile.addEventListener('change', async (e) => {
+      inputPhotoFile.addEventListener('change', async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         try {
-          showToast('Meringankan ukuran foto...');
-          const compressedDataUrl = await compressImageFile(file);
-          currentPhotoDataUrl = compressedDataUrl;
-          postPhotoUrl.value = '';
-          const sizeKB = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
-          showPhotoPreview(compressedDataUrl, `Foto dari galeri siap (~${sizeKB} KB)`);
+          showToast('Mengompres foto agar ringan...');
+          const compressed = await compressPhotoUnder200KB(file);
+          appState.compressedPhotoDataUrl = compressed;
+          const kb = Math.round((compressed.length * 3) / 4 / 1024);
+          photoPreviewImg.src = compressed;
+          photoPreviewInfo.textContent = `Foto siap diunggah (~${kb} KB)`;
+          photoPreviewBox.classList.remove('hidden');
+          btnRemovePhoto.classList.remove('hidden');
         } catch (err) {
           showToast('Gagal memproses foto, coba pilih gambar lain.');
         }
       });
 
-      postPhotoUrl.addEventListener('input', (e) => {
-        const url = e.target.value.trim();
-        if (url) {
-          currentPhotoDataUrl = '';
-          postPhotoFile.value = '';
-          showPhotoPreview(url, 'Menggunakan link gambar');
-        } else if (!currentPhotoDataUrl) {
-          clearPhotoSelection();
-        }
+      btnRemovePhoto.addEventListener('click', () => {
+        appState.compressedPhotoDataUrl = '';
+        inputPhotoFile.value = '';
+        photoPreviewImg.src = '';
+        photoPreviewBox.classList.add('hidden');
+        btnRemovePhoto.classList.add('hidden');
       });
 
-      btnClearPhoto.addEventListener('click', clearPhotoSelection);
-      btnCancelEdit.addEventListener('click', resetPostForm);
-      postForm.addEventListener('submit', handleSavePost);
+      btnCancelEdit.addEventListener('click', resetEditorForm);
 
-      // Auto-deteksi saat Bunda memilih emoji dari keyboard HP
-      postsContainer.addEventListener('input', (e) => {
-        const inputEl = e.target.closest('input[data-action="emoji-input"]');
-        if (!inputEl || e.isComposing) return;
-
-        const emojis = extractEmojisFromText(inputEl.value);
-        if (emojis.length > 0) {
-          const postId = inputEl.dataset.id;
-          inputEl.value = '';
-          const uniqueEmojis = Array.from(new Set(emojis));
-          uniqueEmojis.forEach((emoji) => {
-            applyEmojiReaction(postId, emoji, 'add', null);
-          });
-        }
-      });
-
-      postsContainer.addEventListener('keydown', (e) => {
-        if (e.key !== 'Enter') return;
-        const inputEl = e.target.closest('input[data-action="emoji-input"]');
-        if (!inputEl) return;
+      storyForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        handleCustomEmojiSubmit(inputEl.dataset.id, inputEl);
+
+        const title = inputTitle.value.trim();
+        const content = inputContent.value.trim();
+        const musicInput = inputMusic.value.trim();
+        const imageUrl = appState.compressedPhotoDataUrl || '';
+
+        if (!title && !content && !musicInput && !imageUrl) {
+          showToast('Tulis cerita, lagu, atau pilih foto dulu ya Bear 🐻');
+          return;
+        }
+
+        btnSubmitStory.disabled = true;
+
+        try {
+          if (appState.editingId) {
+            const targetId = appState.editingId;
+            appState.posts = appState.posts.map((p) =>
+              p.id === targetId
+                ? Object.assign({}, p, { title, content, musicInput, imageUrl, updatedAt: Date.now() })
+                : p
+            );
+            persistPostsLocal();
+            renderFeed();
+            showToast('Cerita berhasil diperbarui 🤍');
+
+            if (appState.cloud) {
+              appState.cloud.updatePost(targetId, { title, content, musicInput, imageUrl, updatedAt: Date.now() });
+            }
+          } else {
+            const newId = 'post-' + Date.now();
+            const newPost = {
+              id: newId,
+              title,
+              content,
+              musicInput,
+              imageUrl,
+              createdAt: Date.now(),
+              reactions: {}
+            };
+
+            appState.posts.unshift(newPost);
+            persistPostsLocal();
+            renderFeed();
+            showToast('Cerita baru sudah diterbitkan untuk Bunda 🤍');
+
+            if (appState.cloud) {
+              appState.cloud.createPost(newId, newPost);
+            }
+          }
+
+          resetEditorForm();
+        } finally {
+          btnSubmitStory.disabled = false;
+        }
       });
 
-      postsContainer.addEventListener('click', (e) => {
+      // Delegasi Klik & Input di Daftar Cerita
+      feedContainer.addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-action]');
         if (!btn) return;
 
         const action = btn.dataset.action;
-        const postId = btn.dataset.id;
+        const postId = btn.dataset.postId;
 
-        if (action === 'toggle-reaction') {
-          applyEmojiReaction(postId, btn.dataset.emoji, 'toggle', btn);
+        if (action === 'toggle-react') {
+          handleReactionAction(postId, btn.dataset.emoji, 'toggle', btn);
         } else if (action === 'send-custom-emoji') {
-          const card = btn.closest('article');
-          const inputEl = card ? card.querySelector('input[data-action="emoji-input"]') : null;
-          handleCustomEmojiSubmit(postId, inputEl);
-        } else if (action === 'edit-post') {
-          startEditPost(postId);
-        } else if (action === 'delete-post') {
-          pendingDeletePostId = postId;
-          deleteModal.classList.remove('hidden');
+          const inp = document.getElementById(`custom-emoji-input-${postId}`);
+          if (!inp) return;
+          const emoji = extractFirstEmoji(inp.value);
+          if (!emoji) {
+            showToast('Pilih emoji dari keyboard HP Bunda dulu ya 😊');
+            inp.focus();
+            return;
+          }
+          inp.value = '';
+          handleReactionAction(postId, emoji, 'add', null);
+        } else if (action === 'edit-story') {
+          beginEditStory(postId);
+        } else if (action === 'delete-story') {
+          appState.deletingId = postId;
+          modalDelete.classList.remove('hidden');
         }
       });
 
-      btnCancelDelete.addEventListener('click', () => {
-        pendingDeletePostId = null;
-        deleteModal.classList.add('hidden');
-      });
-
-      btnConfirmDelete.addEventListener('click', () => {
-        if (pendingDeletePostId) {
-          handleDeletePost(pendingDeletePostId);
-          pendingDeletePostId = null;
+      // Auto-kirim saat Bunda memilih emoji langsung dari keyboard HP
+      feedContainer.addEventListener('input', (e) => {
+        const inp = e.target.closest('input[data-action="custom-emoji-input"]');
+        if (!inp || e.isComposing) return;
+        const emoji = extractFirstEmoji(inp.value);
+        if (emoji) {
+          const postId = inp.dataset.postId;
+          inp.value = '';
+          handleReactionAction(postId, emoji, 'add', null);
         }
-        deleteModal.classList.add('hidden');
       });
 
-      // ---------------------------------------------------------
-      // 12. BOOT INSTAN (0ms RENDER + SYNC ASYNC DI LATAR BELAKANG)
-      // ---------------------------------------------------------
-      loadFromLocalCache();
-      renderPosts();
-      setTimeout(initFirebaseBackgroundSync, 50);
+      btnDeleteCancel.addEventListener('click', () => {
+        appState.deletingId = null;
+        modalDelete.classList.add('hidden');
+      });
+
+      modalDelete.addEventListener('click', (e) => {
+        if (e.target === modalDelete) {
+          appState.deletingId = null;
+          modalDelete.classList.add('hidden');
+        }
+      });
+
+      btnDeleteConfirm.addEventListener('click', () => {
+        const targetId = appState.deletingId;
+        appState.deletingId = null;
+        modalDelete.classList.add('hidden');
+        if (!targetId) return;
+
+        appState.posts = appState.posts.filter((p) => p.id !== targetId);
+        persistPostsLocal();
+        if (appState.editingId === targetId) resetEditorForm();
+        renderFeed();
+        showToast('Cerita telah dihapus.');
+
+        if (appState.cloud) {
+          appState.cloud.deletePost(targetId);
+        }
+      });
+
+      // Ekspos helper ke module Firebase
+      window.__RC_RENDER__ = {
+        renderFeed,
+        persistPostsLocal,
+        persistSettingsLocal,
+        persistActivityLocal,
+        setSyncStatus(isOnline, text) {
+          if (isOnline) {
+            syncDot.classList.add('is-online');
+          } else {
+            syncDot.classList.remove('is-online');
+          }
+          syncLabel.textContent = text;
+        }
+      };
+
+      // Jalankan 0ms Instant Render sekarang juga
+      loadLocalState();
+      renderFeed();
     })();
+  </script>
+
+  <!-- =========================================================
+       SCRIPT 2 (MODULE ASYNC - SINKRONISASI FIREBASE FIRESTORE)
+       ========================================================= -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      query,
+      orderBy,
+      onSnapshot,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      runTransaction
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBKrjlkyAnUf9bZLgW-jB0aALrE3sg_eqM",
+      authDomain: "bearbanz-space.firebaseapp.com",
+      projectId: "bearbanz-space",
+      storageBucket: "bearbanz-space.firebasestorage.app",
+      messagingSenderId: "759466355637",
+      appId: "1:759466355637:web:438fc3e8019314047347fc"
+    };
+
+    const appState = window.__RC_APP__;
+    const ui = window.__RC_RENDER__;
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      // 1. Listener Real-Time Pengaturan PIN Mode Bear (meta/settings)
+      const settingsDocRef = doc(db, 'meta', 'settings');
+      onSnapshot(
+        settingsDocRef,
+        (snap) => {
+          ui.setSyncStatus(true, 'Tersinkron');
+          if (snap.exists()) {
+            const data = snap.data() || {};
+            if (data.pin && /^\d{4}$/.test(String(data.pin))) {
+              appState.settings.pin = String(data.pin);
+              ui.persistSettingsLocal();
+            }
+          } else {
+            setDoc(settingsDocRef, { pin: appState.settings.pin || '1234' }, { merge: true }).catch(() => {});
+          }
+        },
+        () => {
+          ui.setSyncStatus(false, 'Mode Lokal');
+        }
+      );
+
+      // 2. Listener Real-Time Aktivitas Reaksi Terakhir Bunda (meta/activity)
+      const activityDocRef = doc(db, 'meta', 'activity');
+      onSnapshot(
+        activityDocRef,
+        (snap) => {
+          if (snap.exists()) {
+            const data = snap.data() || {};
+            if (data.lastEmoji !== undefined) appState.activity.lastEmoji = data.lastEmoji;
+            if (data.lastPostTitle !== undefined) appState.activity.lastPostTitle = data.lastPostTitle;
+            if (data.lastPostId !== undefined) appState.activity.lastPostId = data.lastPostId;
+            if (data.updatedAt !== undefined) appState.activity.updatedAt = data.updatedAt;
+            ui.persistActivityLocal();
+            ui.renderFeed();
+          }
+        },
+        () => {}
+      );
+
+      // 3. Listener Real-Time Koleksi Cerita (posts ordered by createdAt desc)
+      const postsColRef = collection(db, 'posts');
+      const postsQuery = query(postsColRef, orderBy('createdAt', 'desc'));
+
+      onSnapshot(
+        postsQuery,
+        (querySnap) => {
+          ui.setSyncStatus(true, 'Tersinkron');
+          const items = [];
+          querySnap.forEach((docSnap) => {
+            items.push(Object.assign({ id: docSnap.id }, docSnap.data()));
+          });
+
+          if (items.length === 0 && !localStorage.getItem('rc_bearbanz_seeded_v2')) {
+            localStorage.setItem('rc_bearbanz_seeded_v2', '1');
+            const initialPost = appState.posts[0];
+            if (initialPost) {
+              const payload = Object.assign({}, initialPost);
+              delete payload.id;
+              setDoc(doc(db, 'posts', initialPost.id), payload, { merge: true }).catch(() => {});
+            }
+          } else {
+            localStorage.setItem('rc_bearbanz_seeded_v2', '1');
+            appState.posts = items;
+            ui.persistPostsLocal();
+            ui.renderFeed();
+          }
+        },
+        () => {
+          ui.setSyncStatus(false, 'Mode Lokal');
+        }
+      );
+
+      // 4. Ekspos Operasi Penulisan Firestore ke App State
+      appState.cloud = {
+        createPost(id, postObj) {
+          const payload = Object.assign({}, postObj);
+          delete payload.id;
+          setDoc(doc(db, 'posts', id), payload).catch(() => {});
+        },
+        updatePost(id, fields) {
+          updateDoc(doc(db, 'posts', id), fields).catch(() => {});
+        },
+        deletePost(id) {
+          deleteDoc(doc(db, 'posts', id)).catch(() => {});
+        },
+        saveSettings(fields) {
+          setDoc(settingsDocRef, fields, { merge: true }).catch(() => {});
+        },
+        async syncReaction(postId, emoji, delta, activityPayload) {
+          try {
+            const postRef = doc(db, 'posts', postId);
+            await runTransaction(db, async (tx) => {
+              const snap = await tx.get(postRef);
+              if (!snap.exists()) return;
+              const data = snap.data() || {};
+              const reactions = Object.assign({}, data.reactions || {});
+              const nextVal = Math.max(0, Number(reactions[emoji] || 0) + delta);
+              if (nextVal === 0) {
+                delete reactions[emoji];
+              } else {
+                reactions[emoji] = nextVal;
+              }
+              tx.update(postRef, { reactions });
+            });
+
+            if (activityPayload) {
+              await setDoc(activityDocRef, activityPayload, { merge: true });
+            }
+          } catch (err) {
+            // Tetap aman tersimpan di localStorage bila koneksi sedang terputus
+          }
+        }
+      };
+    } catch (err) {
+      ui.setSyncStatus(false, 'Mode Lokal');
+    }
   </script>
 </body>
 </html>
